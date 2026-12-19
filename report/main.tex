@@ -25,6 +25,14 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \renewcommand{\keywordsname}{关键词}
 \renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+% 图位中的路径只允许在斜杠后换行，保留文件名和目录名的完整性。
+\DeclareUrlCommand{\resultpath}{%
+  \urlstyle{tt}%
+  \def\UrlBreaks{\do\/}%
+  \def\UrlBigBreaks{}%
+  \def\UrlOrds{\do\_\do\.\do\-}%
+}
 
 \title{图像去雾：机器学习先验与深度学习方法对比}
 \author{姓名待填写}
@@ -96,61 +104,158 @@
 \begin{document}
 
 \begin{abstract}
-（摘要待填写。请用一段话说明任务、数据、机器学习方法、深度学习方法、主要对比结论和成员工作。）
+% 概括去雾任务、测试数据、DCP-Opt 的改动及其与深度学习方法的对比结果。
+（待填写。）
 \end{abstract}
 
 \keywords{图像去雾；暗通道先验；深度学习；机器学习；真实雾图}
 \maketitle
 
-\section{引言与背景}
+\section{引言}
 
-\subsection{任务定义与核心问题}
+\subsection{研究背景与任务目标}
+% 说明如何从单张或一批有雾图像中去除背景雾，同时保留前景细节。
 （待填写。）
 
-\subsection{现有方法及其局限}
-（待填写。可引用暗通道先验\cite{he2009dcp}和 AOD-Net\cite{li2017aod}。）
+\subsection{核心创新点}
+\begin{itemize}
+  \item \textbf{DCP-Opt} 保留暗通道先验和大气散射模型，融合四叉树搜索和原始 DCP 的大气光估计，并加入亮度回拉、饱和度约束和浓雾降噪，以减轻原始 DCP 造成的整体偏暗和颜色过饱和。
+  \item 在\textbf{同一批 16 张真实雾图}上，我们将机器学习方法 DCP、DCP-Opt 与深度学习方法 AOD-Net、DehazeFormer、IPC-Dehaze 和 HazeFlow 逐图对照，比较各方法的去雾强度，并检查前景亮度和颜色是否自然。
+\end{itemize}
 
-\subsection{研究意义}
+\section{相关工作}
+
+\subsection{传统图像增强与基于先验的去雾}
 （待填写。）
 
-\subsection{研究问题与本文贡献}
-（待填写。请同时写清核心创新点和每位成员的贡献。）
-
-\section{数据与评价设置}
-\subsection{测试图像}
+\subsection{基于深度学习的单幅图像去雾}
 （待填写。）
 
-\subsection{评价指标与对比方式}
+\section{数据与评价}
+\label{sec:data}
+
+\subsection{真实雾图测试集与指定样例}
+% 说明 data/input/ 中 16 张真实雾图的来源、场景分布与 foggy_bench.jpg 的评测要求。
+（待填写。）
+
+\subsection{视觉评价与无参考指标}
+% 以同图对照为主，检查背景残雾、前景细节和颜色。说明暗通道均值受亮度影响。
+% 汇总前核对各脚本的指标定义、图像范围和统计方式。
 （待填写。）
 
 \section{方法}
-\subsection{传统增强 baseline}
-（待填写。）
+各方法的实现与复现命令见仓库中的
+\href{https://github.com/Jinxjc/image-dehazing/blob/master/docs/methods.md}{\texttt{docs/methods.md}}。
 
-\subsection{暗通道先验}
-（待填写。）
+\subsection{传统增强基线（baseline）}
+\label{sec:baseline}
+\begin{itemize}[midpenalty=10000]
+  \item 直方图均衡与 CLAHE（待填写。）
+  \item 拉普拉斯锐化、对数变换与伽马变换（待填写。）
+  \item Retinex 增强方法中的 SSR 与 MSR（待填写。）
+\end{itemize}
 
-\subsection{优化暗通道方法}
-（待填写。）
+\subsection{机器学习先验方法}
+\label{sec:priors}
+\begin{itemize}
+  \item \textbf{暗通道先验（DCP）}~\cite{he2009dcp}（待填写。）
+  % 大气散射模型、暗通道、大气光与透射率估计、导向滤波和图像恢复。
+  \item \textbf{DCP-Opt 的大气光估计、亮度与色彩校正}（待填写。）
+  % 四叉树与原始大气光估计融合、大图导向滤波加速、亮度回拉、颜色约束和浓雾降噪。
+\end{itemize}
 
 \subsection{深度学习方法}
+\label{sec:deep}
+% 区分各模型的原始方法、所用预训练权重及本项目的推理设置。
+\begin{itemize}
+  \item \textbf{AOD-Net}~\cite{li2017aod}（待填写。）
+  \item \textbf{DehazeFormer}~\cite{song2023dehazeformer}（待填写。）
+  \item \textbf{IPC-Dehaze}~\cite{fu2025ipc}（待填写。）
+  \item \textbf{HazeFlow}~\cite{shin2025hazeflow}（待填写。）
+\end{itemize}
+
+\section{实验设置与去雾效果}
+\label{sec:experiments}
+
+\subsection{运行环境与批量去雾流程}
+% 本地入口为 batch_dehaze.py。其余模型的独立推理脚本和输出目录见 docs/methods.md。
+\begin{itemize}
+  \item Python 环境与硬件配置（待填写。）
+  \item 预训练权重与推理参数（待填写。）
+  \item 批量处理命令、输入输出清单与成功率（待填写。）
+\end{itemize}
+
+\subsection{指定样例 \texttt{foggy\_bench.jpg} 的背景去雾与前景保留}
 （待填写。）
 
-\section{实验结果与分析}
-\subsection{机器学习方法结果}
+\noindent\textbf{预留图位}\quad 建议插入原图、DCP 和 DCP-Opt 的对比图，观察远处树木的可见度和前景长椅的亮度。\\
+\resultpath{data/output/dcp_opt_compare/strips/foggy_bench_compare.png}
+
+\subsection{批量去雾效果与分场景分析}
+% 汇总各方法的样本数、亮度、饱和度和残雾指标。
 （待填写。）
 
-\subsection{深度学习方法结果}
+\noindent\textbf{预留图位}\quad 建议从 HazeFlow 批量对比图中选取水面、林地和建筑场景，按行展示原图与处理结果。\\
+\resultpath{docs/pj_hazeflow/overview_montage.png}
+
+\section{方法对比与分析}
+
+\subsection{传统增强、DCP 与 DCP-Opt 对比}
+\label{sec:baseline-comparison}
 （待填写。）
+
+\noindent\textbf{预留图位}\quad 建议从长椅样例对比图中选取 CLAHE、MSR 和 DCP 三幅子图，与同一场景的 DCP-Opt 结果并排展示。\\
+\resultpath{data/output/compare_core.png}\\
+\resultpath{data/output/dcp_opt/foggy_bench_dcp_opt.png}
 
 \subsection{机器学习与深度学习对比}
+\label{sec:deep-comparison}
+% 在同一批图上对照 DCP、DCP-Opt 与四种预训练模型，注明各方法实际运行的设备。
+\begin{itemize}
+  \item 背景残雾、前景细节与色彩保真度（待填写。）
+  \item 计算开销与适用场景（待填写。）
+\end{itemize}
+
+\noindent\textbf{预留图位}\quad 建议并排展示同一场景下 DCP、DCP-Opt 和四种深度学习方法的去雾结果。\\
+机器学习结果\quad \resultpath{data/output/dcp_opt_compare/strips/}\\
+深度学习结果\quad \resultpath{docs/pj_dehazeformer/}\quad \resultpath{docs/pj_ipc/}\quad \resultpath{docs/pj_hazeflow/}
+
+\section{局限与改进方向}
+\label{sec:limitations}
+
+\subsection{失败案例与原因分析}
+% 可检查浓雾、天空和白色物体区域的残雾、偏色或噪声。
+（待填写。）
+
+\subsection{评价局限与后续改进}
 （待填写。）
 
 \section{结论}
+\label{sec:conclusion}
 （待填写。）
 
 \section{成员分工}
-（待填写。）
+下表是建议分工，提交前把姓名、学号和实际负责内容改成真实信息。
+
+\begin{table}[H]
+  \caption{小组成员建议分工与对应章节}
+  \label{tab:contributions}
+  \begin{tabularx}{\linewidth}{@{}l l Y l@{}}
+    \toprule
+    姓名 & 学号 & 负责内容 & 对应章节 \\
+    \midrule
+    成员1 & （待填写。） & 负责机器学习方法 DCP、DCP-Opt，并与传统增强基线（baseline）对照
+          & 第~\ref{sec:baseline}、\ref{sec:priors}、\ref{sec:baseline-comparison}~节 \\
+    \addlinespace
+    成员2 & （待填写。） & 负责深度学习方法，整理 AOD-Net、DehazeFormer、IPC-Dehaze 和 HazeFlow 的推理结果
+          & 第~\ref{sec:deep}、\ref{sec:deep-comparison}~节 \\
+    \addlinespace
+    成员3 & （待填写。） & 整理数据，开展批量实验，制作图表、汇总指标、分析失败案例并统稿
+          & 第~\ref{sec:data}、\ref{sec:experiments}、\ref{sec:limitations}、\ref{sec:conclusion}~节 \\
+    \bottomrule
+  \end{tabularx}
+  \Description{三名成员分别负责机器学习与基线对照、深度学习与推理结果整理、数据实验与报告统稿，姓名和学号待填。}
+\end{table}
 
 \bibliographystyle{gbt7714-numerical}
 \bibliography{references}
