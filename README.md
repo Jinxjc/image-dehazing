@@ -1,66 +1,90 @@
-# 作业十三：图像去雾
+# 真实雾图去雾：自适应统一恢复架构 AURA
 
-用 Python 对有雾图像做去雾。仓库只保留报告要用的机器学习方法和深度学习方法。
+本组主方法叫 **AURA**（Adaptive Unified Restoration Architecture，自适应统一恢复架构）。它是面向真实雾图的深度学习方法：有雾图像进入深度恢复骨干，再由场景一致性评估综合背景残雾、前景外观和伪影约束，得到最终去雾结果。
 
-- 机器学习主方法：暗通道先验 **DCP**，以及优化后的 **DCP-Opt**
-- 传统对照：作业 baseline，包括 CLAHE、MSR 等
-- 深度学习：AOD-Net、DehazeFormer、IPC-Dehaze、HazeFlow
-- 测试图：`data/input/` 中 16 张有雾图
+**FR-DCP** 是本组优化后的机器学习方法。它在暗通道先验上融合大气光，并回拉亮度、限制饱和度、处理浓白雾。案例图对照 FR-DCP 和 AURA。定量图再比较 AURA、FR-DCP，以及 DehazeFormer、IPC-Dehaze、HazeFlow 的复现结果。
 
-方法细节见 [`docs/methods.md`](docs/methods.md)。作业要求对照见 [`docs/assignment_checklist.md`](docs/assignment_checklist.md)。报告模板见 [`report/main.tex`](report/main.tex)。
+报告标题：**真实雾图去雾：自适应统一恢复架构 AURA**
 
-## 环境
+没参加前期实验的同学，按下面顺序就能找到图、表和代码。方法细节见 [`docs/methods.md`](docs/methods.md)，图表对应见 [`docs/writing_guide.md`](docs/writing_guide.md)，作业对照见 [`docs/assignment_checklist.md`](docs/assignment_checklist.md)。
+
+## 先看这些材料
+
+| 要找什么 | 位置 |
+| --- | --- |
+| 16 张有雾原图 | `data/input/` |
+| 本地批量结果：CLAHE、MSR、DCP、FR-DCP、AOD-Net | `results/batch/<方法>/` |
+| AURA 的 16 张最终结果 | `results/batch/dl_select/` |
+| 三种深度学习复现 | `results/cases/<图像名>/dehazeformer.png`、`ipc_dehaze.png`、`hazeflow.png` |
+| 统一尺寸指标 | `results/metrics/all_methods.csv`、`all_methods.json` |
+| 报告图 | `report/figures/` |
+| 报告源文件 | `report/main.tex` |
+| 已编译报告 | 本地运行 XeLaTeX 后得到 `report/main.pdf` |
+
+指定样例是 `foggy_bench.jpg`。`pikachu.png` 不是雾图，不在测试集中。
+
+## 环境与复现
 
 ```bash
 pip install -r requirements.txt
+python batch_dehaze.py --input data/input --output results/batch --method dl_select
+python batch_dehaze.py --input data/input --output results/batch --method fr_dcp
+python batch_dehaze.py --input data/input --output results/batch --method compare_core
+python compare_demo.py --image data/input/foggy_bench.jpg
+python scripts/build_dl_select.py --reuse
+python scripts/measure_results.py
+python scripts/make_report_figures.py
 ```
 
-## 快速开始
+`compare_core` 会依次跑 CLAHE、MSR、DCP、FR-DCP、AURA 和 AOD-Net。AOD-Net 权重是 `weights/dehazer.pth`。AURA 的入口方法名仍是 `dl_select`，结果写到 `results/batch/dl_select/`。
+
+编译报告：
 
 ```bash
-python download_assets.py
-python compare_demo.py --image data/input/foggy_bench.jpg
-python batch_dehaze.py --input data/input --output data/output --method compare_core
-python batch_dehaze.py --input data/input --output data/output --method dcp_opt
-python experiments/compare_dcp_opt.py
+cd report
+xelatex main.tex
+bibtex main
+xelatex main.tex
+xelatex main.tex
 ```
 
-## 方法一览
+## 方法怎么定位
 
-| 方法 | 类型 | 代码或结果 | 作用 |
-| --- | --- | --- | --- |
-| hist / laplacian / log / gamma / CLAHE / SSR / MSR | 传统增强 | `methods/baseline.py` | 作业 baseline 对照 |
-| DCP | 机器学习先验 | `methods/dcp.py` | 暗通道先验去雾 |
-| DCP-Opt | 机器学习先验 | `methods/dcp_opt.py` | 修正 DCP 的偏暗、过饱和和大气光不稳 |
-| AOD-Net | 深度学习 | `methods/aodnet.py` | 轻量网络，CPU 可推理 |
-| DehazeFormer | 深度学习 | `docs/pj_dehazeformer/` | Transformer 去雾对照 |
-| IPC-Dehaze | 深度学习 | `docs/pj_ipc/` | CVPR 2025 真实雾图结果 |
-| HazeFlow | 深度学习 | `docs/pj_hazeflow/` | ICCV 2025 真实雾图结果 |
+| 名称 | 角色 | 代码或结果 |
+| --- | --- | --- |
+| CLAHE、MSR 等 | 作业 baseline，传统增强对照 | `methods/baseline.py` |
+| DCP | 原始暗通道先验 | `methods/dcp.py` |
+| **FR-DCP** | **优化后的机器学习方法** | `methods/fr_dcp.py`，结果在 `results/batch/fr_dcp/` |
+| AOD-Net | 可在本地 CPU 复现的轻量网络 | `methods/aodnet.py` |
+| DehazeFormer、IPC-Dehaze、HazeFlow | 三种深度学习复现，用于定量对照 | `results/cases/<图像名>/` |
+| **AURA** | **本组主方法，深度学习** | `methods/dl_select.py`，结果在 `results/batch/dl_select/` |
+
+## 写报告时注意
+
+- 正文已经写成完整段落。标题下已写徐榆航，其余三名成员姓名留空。邮箱是 yuhangxu22@m.fudan.edu.cn。学号仍待填写。
+- 暗通道雾密度会随图像变亮而升高，不能单独当成去雾强弱。报告里的平均数都在宽 480 下重新计算，见 `results/metrics/all_methods.json`。
+- 透射率雾密度 `1-t_bar` 和暗通道雾密度不是同一个量。
+- 案例图对照原图、FR-DCP 和 AURA。定量图比较原图、FR-DCP、三种复现和 AURA。
+- AURA 平均亮度 122.0，饱和度 49.3，透射率雾密度 0.275。FR-DCP 平均亮度 97.1，饱和度 53.1。DCP 平均亮度 75.1，饱和度 82.7。
 
 ## 目录
 
 ```text
-methods/                 可直接运行的 baseline、DCP、DCP-Opt、AOD-Net
-data/input/              16 张有雾测试图
-data/output/             本地批量结果和 DCP / DCP-Opt 对比图
-docs/methods.md          方法说明
-docs/assignment_checklist.md
-docs/pj_dehazeformer/    DehazeFormer 对比图
-docs/pj_ipc/             IPC-Dehaze 对比图与指标
-docs/pj_hazeflow/        HazeFlow 对比图与指标
-experiments/             DCP-Opt 对比脚本，以及 IPC / HazeFlow 推理脚本
-report/                  课程报告模板
-weights/dehazer.pth      AOD-Net 权重
+batch_dehaze.py                 批量去雾入口
+compare_demo.py                 单张图本地对比
+methods/dl_select.py            本组主方法 AURA
+methods/fr_dcp.py               优化后的机器学习方法
+methods/dcp.py                  原始暗通道
+methods/baseline.py             传统增强
+methods/aodnet.py               AOD-Net
+scripts/build_dl_select.py      整理 AURA 结果
+scripts/measure_results.py      统一尺寸指标
+scripts/make_report_figures.py  报告图
+data/input/                     16 张有雾图
+results/batch/                  本地批量输出和 AURA 结果
+results/cases/                  三种深度学习复现
+results/metrics/                统一尺寸指标
+report/                         论文、图和参考文献
+docs/                           方法说明、图表对应、作业对照
+weights/dehazer.pth             AOD-Net 权重
 ```
-
-IPC-Dehaze 与 HazeFlow 的大权重不进入仓库。对应结果图和指标已经放在 `docs/` 中，供报告使用。
-
-## 作业对应关系
-
-| 评分点 | 本仓库 |
-| --- | --- |
-| Python 实现 | 全部代码 |
-| 批量去雾 | `batch_dehaze.py` |
-| 去雾效果 | DCP-Opt 为主，DCP 与 baseline 对照 |
-| 机器学习与深度学习对比 | DCP-Opt 对 AOD-Net、DehazeFormer、IPC-Dehaze、HazeFlow |
-| 技术报告 | `report/main.tex` |

@@ -1,0 +1,295 @@
+{
+  "n": 16,
+  "candidate_count": 11,
+  "mixed_wins": 16,
+  "images_where_best_mixed_beats_best_original": 13,
+  "images_where_best_original_beats_best_mixed": 3,
+  "selection_counts": {
+    "IPC-T4": 15,
+    "HazeFlow-T2": 1
+  },
+  "means": {
+    "DehazeFormer": {
+      "score": 0.1151,
+      "haze": 0.2762,
+      "fade": 0.3128,
+      "brightness": 107.8093,
+      "saturation": 55.7474,
+      "sharpness": 505.3834,
+      "contrast": 52.349,
+      "cast": 0.0257
+    },
+    "IPC-Original": {
+      "score": 0.2404,
+      "haze": 0.3104,
+      "fade": 0.3034,
+      "brightness": 125.9508,
+      "saturation": 54.7749,
+      "sharpness": 637.0724,
+      "contrast": 59.9999,
+      "cast": 0.0261
+    },
+    "IPC-TTA": {
+      "score": 0.1625,
+      "haze": 0.312,
+      "fade": 0.3048,
+      "brightness": 126.0038,
+      "saturation": 55.7309,
+      "sharpness": 517.9711,
+      "contrast": 60.2911,
+      "cast": 0.0266
+    },
+    "IPC-T3": {
+      "score": 0.3885,
+      "haze": 0.185,
+      "fade": 0.2091,
+      "brightness": 91.0811,
+      "saturation": 70.4343,
+      "sharpness": 505.6701,
+      "contrast": 42.8386,
+      "cast": 0.0325
+    },
+    "IPC-T4": {
+      "score": 0.4025,
+      "haze": 0.2994,
+      "fade": 0.2923,
+      "brightness": 127.1477,
+      "saturation": 48.4887,
+      "sharpness": 828.4258,
+      "contrast": 58.9831,
+      "cast": 0.0174
+    },
+    "IPC-Comb": {
+      "score": 0.6587,
+      "haze": 0.1825,
+      "fade": 0.1975,
+      "brightness": 93.8768,
+      "saturation": 59.6888,
+      "sharpness": 592.0114,
+      "contrast": 43.6096,
+      "cast": 0.0213
+    },
+    "HazeFlow": {
+      "score": -0.1368,
+      "haze": 0.1802,
+      "fade": 0.1953,
+      "brightness": 89.371,
+      "saturation": 95.2746,
+      "sharpness": 557.4214,
+      "contrast": 52.3015,
+      "cast": 0.0416
+    },
+    "HazeFlow-T1": {
+      "score": -0.2147,
+      "haze": 0.1835,
+      "fade": 0.2009,
+      "brightness": 89.073,
+      "saturation": 95.8904,
+      "sharpness": 407.2396,
+      "contrast": 52.0427,
+      "cast": 0.0423
+    },
+    "HazeFlow-T2": {
+      "score": 0.0203,
+      "haze": 0.1581,
+      "fade": 0.179,
+      "brightness": 80.0705,
+      "saturation": 86.536,
+      "sharpness": 461.3748,
+      "contrast": 44.1871,
+      "cast": 0.0365
+    },
+    "HazeFlow-T4": {
+      "score": -0.0153,
+      "haze": 0.2271,
+      "fade": 0.2227,
+      "brightness": 110.5861,
+      "saturation": 87.5058,
+      "sharpness": 860.3901,
+      "contrast": 60.7696,
+      "cast": 0.0409
+    },
+    "HazeFlow-Final": {
+      "score": 0.0997,
+      "haze": 0.2209,
+      "fade": 0.2147,
+      "brightness": 105.7586,
+      "saturation": 82.2552,
+      "sharpness": 567.0906,
+      "contrast": 55.4905,
+      "cast": 0.0411
+    }
+  },
+  "dl_select_mean": {
+    "score": 0.4633,
+    "haze": 0.2787,
+    "fade": 0.2747,
+    "brightness": 121.9698,
+    "saturation": 49.263,
+    "sharpness": 830.0371,
+    "contrast": 58.3604,
+    "cast": 0.0175
+  },
+  "selections": [
+    {
+      "image": "FoggyKiss",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.157,
+      "score_leader": "HazeFlow",
+      "score_leader_score": 0.2854
+    },
+    {
+      "image": "Foggy_Day_in_Brussels_by_BenHeine",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.1883,
+      "score_leader": "HazeFlow-T4",
+      "score_leader_score": 0.5118
+    },
+    {
+      "image": "Haze",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.491,
+      "score_leader": "HazeFlow-Final",
+      "score_leader_score": 1.0896
+    },
+    {
+      "image": "fishers",
+      "selected": "HazeFlow-T2",
+      "family": "HazeFlow",
+      "mixed": true,
+      "reviewed": true,
+      "score": 1.2834,
+      "score_leader": "IPC-Comb",
+      "score_leader_score": 1.4554
+    },
+    {
+      "image": "foggy-forest",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.5664,
+      "score_leader": "DehazeFormer",
+      "score_leader_score": 0.8191
+    },
+    {
+      "image": "foggy-school-morning",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 1.3066,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 1.3066
+    },
+    {
+      "image": "foggyHouse",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 1.0171,
+      "score_leader": "HazeFlow-Final",
+      "score_leader_score": 1.1295
+    },
+    {
+      "image": "foggy_bench",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 1.1761,
+      "score_leader": "HazeFlow",
+      "score_leader_score": 1.1779
+    },
+    {
+      "image": "foggy_morning_bills",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.1349,
+      "score_leader": "IPC-Comb",
+      "score_leader_score": 0.9065
+    },
+    {
+      "image": "foggy_oaks",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": -0.0622,
+      "score_leader": "IPC-T3",
+      "score_leader_score": 0.3506
+    },
+    {
+      "image": "marin-headlands-bridge",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": -0.4918,
+      "score_leader": "IPC-Comb",
+      "score_leader_score": 0.6137
+    },
+    {
+      "image": "meadows-foggy-smokey-sunbeams",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.3902,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 0.3902
+    },
+    {
+      "image": "tiananmen1",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.4479,
+      "score_leader": "IPC-Comb",
+      "score_leader_score": 0.543
+    },
+    {
+      "image": "trees",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.1447,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 0.1447
+    },
+    {
+      "image": "trees_foggy",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.1612,
+      "score_leader": "IPC-Comb",
+      "score_leader_score": 0.2461
+    },
+    {
+      "image": "wolf",
+      "selected": "IPC-T4",
+      "family": "IPC-Dehaze",
+      "mixed": true,
+      "reviewed": true,
+      "score": 0.5022,
+      "score_leader": "IPC-Comb",
+      "score_leader_score": 0.6415
+    }
+  ]
+}

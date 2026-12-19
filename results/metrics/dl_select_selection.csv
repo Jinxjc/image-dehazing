@@ -1,0 +1,17 @@
+image,selected,family,mixed,reviewed,score,score_leader,score_leader_score
+FoggyKiss,IPC-T4,IPC-Dehaze,True,True,0.157,HazeFlow,0.2854
+Foggy_Day_in_Brussels_by_BenHeine,IPC-T4,IPC-Dehaze,True,True,0.1883,HazeFlow-T4,0.5118
+Haze,IPC-T4,IPC-Dehaze,True,True,0.491,HazeFlow-Final,1.0896
+fishers,HazeFlow-T2,HazeFlow,True,True,1.2834,IPC-Comb,1.4554
+foggy-forest,IPC-T4,IPC-Dehaze,True,True,0.5664,DehazeFormer,0.8191
+foggy-school-morning,IPC-T4,IPC-Dehaze,True,True,1.3066,IPC-T4,1.3066
+foggyHouse,IPC-T4,IPC-Dehaze,True,True,1.0171,HazeFlow-Final,1.1295
+foggy_bench,IPC-T4,IPC-Dehaze,True,True,1.1761,HazeFlow,1.1779
+foggy_morning_bills,IPC-T4,IPC-Dehaze,True,True,0.1349,IPC-Comb,0.9065
+foggy_oaks,IPC-T4,IPC-Dehaze,True,True,-0.0622,IPC-T3,0.3506
+marin-headlands-bridge,IPC-T4,IPC-Dehaze,True,True,-0.4918,IPC-Comb,0.6137
+meadows-foggy-smokey-sunbeams,IPC-T4,IPC-Dehaze,True,True,0.3902,IPC-T4,0.3902
+tiananmen1,IPC-T4,IPC-Dehaze,True,True,0.4479,IPC-Comb,0.543
+trees,IPC-T4,IPC-Dehaze,True,True,0.1447,IPC-T4,0.1447
+trees_foggy,IPC-T4,IPC-Dehaze,True,True,0.1612,IPC-Comb,0.2461
+wolf,IPC-T4,IPC-Dehaze,True,True,0.5022,IPC-Comb,0.6415

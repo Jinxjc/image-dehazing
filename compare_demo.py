@@ -18,7 +18,8 @@ from matplotlib import font_manager
 from methods.aodnet import aodnet_dehaze, load_aodnet
 from methods.baseline import MSR_image, clahe
 from methods.dcp import dark_channel_prior
-from methods.dcp_opt import optimized_dark_channel_prior
+from methods.dl_select import dl_select
+from methods.fr_dcp import fr_dcp
 
 
 def _setup_chinese_font() -> None:
@@ -40,7 +41,7 @@ def bgr_to_rgb(img: np.ndarray) -> np.ndarray:
 def main() -> None:
     parser = argparse.ArgumentParser(description="去雾方法对比可视化")
     parser.add_argument("--image", type=str, default="data/input/foggy_bench.jpg")
-    parser.add_argument("--output", type=str, default="data/output/compare_core.png")
+    parser.add_argument("--output", type=str, default="results/cases/foggy_bench_local.png")
     parser.add_argument("--weights", type=str, default="weights/dehazer.pth")
     args = parser.parse_args()
 
@@ -54,7 +55,8 @@ def main() -> None:
     panels.append(("CLAHE", clahe(image)))
     panels.append(("MSR", MSR_image(image)))
     panels.append(("DCP", dark_channel_prior(image)))
-    panels.append(("DCP-Opt", optimized_dark_channel_prior(image)))
+    panels.append(("FR-DCP", fr_dcp(image)))
+    panels.append(("AURA", dl_select(image, image_path.stem)))
 
     try:
         model, device = load_aodnet(args.weights)
@@ -84,7 +86,7 @@ def main() -> None:
     print(f"对比图已保存: {out}")
 
     # 同时分别落盘
-    dump_dir = out.parent / "compare_panels"
+    dump_dir = out.parent / "foggy_bench_panels"
     dump_dir.mkdir(parents=True, exist_ok=True)
     for title, img in panels:
         safe = title.split()[0].replace("/", "_")
