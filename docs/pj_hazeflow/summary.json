@@ -1,0 +1,65 @@
+{
+  "original": {
+    "brightness": 128.046,
+    "contrast": 49.53,
+    "lap_var": 977.294,
+    "saturation": 42.227,
+    "fade": 0.419
+  },
+  "dcp": {
+    "brightness": 76.058,
+    "contrast": 48.004,
+    "lap_var": 1279.841,
+    "saturation": 82.786,
+    "fade": 0.157
+  },
+  "aodnet": {
+    "brightness": 77.075,
+    "contrast": 51.487,
+    "lap_var": 1617.692,
+    "saturation": 102.222,
+    "fade": 0.212
+  },
+  "dehazeformer": {
+    "brightness": 106.955,
+    "contrast": 56.436,
+    "lap_var": 1480.58,
+    "saturation": 57.244,
+    "fade": 0.3
+  },
+  "hazeflow": {
+    "brightness": 89.455,
+    "contrast": 56.998,
+    "lap_var": 1907.452,
+    "saturation": 97.261,
+    "fade": 0.181
+  },
+  "hazeflow_t1": {
+    "brightness": 89.144,
+    "contrast": 55.995,
+    "lap_var": 850.527,
+    "saturation": 96.824,
+    "fade": 0.196
+  },
+  "hazeflow_t2": {
+    "brightness": 80.765,
+    "contrast": 49.545,
+    "lap_var": 1621.063,
+    "saturation": 88.324,
+    "fade": 0.162
+  },
+  "hazeflow_t4": {
+    "brightness": 110.593,
+    "contrast": 66.131,
+    "lap_var": 2830.4,
+    "saturation": 89.679,
+    "fade": 0.208
+  },
+  "hazeflow_final": {
+    "brightness": 105.622,
+    "contrast": 60.036,
+    "lap_var": 1377.323,
+    "saturation": 83.482,
+    "fade": 0.206
+  }
+}

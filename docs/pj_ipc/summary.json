@@ -1,0 +1,15 @@
+{
+  "num_iter": 8,
+  "max_size": 1500,
+  "device": "cuda",
+  "gpu": "CUDA_VISIBLE_DEVICES=2 (RTX 3090)",
+  "dehazeformer_available": true,
+  "n_images": 16,
+  "excluded": ["pikachu.png (clean control, not counted)"],
+  "predictor": "predictor.pth (133017165 bytes)",
+  "critic": "critic.pth (45804627 bytes)",
+  "ipc_params_M": 43.16,
+  "ipc_total_seconds_16img": 61.92,
+  "ipc_tta_total_seconds_16img": 209.15,
+  "all_methods_total_seconds_16img": 273.77
+}

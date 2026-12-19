@@ -18,6 +18,7 @@ from matplotlib import font_manager
 from methods.aodnet import aodnet_dehaze, load_aodnet
 from methods.baseline import MSR_image, clahe
 from methods.dcp import dark_channel_prior
+from methods.dcp_opt import optimized_dark_channel_prior
 
 
 def _setup_chinese_font() -> None:
@@ -53,6 +54,7 @@ def main() -> None:
     panels.append(("CLAHE", clahe(image)))
     panels.append(("MSR", MSR_image(image)))
     panels.append(("DCP", dark_channel_prior(image)))
+    panels.append(("DCP-Opt", optimized_dark_channel_prior(image)))
 
     try:
         model, device = load_aodnet(args.weights)

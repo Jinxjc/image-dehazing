@@ -1,0 +1,399 @@
+{
+  "n": 16,
+  "mean_haze_original": 0.3732016608119011,
+  "mean_haze_dcp": 0.13093035807833076,
+  "mean_haze_opt": 0.22835502494126558,
+  "mean_brightness_original": 128.04541686175202,
+  "mean_brightness_dcp": 75.07265960960262,
+  "mean_brightness_opt": 97.15010685481599,
+  "mean_sharpness_dcp": 1336.2691099468807,
+  "mean_sharpness_opt": 1376.5896619029397,
+  "mean_saturation_dcp": 83.75675528371269,
+  "mean_saturation_opt": 53.533789711738834,
+  "rows": [
+    {
+      "image": "fishers.jpg",
+      "original": {
+        "brightness": 192.87278721098266,
+        "contrast": 36.42176495088513,
+        "sharpness": 42.23855927157081,
+        "saturation": 13.850828666907514,
+        "haze": 0.6828556656837463
+      },
+      "dcp": {
+        "brightness": 104.62388796062139,
+        "contrast": 55.46851542890482,
+        "sharpness": 364.25852135150313,
+        "saturation": 33.59296536307804,
+        "haze": 0.2787863314151764
+      },
+      "dcp_opt": {
+        "brightness": 143.99611068460982,
+        "contrast": 63.40615186188256,
+        "sharpness": 143.87725320028537,
+        "saturation": 18.029934745303468,
+        "haze": 0.47289571166038513
+      }
+    },
+    {
+      "image": "foggy-forest.jpg",
+      "original": {
+        "brightness": 130.5677112144363,
+        "contrast": 35.96240831667425,
+        "sharpness": 112.45062086017755,
+        "saturation": 67.18084231614515,
+        "haze": 0.3880961537361145
+      },
+      "dcp": {
+        "brightness": 69.1675063913765,
+        "contrast": 38.22913341452163,
+        "sharpness": 162.6631173816657,
+        "saturation": 147.56410064736048,
+        "haze": 0.11924847960472107
+      },
+      "dcp_opt": {
+        "brightness": 98.21273939629525,
+        "contrast": 37.91033257519843,
+        "sharpness": 181.2868147831049,
+        "saturation": 84.93445662086803,
+        "haze": 0.2608834505081177
+      }
+    },
+    {
+      "image": "foggy-school-morning.jpg",
+      "original": {
+        "brightness": 128.45689586733118,
+        "contrast": 35.137228016385684,
+        "sharpness": 167.53762360277642,
+        "saturation": 19.258690953998148,
+        "haze": 0.4366987347602844
+      },
+      "dcp": {
+        "brightness": 58.96128214175451,
+        "contrast": 36.347985549725465,
+        "sharpness": 647.8107207637336,
+        "saturation": 59.94235875270145,
+        "haze": 0.10795308649539948
+      },
+      "dcp_opt": {
+        "brightness": 83.31836545671062,
+        "contrast": 39.37706861246891,
+        "sharpness": 714.0438161054554,
+        "saturation": 24.716038900895338,
+        "haze": 0.21253755688667297
+      }
+    },
+    {
+      "image": "foggy_bench.jpg",
+      "original": {
+        "brightness": 159.26550208333333,
+        "contrast": 39.54617846973854,
+        "sharpness": 1203.0245082151694,
+        "saturation": 28.018664583333333,
+        "haze": 0.4605826139450073
+      },
+      "dcp": {
+        "brightness": 90.88189583333333,
+        "contrast": 39.814862715730705,
+        "sharpness": 1875.531412194375,
+        "saturation": 65.79481041666666,
+        "haze": 0.1341182142496109
+      },
+      "dcp_opt": {
+        "brightness": 120.00645,
+        "contrast": 43.46470963203942,
+        "sharpness": 2031.7307271110938,
+        "saturation": 35.391816666666664,
+        "haze": 0.25133079290390015
+      }
+    },
+    {
+      "image": "Foggy_Day_in_Brussels_by_BenHeine.jpg",
+      "original": {
+        "brightness": 83.3255982905983,
+        "contrast": 50.814712420595946,
+        "sharpness": 307.93915426440736,
+        "saturation": 0.0,
+        "haze": 0.25535568594932556
+      },
+      "dcp": {
+        "brightness": 34.9858138238573,
+        "contrast": 42.79721342058785,
+        "sharpness": 312.7426963270048,
+        "saturation": 0.0,
+        "haze": 0.07993082702159882
+      },
+      "dcp_opt": {
+        "brightness": 52.74969713861018,
+        "contrast": 49.10401105615998,
+        "sharpness": 364.69837920576947,
+        "saturation": 0.0,
+        "haze": 0.15223711729049683
+      }
+    },
+    {
+      "image": "foggy_morning_bills.jpg",
+      "original": {
+        "brightness": 126.3203731976251,
+        "contrast": 37.34815691525816,
+        "sharpness": 196.79373930335507,
+        "saturation": 19.55095419847328,
+        "haze": 0.39025643467903137
+      },
+      "dcp": {
+        "brightness": 78.74907548770145,
+        "contrast": 41.643219830352756,
+        "sharpness": 438.33005113645925,
+        "saturation": 80.80781594571671,
+        "haze": 0.14426502585411072
+      },
+      "dcp_opt": {
+        "brightness": 105.06173027989821,
+        "contrast": 48.392598895696366,
+        "sharpness": 515.0119641216338,
+        "saturation": 25.572637828668363,
+        "haze": 0.26403558254241943
+      }
+    },
+    {
+      "image": "foggy_oaks.jpg",
+      "original": {
+        "brightness": 135.18018105564647,
+        "contrast": 76.87670498294216,
+        "sharpness": 1902.362236653828,
+        "saturation": 19.326278641571196,
+        "haze": 0.41740450263023376
+      },
+      "dcp": {
+        "brightness": 89.67040200490999,
+        "contrast": 69.31822678509396,
+        "sharpness": 2276.5909310806073,
+        "saturation": 44.10264423076923,
+        "haze": 0.22150443494319916
+      },
+      "dcp_opt": {
+        "brightness": 108.79042553191489,
+        "contrast": 75.07637186560792,
+        "sharpness": 2187.8947688111402,
+        "saturation": 24.993744885433717,
+        "haze": 0.3034346401691437
+      }
+    },
+    {
+      "image": "foggyHouse.jpg",
+      "original": {
+        "brightness": 136.54655043284097,
+        "contrast": 39.08450014987903,
+        "sharpness": 128.16118113039434,
+        "saturation": 16.321860631306965,
+        "haze": 0.4541989862918854
+      },
+      "dcp": {
+        "brightness": 61.4072068532308,
+        "contrast": 53.49388051164697,
+        "sharpness": 565.7664957026417,
+        "saturation": 70.59673500061035,
+        "haze": 0.09786995500326157
+      },
+      "dcp_opt": {
+        "brightness": 89.41851329803467,
+        "contrast": 58.23220559432665,
+        "sharpness": 524.437234216059,
+        "saturation": 21.299296379089355,
+        "haze": 0.22854392230510712
+      }
+    },
+    {
+      "image": "FoggyKiss.jpg",
+      "original": {
+        "brightness": 103.56281171356669,
+        "contrast": 87.36695624042186,
+        "sharpness": 824.3929287729734,
+        "saturation": 0.0,
+        "haze": 0.31113573908805847
+      },
+      "dcp": {
+        "brightness": 62.70193796232746,
+        "contrast": 75.4370649582997,
+        "sharpness": 846.8760104476473,
+        "saturation": 0.0,
+        "haze": 0.15651659667491913
+      },
+      "dcp_opt": {
+        "brightness": 78.82566918325325,
+        "contrast": 73.25498125736726,
+        "sharpness": 912.076538549531,
+        "saturation": 0.0,
+        "haze": 0.216202974319458
+      }
+    },
+    {
+      "image": "Haze.jpg",
+      "original": {
+        "brightness": 131.04705833333333,
+        "contrast": 46.322292802853184,
+        "sharpness": 152.64933517749998,
+        "saturation": 43.21805833333333,
+        "haze": 0.408145010471344
+      },
+      "dcp": {
+        "brightness": 70.04679166666666,
+        "contrast": 39.63103500465173,
+        "sharpness": 209.75781156638888,
+        "saturation": 93.29065833333334,
+        "haze": 0.14776785671710968
+      },
+      "dcp_opt": {
+        "brightness": 89.32320833333333,
+        "contrast": 41.61781883648634,
+        "sharpness": 226.96837110999996,
+        "saturation": 55.08306666666667,
+        "haze": 0.24186061322689056
+      }
+    },
+    {
+      "image": "marin-headlands-bridge.jpg",
+      "original": {
+        "brightness": 139.7816650390625,
+        "contrast": 63.8530994740196,
+        "sharpness": 719.5848862591912,
+        "saturation": 16.661708697150736,
+        "haze": 0.45359334349632263
+      },
+      "dcp": {
+        "brightness": 74.60415469898896,
+        "contrast": 47.62511232913805,
+        "sharpness": 752.0408447259664,
+        "saturation": 65.14690803079044,
+        "haze": 0.1706673502922058
+      },
+      "dcp_opt": {
+        "brightness": 112.0974982766544,
+        "contrast": 63.11375458177607,
+        "sharpness": 835.0554170493355,
+        "saturation": 21.825159409466913,
+        "haze": 0.32777518033981323
+      }
+    },
+    {
+      "image": "meadows-foggy-smokey-sunbeams.jpg",
+      "original": {
+        "brightness": 106.729248046875,
+        "contrast": 54.264671736345335,
+        "sharpness": 2303.4867206892086,
+        "saturation": 73.57208633422852,
+        "haze": 0.22641640901565552
+      },
+      "dcp": {
+        "brightness": 69.74247741699219,
+        "contrast": 47.05716520736896,
+        "sharpness": 2970.077035064381,
+        "saturation": 109.85950978597005,
+        "haze": 0.061146993190050125
+      },
+      "dcp_opt": {
+        "brightness": 81.45337804158528,
+        "contrast": 47.3368438968819,
+        "sharpness": 2930.6569135037716,
+        "saturation": 92.98143895467122,
+        "haze": 0.10340448468923569
+      }
+    },
+    {
+      "image": "tiananmen1.png",
+      "original": {
+        "brightness": 144.30874074074075,
+        "contrast": 58.18638294856013,
+        "sharpness": 191.54510748903976,
+        "saturation": 87.67034074074074,
+        "haze": 0.4098346531391144
+      },
+      "dcp": {
+        "brightness": 93.17127777777777,
+        "contrast": 51.604848762249965,
+        "sharpness": 456.7826583822222,
+        "saturation": 141.9497111111111,
+        "haze": 0.16650696098804474
+      },
+      "dcp_opt": {
+        "brightness": 113.35294074074073,
+        "contrast": 55.50024173671251,
+        "sharpness": 490.39911094381347,
+        "saturation": 110.57057777777777,
+        "haze": 0.2522777020931244
+      }
+    },
+    {
+      "image": "trees.png",
+      "original": {
+        "brightness": 109.07272851141721,
+        "contrast": 31.41663781451844,
+        "sharpness": 50.530366335131596,
+        "saturation": 97.49134389445052,
+        "haze": 0.22808340191841125
+      },
+      "dcp": {
+        "brightness": 74.38925352337174,
+        "contrast": 27.195030008180872,
+        "sharpness": 42.81394801131465,
+        "saturation": 173.39694683963452,
+        "haze": 0.05398380756378174
+      },
+      "dcp_opt": {
+        "brightness": 90.36582522225136,
+        "contrast": 33.38348627895345,
+        "sharpness": 53.708134206197585,
+        "saturation": 122.93199159841018,
+        "haze": 0.1441485583782196
+      }
+    },
+    {
+      "image": "trees_foggy.jpg",
+      "original": {
+        "brightness": 91.87377796516377,
+        "contrast": 50.30097379231787,
+        "sharpness": 4512.664338111587,
+        "saturation": 82.83187084420318,
+        "haze": 0.17103105783462524
+      },
+      "dcp": {
+        "brightness": 64.51034282853303,
+        "contrast": 52.9115875358213,
+        "sharpness": 4966.291545679975,
+        "saturation": 128.9921780986763,
+        "haze": 0.05967596545815468
+      },
+      "dcp_opt": {
+        "brightness": 74.05567559970838,
+        "contrast": 54.2530250091032,
+        "sharpness": 5082.584657243019,
+        "saturation": 104.51488840285647,
+        "haze": 0.10062364488840103
+      }
+    },
+    {
+      "image": "wolf.jpg",
+      "original": {
+        "brightness": 129.81504008507852,
+        "contrast": 49.584950906703405,
+        "sharpness": 2821.3579571667387,
+        "saturation": 90.6873854712042,
+        "haze": 0.2775381803512573
+      },
+      "dcp": {
+        "brightness": 103.54924738219896,
+        "contrast": 46.260306843876286,
+        "sharpness": 4491.971959334203,
+        "saturation": 125.07074198298429,
+        "haze": 0.09494384378194809
+      },
+      "dcp_opt": {
+        "brightness": 113.3734824934555,
+        "contrast": 49.18664586792606,
+        "sharpness": 4831.0044902868285,
+        "saturation": 113.69558655104711,
+        "haze": 0.12148846685886383
+      }
+    }
+  ]
+}

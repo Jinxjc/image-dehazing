@@ -25,6 +25,7 @@ from methods.baseline import (
     log_transform,
 )
 from methods.dcp import dark_channel_prior
+from methods.dcp_opt import optimized_dark_channel_prior
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 
@@ -37,6 +38,7 @@ TRADITIONAL_METHODS = {
     "ssr": SSR_image,
     "msr": MSR_image,
     "dcp": dark_channel_prior,
+    "dcp_opt": optimized_dark_channel_prior,
 }
 
 
@@ -62,7 +64,7 @@ def main() -> None:
         "--method",
         type=str,
         default="dcp",
-        help="方法名: hist/laplacian/log/gamma/clahe/ssr/msr/dcp/aodnet/all/compare_core",
+        help="方法名: hist/laplacian/log/gamma/clahe/ssr/msr/dcp/dcp_opt/aodnet/all/compare_core",
     )
     parser.add_argument("--weights", type=str, default="weights/dehazer.pth", help="AOD-Net 权重路径")
     args = parser.parse_args()
@@ -78,7 +80,7 @@ def main() -> None:
     if args.method == "all":
         methods = list(TRADITIONAL_METHODS.keys()) + ["aodnet"]
     elif args.method == "compare_core":
-        methods = ["clahe", "msr", "dcp", "aodnet"]
+        methods = ["clahe", "msr", "dcp", "dcp_opt", "aodnet"]
     else:
         methods = [args.method]
 
