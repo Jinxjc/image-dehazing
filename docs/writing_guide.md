@@ -1,6 +1,6 @@
 # 报告和 PPT 图表对应
 
-报告正文已经写在 `report/main.tex`。补 PPT 时按下面的图表顺序取材料，数字与报告表格保持一致。
+报告正文已经写在 `report/main.tex`。汇报 PPT 直接用下面的图、表和数字，不必再重新跑深度学习推理。数字与报告表格保持一致。
 
 ## 图表对应
 
@@ -33,3 +33,14 @@
 11. 分工
 
 每页只放一个对比结论。浅青框标出的是 AURA。
+
+## 做 PPT 时直接取这些文件
+
+- 原图：`data/input/`
+- 指定样例结果：`results/batch/dl_select/foggy_bench_dl_select.png`
+- 机器学习对照：`results/batch/fr_dcp/`
+- 三种复现：`results/cases/<图像名>/dehazeformer.png`、`ipc_dehaze.png`、`hazeflow.png`
+- 报告图：`report/figures/fig_dataset.png`、`fig_pipeline.png`、`fig_bench.png`、`fig_scenes_a.png`、`fig_scenes_b.png`、`fig_ml_metrics.png`、`fig_ml_brightness.png`、`fig_failures.png`
+- 平均数：`results/metrics/all_methods.json`
+
+标题页成员目前只写徐榆航，其余三名成员姓名和学号留空。

@@ -310,29 +310,25 @@ AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运�
 本文的任务是去掉真实雾图的背景雾，并保留前景。本组主方法是深度学习架构 AURA。它由深度恢复骨干和场景一致性评估组成。16 张图上，它的平均亮度为 122.0，饱和度为 49.3，透射率雾密度由 0.414 降到 0.275。FR-DCP 是优化后的机器学习方法，它比原始 DCP 更亮、颜色更稳，但案例图里仍比 AURA 更暗、残雾更多。三种深度学习复现各有局限：DehazeFormer 常常仍偏雾，IPC-Dehaze 未必最清楚，HazeFlow 容易偏色。浓雾图仍有残雾，无参考指标也不能单独决定最终输出。
 
 \section{成员分工}
-提交前把姓名、学号和实际负责内容改成真实信息。
 
 \begin{table}[H]
-  \caption{小组成员建议分工与对应章节}
+  \caption{小组成员分工}
   \label{tab:contributions}
   \begin{tabularx}{\linewidth}{@{}l l Y l@{}}
     \toprule
     姓名 & 学号 & 负责内容 & 对应章节 \\
     \midrule
-    徐榆航 & （待填写。） & 负责 AURA 的方法与架构，以及与机器学习方法 FR-DCP 的案例对照
-          & 第~\ref{sec:aura}、\ref{sec:baseline-comparison}~节 \\
+    徐榆航 &  & 负责完成深度学习方法、结果以及报告撰写
+          & 第~\ref{sec:aura}、\ref{sec:experiments}、\ref{sec:baseline-comparison}、\ref{sec:conclusion}~节 \\
     \addlinespace
-    （待填写。） & （待填写。） & 负责传统增强、DCP、FR-DCP 和 AOD-Net 的本地实现与批量结果
-          & 第~\ref{sec:baseline}~节 \\
+    \rule{4.2em}{0.4pt} & \rule{4.2em}{0.4pt} &  &  \\
     \addlinespace
-    （待填写。） & （待填写。） & 负责三种深度学习复现的整理与定量对照
-          & 第~\ref{sec:deep}~节 \\
+    \rule{4.2em}{0.4pt} & \rule{4.2em}{0.4pt} &  &  \\
     \addlinespace
-    （待填写。） & （待填写。） & 整理数据与指标，制作图表，分析失败案例，并统稿和准备 PPT
-          & 第~\ref{sec:data}、\ref{sec:experiments}、\ref{sec:limitations}、\ref{sec:conclusion}~节 \\
+    \rule{4.2em}{0.4pt} & \rule{4.2em}{0.4pt} &  &  \\
     \bottomrule
   \end{tabularx}
-  \Description{四名成员分别负责 AURA 与案例对照、机器学习实现、深度学习复现、数据图表与统稿。徐榆航以外的姓名和全部学号待填。}
+  \Description{徐榆航负责完成深度学习方法、结果以及报告撰写。其余三名成员的姓名、学号和分工留空。}
 \end{table}
 
 \bibliographystyle{gbt7714-numerical}
