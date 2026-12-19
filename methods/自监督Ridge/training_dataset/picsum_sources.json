@@ -1,0 +1,390 @@
+{
+  "source": "https://picsum.photos",
+  "count": 64,
+  "records": [
+    {
+      "file": "clock_00.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-00/640/480.jpg",
+      "bytes": 33756,
+      "sha256": "4c37e8bf92380bc26ac4afb82675c373fcfb4d2b84f5c6b46f97cc0af42a1629"
+    },
+    {
+      "file": "clock_01.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-01/640/480.jpg",
+      "bytes": 36203,
+      "sha256": "ecf5d3ead0c6223f42c785c020fb83ca5072d25852b522894d82ecc746179727"
+    },
+    {
+      "file": "clock_02.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-02/640/480.jpg",
+      "bytes": 41052,
+      "sha256": "f4d8a96f9476e6fa6ddf3b1e7df9159bd0c1f5720511c17dcaf8810bfa7b03cb"
+    },
+    {
+      "file": "clock_03.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-03/640/480.jpg",
+      "bytes": 36541,
+      "sha256": "30957127a7d3e3a0549181b457c26f7bba161456e8239376b2303f9eb18c362c"
+    },
+    {
+      "file": "clock_04.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-04/640/480.jpg",
+      "bytes": 24187,
+      "sha256": "1c222253fbd9ebe9efa8a470740d210b9a46a31573feb1c0122e89d7d9b68cdb"
+    },
+    {
+      "file": "clock_05.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-05/640/480.jpg",
+      "bytes": 23619,
+      "sha256": "7f29ab7781980eb24a9576cc3e81ae95648a78043fbe59498161e01473e32fe9"
+    },
+    {
+      "file": "clock_06.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-06/640/480.jpg",
+      "bytes": 31224,
+      "sha256": "f075b1958f716931fab983569ab2f5ebcc3088620d8f61ff0eda463b6d488c61"
+    },
+    {
+      "file": "clock_07.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-07/640/480.jpg",
+      "bytes": 31910,
+      "sha256": "3517ad99f8d8cc0e93128317df63b5f93fe34ec73f3f92892fe20976bfb3289e"
+    },
+    {
+      "file": "clock_08.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-08/640/480.jpg",
+      "bytes": 79650,
+      "sha256": "aa10801f3003ee3449a6fad3f1df9f6f95b821fc579a07b1875aa8daed34571b"
+    },
+    {
+      "file": "clock_09.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-09/640/480.jpg",
+      "bytes": 57249,
+      "sha256": "c360855484bbbfde3749fc4e2507f90b0143a4a013378300e850efc26d1e63a7"
+    },
+    {
+      "file": "clock_10.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-10/640/480.jpg",
+      "bytes": 51012,
+      "sha256": "3ae0d51ac753a578aa729455e2a91510887157f6615ba67eb05cd28219ad1a85"
+    },
+    {
+      "file": "clock_11.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-11/640/480.jpg",
+      "bytes": 116082,
+      "sha256": "28332fb132870fa767d05c29dd5488321e5d4f1c54e4435852fb05cfb3cff7c3"
+    },
+    {
+      "file": "clock_12.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-12/640/480.jpg",
+      "bytes": 22937,
+      "sha256": "50c61c896c6450961fae93fb566bc1acc08e371179e4f391770e76d7d48d6f66"
+    },
+    {
+      "file": "clock_13.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-13/640/480.jpg",
+      "bytes": 60725,
+      "sha256": "2fcb13914454c348393f4a5eca50d1ff1e72741ad1de8e04e9178bb436dc1677"
+    },
+    {
+      "file": "clock_14.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-14/640/480.jpg",
+      "bytes": 45874,
+      "sha256": "d5d4ac2768beea4695435a8558d0941ed351ff64ab86ad0c9dabd533ba55f199"
+    },
+    {
+      "file": "clock_15.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-15/640/480.jpg",
+      "bytes": 57249,
+      "sha256": "c360855484bbbfde3749fc4e2507f90b0143a4a013378300e850efc26d1e63a7"
+    },
+    {
+      "file": "clock_16.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-16/640/480.jpg",
+      "bytes": 59567,
+      "sha256": "d2378656bd79c1a7c3850e5d6b342739443241f401c4a07883a1041a8a1b76a2"
+    },
+    {
+      "file": "clock_17.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-17/640/480.jpg",
+      "bytes": 12449,
+      "sha256": "9d3a8fc604754eba2503eff09579510a775170437f6a8782a02f5e48115fda52"
+    },
+    {
+      "file": "clock_18.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-18/640/480.jpg",
+      "bytes": 58464,
+      "sha256": "a9f8a8594d9a578184d72f8571117755b5b45cfccbb7098125749cb4d3077b98"
+    },
+    {
+      "file": "clock_19.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-19/640/480.jpg",
+      "bytes": 43155,
+      "sha256": "45ba3c00c39b9917ef9e604df4c12cf189bb3ef1da27e6fb95cb49612cb52c10"
+    },
+    {
+      "file": "clock_20.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-20/640/480.jpg",
+      "bytes": 22213,
+      "sha256": "63ffe230312f4c1ca8beadcb715d3eaeff47eb681e75c30aeed75edb2731c704"
+    },
+    {
+      "file": "clock_21.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-21/640/480.jpg",
+      "bytes": 46517,
+      "sha256": "fec56a07a4350b4bc094f9e24a4106666963eb2c5c7d5368e3e757e089915a1c"
+    },
+    {
+      "file": "clock_22.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-22/640/480.jpg",
+      "bytes": 49065,
+      "sha256": "a3b8d96caff0cec58944bf13b18d9c81d52bb672ab60fbbe74b5cfb0adb1d4fa"
+    },
+    {
+      "file": "clock_23.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-23/640/480.jpg",
+      "bytes": 35204,
+      "sha256": "e7a694cfad74550a775825971a31d0e34d3329dae45482412cff3d3bb348a929"
+    },
+    {
+      "file": "clock_24.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-24/640/480.jpg",
+      "bytes": 60099,
+      "sha256": "601945c369830b361a02301a2974f3202bca968a5d3abde053be5be8ef3ccf14"
+    },
+    {
+      "file": "clock_25.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-25/640/480.jpg",
+      "bytes": 39455,
+      "sha256": "aba7b4d703a740a595d5d55b586458f4f1e5ac91aa21c0f8aa5053be5eca5d6a"
+    },
+    {
+      "file": "clock_26.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-26/640/480.jpg",
+      "bytes": 13061,
+      "sha256": "86514dd040ad79b919265593880b084c3af3b7bcf2cf2039000463321dc977dd"
+    },
+    {
+      "file": "clock_27.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-27/640/480.jpg",
+      "bytes": 44286,
+      "sha256": "6df4c1750c696cbfe26423cdd8bed2918a2299b27b47392bfa363ab0431b2e8c"
+    },
+    {
+      "file": "clock_28.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-28/640/480.jpg",
+      "bytes": 63689,
+      "sha256": "46fab2ff3738ebf349e345f506e0659d3dd0a00717bcd6570c9662609fc87fbf"
+    },
+    {
+      "file": "clock_29.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-29/640/480.jpg",
+      "bytes": 53210,
+      "sha256": "6aa751a585237d2faef6599d2156adab5b67908d80f894aaa8cd95e9513a3931"
+    },
+    {
+      "file": "clock_30.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-30/640/480.jpg",
+      "bytes": 77659,
+      "sha256": "9bf104307cbb41779d88286457e9d67282aa03b43eb877d872e88c318d8bbd2f"
+    },
+    {
+      "file": "clock_31.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-31/640/480.jpg",
+      "bytes": 32526,
+      "sha256": "e82084e6b266f74e0cd63aae17f0ec8bd6bbece3c17291c82c940a9c6dea3881"
+    },
+    {
+      "file": "clock_32.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-32/640/480.jpg",
+      "bytes": 36567,
+      "sha256": "720dddee14040ed1f5f49f560fa004b28f55a0461533a756ecd5fdefa13f6854"
+    },
+    {
+      "file": "clock_33.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-33/640/480.jpg",
+      "bytes": 86758,
+      "sha256": "3b179ac77f1b7e747bc814c6a91ecc3e4ec441d2cfc36412e49cbb182c810455"
+    },
+    {
+      "file": "clock_34.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-34/640/480.jpg",
+      "bytes": 73674,
+      "sha256": "2221a13021814a300dd752e8dde237d1166dc6d07bc2d0ffb02ddf67ce8986a7"
+    },
+    {
+      "file": "clock_35.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-35/640/480.jpg",
+      "bytes": 84684,
+      "sha256": "4b13b963bc1f83fd235e706549946b930e8e11512ae4ed4deb35ee3c174796d7"
+    },
+    {
+      "file": "clock_36.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-36/640/480.jpg",
+      "bytes": 56373,
+      "sha256": "cbc8ccca73602e429976896817c971664c7291f151df1d55445865f4bb8ea3ff"
+    },
+    {
+      "file": "clock_37.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-37/640/480.jpg",
+      "bytes": 20961,
+      "sha256": "2d4413500c4ed4f9a1e14e801004bf407396e3b20ae04525191c731560bb882c"
+    },
+    {
+      "file": "clock_38.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-38/640/480.jpg",
+      "bytes": 61189,
+      "sha256": "fd4d98a42e948cf54a383b2e5325ce5673087f4681bcc54264a3abd38f8a3448"
+    },
+    {
+      "file": "clock_39.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-39/640/480.jpg",
+      "bytes": 45540,
+      "sha256": "a52e608231301bed1c37d79a8616aa3c2ec25bc6823c383087b9ff639c574e88"
+    },
+    {
+      "file": "clock_40.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-40/640/480.jpg",
+      "bytes": 20186,
+      "sha256": "4d8b5dd9d3144ac66dfa3a8a384d18ae2aa9f0edfed2922fb8a2e12e3c048a4f"
+    },
+    {
+      "file": "clock_41.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-41/640/480.jpg",
+      "bytes": 43687,
+      "sha256": "ffac22de9a6d7fe410e5563844c4f07b7f6e04d62f57eda69d93e162fea25797"
+    },
+    {
+      "file": "clock_42.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-42/640/480.jpg",
+      "bytes": 45507,
+      "sha256": "57f70165cb89318eb8f6aaa9200859674b9807fefe6cd5ff12fd9b765cd68d43"
+    },
+    {
+      "file": "clock_43.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-43/640/480.jpg",
+      "bytes": 26031,
+      "sha256": "10cea540c77427564f86b44eba733e3b2fe50f0a747777db58528b33bbddff37"
+    },
+    {
+      "file": "clock_44.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-44/640/480.jpg",
+      "bytes": 61003,
+      "sha256": "8d10be2a8929758eae3c7688a9322181c2e868eca2a3404b07937b9289dbbdee"
+    },
+    {
+      "file": "clock_45.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-45/640/480.jpg",
+      "bytes": 8650,
+      "sha256": "55a53e729ea247afb94a8c0786def843f9f36ef59afc4e5c88bffe74cef33ca3"
+    },
+    {
+      "file": "clock_46.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-46/640/480.jpg",
+      "bytes": 21645,
+      "sha256": "5f8d132b8cc7e6ad0172f5a81b91a71bb71aaaadf4848620ea6d7636d51bfb2d"
+    },
+    {
+      "file": "clock_47.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-47/640/480.jpg",
+      "bytes": 56878,
+      "sha256": "9e2580a9d45957ebe4db8bb0266846cc53c6b3a73be6007c008b5d84d80657d5"
+    },
+    {
+      "file": "clock_48.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-48/640/480.jpg",
+      "bytes": 27197,
+      "sha256": "115c371606eb3d5ee608bb53551b5e297baa44758860e1a6143aa7684ecfbbd8"
+    },
+    {
+      "file": "clock_49.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-49/640/480.jpg",
+      "bytes": 32486,
+      "sha256": "e257ce75bd0662628254ebe9838b6f812852cfab465f9cba56e5f51710027b44"
+    },
+    {
+      "file": "clock_50.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-50/640/480.jpg",
+      "bytes": 51012,
+      "sha256": "3ae0d51ac753a578aa729455e2a91510887157f6615ba67eb05cd28219ad1a85"
+    },
+    {
+      "file": "clock_51.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-51/640/480.jpg",
+      "bytes": 16356,
+      "sha256": "8823d31d0d656de519715e2cea4be275d79149b65f7da4ac65a287ec44f8302d"
+    },
+    {
+      "file": "clock_52.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-52/640/480.jpg",
+      "bytes": 25223,
+      "sha256": "e68a706ba6e22080072e599751e4fc182c7186540864f8ea98c444c8eb7f2cc6"
+    },
+    {
+      "file": "clock_53.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-53/640/480.jpg",
+      "bytes": 30111,
+      "sha256": "8e0e3319945cab8ceaf8646f374d2fb6c504b8654fa8cce9c1dfad0da67034b6"
+    },
+    {
+      "file": "clock_54.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-54/640/480.jpg",
+      "bytes": 36644,
+      "sha256": "a1f92027cc1ca3fbbe0b5304f1f378f53c6c9b94815994ef6f4f0d016c73771b"
+    },
+    {
+      "file": "clock_55.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-55/640/480.jpg",
+      "bytes": 41254,
+      "sha256": "79dd1131c5561d631430079a572f10d136fa49c6f23db817bb4bb31efaed8933"
+    },
+    {
+      "file": "clock_56.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-56/640/480.jpg",
+      "bytes": 24403,
+      "sha256": "11fd2490b19be61fc0feb22a6b1c93ad1a5df1503ffd72cdcd29116559df22bc"
+    },
+    {
+      "file": "clock_57.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-57/640/480.jpg",
+      "bytes": 34662,
+      "sha256": "08bb18744d9d4343a960ccc5f6ea3820bda287b1ced7c95d1b5a6714edc16d10"
+    },
+    {
+      "file": "clock_58.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-58/640/480.jpg",
+      "bytes": 35944,
+      "sha256": "ba1f025011a6834f89f263af19f60c7950cac4c98f32139c623f554348d3a0b1"
+    },
+    {
+      "file": "clock_59.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-59/640/480.jpg",
+      "bytes": 24465,
+      "sha256": "ce0aac730547765d938681422f46cdcd27d39870b1c54c330ca4bde31c47da86"
+    },
+    {
+      "file": "clock_60.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-60/640/480.jpg",
+      "bytes": 22506,
+      "sha256": "3ad08a7593755d33cf3ffb6690056cb5c807f984aecb265ca3d2def8a9e8050d"
+    },
+    {
+      "file": "clock_61.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-61/640/480.jpg",
+      "bytes": 24171,
+      "sha256": "82d3cdf8ff9bab2f5ce9062d3a1a0135d17656a463d7f2015c34afadd142ba5d"
+    },
+    {
+      "file": "clock_62.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-62/640/480.jpg",
+      "bytes": 44563,
+      "sha256": "f00892c4c980d57a65168f9a9bd829c752d59fe6c0c3dbdb3a776ad0db1a4041"
+    },
+    {
+      "file": "clock_63.jpg",
+      "url": "https://picsum.photos/seed/codex-dehaze-2026-63/640/480.jpg",
+      "bytes": 22783,
+      "sha256": "1b13607b6091d2c03f0df69bcf1d747605dd325ee4be97ad9557f303fd156bbd"
+    }
+  ]
+}

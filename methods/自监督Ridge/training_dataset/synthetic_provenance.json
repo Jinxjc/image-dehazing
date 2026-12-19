@@ -1,0 +1,902 @@
+{
+  "description": "64-image expanded self-supervised training set from Picsum clear photos",
+  "count": 64,
+  "records": [
+    {
+      "file": "clock_00.png",
+      "clear_source": "clock_00.jpg",
+      "base_transmission": 0.3143474411097357,
+      "gradient_x": -0.16537866210068825,
+      "gradient_y": -0.08413968160461352,
+      "atmospheric_rgb": [
+        0.8956257700920105,
+        0.8779330849647522,
+        0.8679707050323486
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5355839133262634
+    },
+    {
+      "file": "clock_01.png",
+      "clear_source": "clock_01.jpg",
+      "base_transmission": 0.5599353029144731,
+      "gradient_x": 0.03169702957952514,
+      "gradient_y": -0.15083380163430957,
+      "atmospheric_rgb": [
+        0.9326786994934082,
+        0.9089280366897583,
+        0.9229761958122253
+      ],
+      "transmission_min": 0.40308424830436707,
+      "transmission_max": 0.754470944404602
+    },
+    {
+      "file": "clock_02.png",
+      "clear_source": "clock_02.jpg",
+      "base_transmission": 0.4631681973126789,
+      "gradient_x": -0.11816472331341661,
+      "gradient_y": 0.16321120443133152,
+      "atmospheric_rgb": [
+        0.9568818807601929,
+        0.9487947225570679,
+        0.9565859436988831
+      ],
+      "transmission_min": 0.34551453590393066,
+      "transmission_max": 0.6209877729415894
+    },
+    {
+      "file": "clock_03.png",
+      "clear_source": "clock_03.jpg",
+      "base_transmission": 0.42423864416806867,
+      "gradient_x": -0.022463785781689005,
+      "gradient_y": -0.04410597419511586,
+      "atmospheric_rgb": [
+        0.7829390168190002,
+        0.7628386616706848,
+        0.8048355579376221
+      ],
+      "transmission_min": 0.29135650396347046,
+      "transmission_max": 0.49697262048721313
+    },
+    {
+      "file": "clock_04.png",
+      "clear_source": "clock_04.jpg",
+      "base_transmission": 0.5771233443481182,
+      "gradient_x": -0.0005596621888339925,
+      "gradient_y": -0.176457161608094,
+      "atmospheric_rgb": [
+        0.7602435946464539,
+        0.7437578439712524,
+        0.7651810646057129
+      ],
+      "transmission_min": 0.3865741491317749,
+      "transmission_max": 0.8135223388671875
+    },
+    {
+      "file": "clock_05.png",
+      "clear_source": "clock_05.jpg",
+      "base_transmission": 0.6287925807684565,
+      "gradient_x": -0.03745132755609598,
+      "gradient_y": 0.004082653800765418,
+      "atmospheric_rgb": [
+        0.8920883536338806,
+        0.8955700993537903,
+        0.841047465801239
+      ],
+      "transmission_min": 0.48424920439720154,
+      "transmission_max": 0.7882294654846191
+    },
+    {
+      "file": "clock_06.png",
+      "clear_source": "clock_06.jpg",
+      "base_transmission": 0.46359043426004193,
+      "gradient_x": 0.01633277803860178,
+      "gradient_y": -0.16661365126219646,
+      "atmospheric_rgb": [
+        0.7070540189743042,
+        0.7757046222686768,
+        0.7771711945533752
+      ],
+      "transmission_min": 0.297620952129364,
+      "transmission_max": 0.6358968615531921
+    },
+    {
+      "file": "clock_07.png",
+      "clear_source": "clock_07.jpg",
+      "base_transmission": 0.5558309378829456,
+      "gradient_x": -0.09988612061661871,
+      "gradient_y": -0.12367508740570378,
+      "atmospheric_rgb": [
+        0.9270554780960083,
+        0.9166379570960999,
+        0.9108867049217224
+      ],
+      "transmission_min": 0.35725492238998413,
+      "transmission_max": 0.7043198943138123
+    },
+    {
+      "file": "clock_08.png",
+      "clear_source": "clock_08.jpg",
+      "base_transmission": 0.6169818770024824,
+      "gradient_x": 0.09711294029873135,
+      "gradient_y": 0.08479535281079875,
+      "atmospheric_rgb": [
+        0.8121352195739746,
+        0.7811622619628906,
+        0.811997652053833
+      ],
+      "transmission_min": 0.48532792925834656,
+      "transmission_max": 0.7382611632347107
+    },
+    {
+      "file": "clock_09.png",
+      "clear_source": "clock_09.jpg",
+      "base_transmission": 0.592763031718317,
+      "gradient_x": -0.12321745719200944,
+      "gradient_y": -0.10746547824397061,
+      "atmospheric_rgb": [
+        0.8942750096321106,
+        0.8753296136856079,
+        0.8758222460746765
+      ],
+      "transmission_min": 0.34215426445007324,
+      "transmission_max": 0.8164334297180176
+    },
+    {
+      "file": "clock_10.png",
+      "clear_source": "clock_10.jpg",
+      "base_transmission": 0.4930464054314126,
+      "gradient_x": -0.13480385583505283,
+      "gradient_y": 0.10334280955061959,
+      "atmospheric_rgb": [
+        0.9384444355964661,
+        0.9567609429359436,
+        0.9133604168891907
+      ],
+      "transmission_min": 0.30624133348464966,
+      "transmission_max": 0.6348831653594971
+    },
+    {
+      "file": "clock_11.png",
+      "clear_source": "clock_11.jpg",
+      "base_transmission": 0.6358443574044912,
+      "gradient_x": 0.03259055455885626,
+      "gradient_y": -0.12733281580170575,
+      "atmospheric_rgb": [
+        0.9029046893119812,
+        0.8930438160896301,
+        0.8942469954490662
+      ],
+      "transmission_min": 0.38784754276275635,
+      "transmission_max": 0.7512001991271973
+    },
+    {
+      "file": "clock_12.png",
+      "clear_source": "clock_12.jpg",
+      "base_transmission": 0.43350545991690836,
+      "gradient_x": -0.16046715780633505,
+      "gradient_y": -0.14469693087984464,
+      "atmospheric_rgb": [
+        0.8897426128387451,
+        0.9438099265098572,
+        0.8959705233573914
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.6144636273384094
+    },
+    {
+      "file": "clock_13.png",
+      "clear_source": "clock_13.jpg",
+      "base_transmission": 0.43882464973585344,
+      "gradient_x": 0.150986463583075,
+      "gradient_y": -0.04139571688745655,
+      "atmospheric_rgb": [
+        0.8361499905586243,
+        0.7974215745925903,
+        0.8578349351882935
+      ],
+      "transmission_min": 0.29210376739501953,
+      "transmission_max": 0.5649986267089844
+    },
+    {
+      "file": "clock_14.png",
+      "clear_source": "clock_14.jpg",
+      "base_transmission": 0.4040318400778241,
+      "gradient_x": -0.14266634163341957,
+      "gradient_y": -0.0747127184654168,
+      "atmospheric_rgb": [
+        0.866439938545227,
+        0.82486891746521,
+        0.8460258841514587
+      ],
+      "transmission_min": 0.24573230743408203,
+      "transmission_max": 0.6005553007125854
+    },
+    {
+      "file": "clock_15.png",
+      "clear_source": "clock_15.jpg",
+      "base_transmission": 0.5703878290936691,
+      "gradient_x": -0.005132791147740179,
+      "gradient_y": -0.015863947083075647,
+      "atmospheric_rgb": [
+        0.8166024088859558,
+        0.8327955007553101,
+        0.8317855000495911
+      ],
+      "transmission_min": 0.4329450726509094,
+      "transmission_max": 0.7266418933868408
+    },
+    {
+      "file": "clock_16.png",
+      "clear_source": "clock_16.jpg",
+      "base_transmission": 0.3803081486256341,
+      "gradient_x": -0.06731913700634672,
+      "gradient_y": -0.102923136389517,
+      "atmospheric_rgb": [
+        0.8922034502029419,
+        0.876494288444519,
+        0.8487998843193054
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5171050429344177
+    },
+    {
+      "file": "clock_17.png",
+      "clear_source": "clock_17.jpg",
+      "base_transmission": 0.4470037572994774,
+      "gradient_x": -0.1565991751731421,
+      "gradient_y": 0.10718466168644208,
+      "atmospheric_rgb": [
+        0.8998107314109802,
+        0.8996371626853943,
+        0.8925333619117737
+      ],
+      "transmission_min": 0.335834801197052,
+      "transmission_max": 0.5790022611618042
+    },
+    {
+      "file": "clock_18.png",
+      "clear_source": "clock_18.jpg",
+      "base_transmission": 0.3507501883571492,
+      "gradient_x": 0.17620707513098022,
+      "gradient_y": 0.09620872966867555,
+      "atmospheric_rgb": [
+        0.9519029259681702,
+        0.9499140381813049,
+        0.9297645092010498
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5908438563346863
+    },
+    {
+      "file": "clock_19.png",
+      "clear_source": "clock_19.jpg",
+      "base_transmission": 0.6443888559680879,
+      "gradient_x": 0.07295385903036306,
+      "gradient_y": 0.09212357649353986,
+      "atmospheric_rgb": [
+        0.8079527616500854,
+        0.8476518392562866,
+        0.8256818056106567
+      ],
+      "transmission_min": 0.5237403512001038,
+      "transmission_max": 0.7837870121002197
+    },
+    {
+      "file": "clock_20.png",
+      "clear_source": "clock_20.jpg",
+      "base_transmission": 0.5093598641925074,
+      "gradient_x": 0.1726446837938948,
+      "gradient_y": -0.11097517236887841,
+      "atmospheric_rgb": [
+        0.933629035949707,
+        0.9019194841384888,
+        0.8967976570129395
+      ],
+      "transmission_min": 0.30207473039627075,
+      "transmission_max": 0.6844364404678345
+    },
+    {
+      "file": "clock_21.png",
+      "clear_source": "clock_21.jpg",
+      "base_transmission": 0.6629777631386874,
+      "gradient_x": 0.14150249994292463,
+      "gradient_y": 0.11179865722705856,
+      "atmospheric_rgb": [
+        0.9325276613235474,
+        0.9320714473724365,
+        0.9063968062400818
+      ],
+      "transmission_min": 0.486175537109375,
+      "transmission_max": 0.8103679418563843
+    },
+    {
+      "file": "clock_22.png",
+      "clear_source": "clock_22.jpg",
+      "base_transmission": 0.4607720450086544,
+      "gradient_x": 0.15162421549319477,
+      "gradient_y": 0.10280562501641244,
+      "atmospheric_rgb": [
+        0.7932789325714111,
+        0.7776606678962708,
+        0.7705925703048706
+      ],
+      "transmission_min": 0.31392011046409607,
+      "transmission_max": 0.706447958946228
+    },
+    {
+      "file": "clock_23.png",
+      "clear_source": "clock_23.jpg",
+      "base_transmission": 0.31003550441198047,
+      "gradient_x": 0.12277322412220992,
+      "gradient_y": -0.16782176047773345,
+      "atmospheric_rgb": [
+        0.7601655721664429,
+        0.7279340624809265,
+        0.7165828943252563
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5531771779060364
+    },
+    {
+      "file": "clock_24.png",
+      "clear_source": "clock_24.jpg",
+      "base_transmission": 0.5238212276857831,
+      "gradient_x": -0.04828319661172986,
+      "gradient_y": 0.0851127176761246,
+      "atmospheric_rgb": [
+        0.9024802446365356,
+        0.8821457028388977,
+        0.8860496282577515
+      ],
+      "transmission_min": 0.40736743807792664,
+      "transmission_max": 0.6790746450424194
+    },
+    {
+      "file": "clock_25.png",
+      "clear_source": "clock_25.jpg",
+      "base_transmission": 0.6789364886686899,
+      "gradient_x": 0.1293689183958051,
+      "gradient_y": -0.09332167223563057,
+      "atmospheric_rgb": [
+        0.8392866849899292,
+        0.8099797964096069,
+        0.7853872179985046
+      ],
+      "transmission_min": 0.46219146251678467,
+      "transmission_max": 0.854455828666687
+    },
+    {
+      "file": "clock_26.png",
+      "clear_source": "clock_26.jpg",
+      "base_transmission": 0.6024301613770051,
+      "gradient_x": 0.0726189683791637,
+      "gradient_y": -0.1591805373360506,
+      "atmospheric_rgb": [
+        0.8153148293495178,
+        0.801112174987793,
+        0.7922781109809875
+      ],
+      "transmission_min": 0.3416843116283417,
+      "transmission_max": 0.8618781566619873
+    },
+    {
+      "file": "clock_27.png",
+      "clear_source": "clock_27.jpg",
+      "base_transmission": 0.31855171050274605,
+      "gradient_x": -0.10014618779893136,
+      "gradient_y": 0.006460490530174473,
+      "atmospheric_rgb": [
+        0.9138143062591553,
+        0.9073922038078308,
+        0.8833429217338562
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5082595348358154
+    },
+    {
+      "file": "clock_28.png",
+      "clear_source": "clock_28.jpg",
+      "base_transmission": 0.3449476284434339,
+      "gradient_x": 0.00484638124492387,
+      "gradient_y": -0.06553642731359507,
+      "atmospheric_rgb": [
+        0.9424728155136108,
+        0.9207093119621277,
+        0.9032962322235107
+      ],
+      "transmission_min": 0.21344400942325592,
+      "transmission_max": 0.437010794878006
+    },
+    {
+      "file": "clock_29.png",
+      "clear_source": "clock_29.jpg",
+      "base_transmission": 0.37523406858367214,
+      "gradient_x": 0.15090194349370067,
+      "gradient_y": 0.0522621776725955,
+      "atmospheric_rgb": [
+        0.8088681101799011,
+        0.8556842803955078,
+        0.8115954399108887
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.6088689565658569
+    },
+    {
+      "file": "clock_30.png",
+      "clear_source": "clock_30.jpg",
+      "base_transmission": 0.49584950115918247,
+      "gradient_x": -0.033032370399298766,
+      "gradient_y": 0.09373499992522788,
+      "atmospheric_rgb": [
+        0.8733794093132019,
+        0.8172083497047424,
+        0.8415212035179138
+      ],
+      "transmission_min": 0.3759489059448242,
+      "transmission_max": 0.5889748334884644
+    },
+    {
+      "file": "clock_31.png",
+      "clear_source": "clock_31.jpg",
+      "base_transmission": 0.6282852887009069,
+      "gradient_x": 0.10512364214080527,
+      "gradient_y": -0.023316416998403755,
+      "atmospheric_rgb": [
+        0.8948517441749573,
+        0.9532157182693481,
+        0.9097890257835388
+      ],
+      "transmission_min": 0.5350262522697449,
+      "transmission_max": 0.7962387800216675
+    },
+    {
+      "file": "clock_32.png",
+      "clear_source": "clock_32.jpg",
+      "base_transmission": 0.37897881979385084,
+      "gradient_x": -0.10825414830233253,
+      "gradient_y": -0.0030898351774643618,
+      "atmospheric_rgb": [
+        0.7377988696098328,
+        0.7455633878707886,
+        0.7818102836608887
+      ],
+      "transmission_min": 0.25191372632980347,
+      "transmission_max": 0.5064870119094849
+    },
+    {
+      "file": "clock_33.png",
+      "clear_source": "clock_33.jpg",
+      "base_transmission": 0.4486589220972244,
+      "gradient_x": 0.06689317034983305,
+      "gradient_y": -0.01152117569795072,
+      "atmospheric_rgb": [
+        0.8353058695793152,
+        0.8639289736747742,
+        0.8511188626289368
+      ],
+      "transmission_min": 0.3046834468841553,
+      "transmission_max": 0.5047890543937683
+    },
+    {
+      "file": "clock_34.png",
+      "clear_source": "clock_34.jpg",
+      "base_transmission": 0.3909786402074112,
+      "gradient_x": 0.07311222203913764,
+      "gradient_y": 0.14901218254613513,
+      "atmospheric_rgb": [
+        0.9031715989112854,
+        0.9216936826705933,
+        0.9464762806892395
+      ],
+      "transmission_min": 0.26932138204574585,
+      "transmission_max": 0.5218855142593384
+    },
+    {
+      "file": "clock_35.png",
+      "clear_source": "clock_35.jpg",
+      "base_transmission": 0.5992525103539472,
+      "gradient_x": 0.13865990450218074,
+      "gradient_y": -0.045046080399628985,
+      "atmospheric_rgb": [
+        0.7689688205718994,
+        0.8020737767219543,
+        0.7970626950263977
+      ],
+      "transmission_min": 0.40007126331329346,
+      "transmission_max": 0.6959679126739502
+    },
+    {
+      "file": "clock_36.png",
+      "clear_source": "clock_36.jpg",
+      "base_transmission": 0.3279951189287783,
+      "gradient_x": 0.007723193095342834,
+      "gradient_y": -0.030951480870726356,
+      "atmospheric_rgb": [
+        0.9355815052986145,
+        0.930889904499054,
+        0.9481703639030457
+      ],
+      "transmission_min": 0.21808207035064697,
+      "transmission_max": 0.40452030301094055
+    },
+    {
+      "file": "clock_37.png",
+      "clear_source": "clock_37.jpg",
+      "base_transmission": 0.49935295189699874,
+      "gradient_x": -0.009182484728723794,
+      "gradient_y": -0.03705325328075895,
+      "atmospheric_rgb": [
+        0.9045349359512329,
+        0.9146919250488281,
+        0.8780221343040466
+      ],
+      "transmission_min": 0.3517906367778778,
+      "transmission_max": 0.6996184587478638
+    },
+    {
+      "file": "clock_38.png",
+      "clear_source": "clock_38.jpg",
+      "base_transmission": 0.3775708115935369,
+      "gradient_x": -0.06382764371725566,
+      "gradient_y": -0.0800222719081449,
+      "atmospheric_rgb": [
+        0.7577877640724182,
+        0.7048859596252441,
+        0.7764090299606323
+      ],
+      "transmission_min": 0.2519611716270447,
+      "transmission_max": 0.5813769102096558
+    },
+    {
+      "file": "clock_39.png",
+      "clear_source": "clock_39.jpg",
+      "base_transmission": 0.3315000520409694,
+      "gradient_x": -0.17203472257377475,
+      "gradient_y": -0.0526575809061563,
+      "atmospheric_rgb": [
+        0.8194947242736816,
+        0.868864119052887,
+        0.8532439470291138
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5566310286521912
+    },
+    {
+      "file": "clock_40.png",
+      "clear_source": "clock_40.jpg",
+      "base_transmission": 0.39272836072036815,
+      "gradient_x": 0.07651246119444949,
+      "gradient_y": -0.11750842428695236,
+      "atmospheric_rgb": [
+        0.8479321002960205,
+        0.8840001821517944,
+        0.8589798808097839
+      ],
+      "transmission_min": 0.27296286821365356,
+      "transmission_max": 0.5858360528945923
+    },
+    {
+      "file": "clock_41.png",
+      "clear_source": "clock_41.jpg",
+      "base_transmission": 0.4357656451078346,
+      "gradient_x": 0.15167032564169897,
+      "gradient_y": 0.10706525004986372,
+      "atmospheric_rgb": [
+        0.8647677898406982,
+        0.8835115432739258,
+        0.8109085559844971
+      ],
+      "transmission_min": 0.2549935281276703,
+      "transmission_max": 0.6553314924240112
+    },
+    {
+      "file": "clock_42.png",
+      "clear_source": "clock_42.jpg",
+      "base_transmission": 0.614916375831876,
+      "gradient_x": -0.03368232990732828,
+      "gradient_y": -0.13179015933622518,
+      "atmospheric_rgb": [
+        0.7188252210617065,
+        0.773404598236084,
+        0.7793469429016113
+      ],
+      "transmission_min": 0.44651728868484497,
+      "transmission_max": 0.7961825132369995
+    },
+    {
+      "file": "clock_43.png",
+      "clear_source": "clock_43.jpg",
+      "base_transmission": 0.4261777340654204,
+      "gradient_x": 0.13767636420430174,
+      "gradient_y": 0.09475617201254682,
+      "atmospheric_rgb": [
+        0.835336446762085,
+        0.8683627247810364,
+        0.834469735622406
+      ],
+      "transmission_min": 0.27528882026672363,
+      "transmission_max": 0.5703754425048828
+    },
+    {
+      "file": "clock_44.png",
+      "clear_source": "clock_44.jpg",
+      "base_transmission": 0.3539632275170166,
+      "gradient_x": -0.01569568744105343,
+      "gradient_y": 0.14870641725846862,
+      "atmospheric_rgb": [
+        0.8726961016654968,
+        0.8599296808242798,
+        0.900165319442749
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.48025065660476685
+    },
+    {
+      "file": "clock_45.png",
+      "clear_source": "clock_45.jpg",
+      "base_transmission": 0.44103806795901923,
+      "gradient_x": 0.1756768911677874,
+      "gradient_y": 0.08143299162829032,
+      "atmospheric_rgb": [
+        0.9697175621986389,
+        0.9670075178146362,
+        0.8922141790390015
+      ],
+      "transmission_min": 0.2021263986825943,
+      "transmission_max": 0.6877844333648682
+    },
+    {
+      "file": "clock_46.png",
+      "clear_source": "clock_46.jpg",
+      "base_transmission": 0.37310833163048607,
+      "gradient_x": -0.01440007572787691,
+      "gradient_y": -0.029695962249086633,
+      "atmospheric_rgb": [
+        0.8349807858467102,
+        0.7846211194992065,
+        0.8193172216415405
+      ],
+      "transmission_min": 0.21542365849018097,
+      "transmission_max": 0.5390112400054932
+    },
+    {
+      "file": "clock_47.png",
+      "clear_source": "clock_47.jpg",
+      "base_transmission": 0.5338318290698734,
+      "gradient_x": 0.09742386389042645,
+      "gradient_y": -0.16724257669332196,
+      "atmospheric_rgb": [
+        0.8669764399528503,
+        0.9162440896034241,
+        0.9144864082336426
+      ],
+      "transmission_min": 0.29682955145835876,
+      "transmission_max": 0.7239894866943359
+    },
+    {
+      "file": "clock_48.png",
+      "clear_source": "clock_48.jpg",
+      "base_transmission": 0.5128103292325376,
+      "gradient_x": 0.08788953939498018,
+      "gradient_y": 0.018815060546073514,
+      "atmospheric_rgb": [
+        0.8520423173904419,
+        0.7841290235519409,
+        0.848335325717926
+      ],
+      "transmission_min": 0.335247665643692,
+      "transmission_max": 0.674545407295227
+    },
+    {
+      "file": "clock_49.png",
+      "clear_source": "clock_49.jpg",
+      "base_transmission": 0.3433618154515679,
+      "gradient_x": -0.17984868487335287,
+      "gradient_y": -0.08685295815116445,
+      "atmospheric_rgb": [
+        0.7751547694206238,
+        0.7594059705734253,
+        0.7948841452598572
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5036501288414001
+    },
+    {
+      "file": "clock_50.png",
+      "clear_source": "clock_50.jpg",
+      "base_transmission": 0.31599684887411145,
+      "gradient_x": 0.06466868862483147,
+      "gradient_y": -0.08531443212893203,
+      "atmospheric_rgb": [
+        0.9041436314582825,
+        0.8953551650047302,
+        0.9208419919013977
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.4654284119606018
+    },
+    {
+      "file": "clock_51.png",
+      "clear_source": "clock_51.jpg",
+      "base_transmission": 0.5041137997594799,
+      "gradient_x": -0.043678275219212914,
+      "gradient_y": 0.0642964711195192,
+      "atmospheric_rgb": [
+        0.8067290782928467,
+        0.8614686727523804,
+        0.871478259563446
+      ],
+      "transmission_min": 0.36719584465026855,
+      "transmission_max": 0.6744195222854614
+    },
+    {
+      "file": "clock_52.png",
+      "clear_source": "clock_52.jpg",
+      "base_transmission": 0.3571292389110435,
+      "gradient_x": 0.07837604001322535,
+      "gradient_y": -0.1452151876845978,
+      "atmospheric_rgb": [
+        0.910942554473877,
+        0.9425814747810364,
+        0.8910788893699646
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5981806516647339
+    },
+    {
+      "file": "clock_53.png",
+      "clear_source": "clock_53.jpg",
+      "base_transmission": 0.30504646354186515,
+      "gradient_x": 0.08636859911615119,
+      "gradient_y": -0.1613943131675776,
+      "atmospheric_rgb": [
+        0.897834300994873,
+        0.8540669679641724,
+        0.8391254544258118
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.4340434968471527
+    },
+    {
+      "file": "clock_54.png",
+      "clear_source": "clock_54.jpg",
+      "base_transmission": 0.31800986144251786,
+      "gradient_x": 0.11855221639483499,
+      "gradient_y": -0.032195115084123704,
+      "atmospheric_rgb": [
+        0.8017169237136841,
+        0.8115842342376709,
+        0.7791808247566223
+      ],
+      "transmission_min": 0.20000000298023224,
+      "transmission_max": 0.5652688145637512
+    },
+    {
+      "file": "clock_55.png",
+      "clear_source": "clock_55.jpg",
+      "base_transmission": 0.5028799393590333,
+      "gradient_x": -0.07492214285023466,
+      "gradient_y": 0.17952731428385377,
+      "atmospheric_rgb": [
+        0.8100119829177856,
+        0.8301078677177429,
+        0.8597290515899658
+      ],
+      "transmission_min": 0.32366034388542175,
+      "transmission_max": 0.6737304925918579
+    },
+    {
+      "file": "clock_56.png",
+      "clear_source": "clock_56.jpg",
+      "base_transmission": 0.5171955332166379,
+      "gradient_x": -0.07152879264429265,
+      "gradient_y": -0.14776453214321925,
+      "atmospheric_rgb": [
+        0.8454192876815796,
+        0.8133488297462463,
+        0.7830610275268555
+      ],
+      "transmission_min": 0.398967444896698,
+      "transmission_max": 0.6223461627960205
+    },
+    {
+      "file": "clock_57.png",
+      "clear_source": "clock_57.jpg",
+      "base_transmission": 0.4544501189482555,
+      "gradient_x": 0.037539685869880574,
+      "gradient_y": 0.07143490736500191,
+      "atmospheric_rgb": [
+        0.8018564581871033,
+        0.8214669823646545,
+        0.8432100415229797
+      ],
+      "transmission_min": 0.36171311140060425,
+      "transmission_max": 0.5877743363380432
+    },
+    {
+      "file": "clock_58.png",
+      "clear_source": "clock_58.jpg",
+      "base_transmission": 0.6299248136256901,
+      "gradient_x": -0.14862342375019322,
+      "gradient_y": 0.1400671974006007,
+      "atmospheric_rgb": [
+        0.8937291502952576,
+        0.888600766658783,
+        0.9182592630386353
+      ],
+      "transmission_min": 0.4780524969100952,
+      "transmission_max": 0.8210884928703308
+    },
+    {
+      "file": "clock_59.png",
+      "clear_source": "clock_59.jpg",
+      "base_transmission": 0.5968710830313946,
+      "gradient_x": 0.05299375815276966,
+      "gradient_y": 0.07283476538658434,
+      "atmospheric_rgb": [
+        0.7748565673828125,
+        0.7585355043411255,
+        0.7888460159301758
+      ],
+      "transmission_min": 0.4832398295402527,
+      "transmission_max": 0.7024430632591248
+    },
+    {
+      "file": "clock_60.png",
+      "clear_source": "clock_60.jpg",
+      "base_transmission": 0.652768586560163,
+      "gradient_x": 0.07610784106154006,
+      "gradient_y": -0.07547860457468682,
+      "atmospheric_rgb": [
+        0.919816255569458,
+        0.8622902631759644,
+        0.8928156495094299
+      ],
+      "transmission_min": 0.5444356799125671,
+      "transmission_max": 0.7902400493621826
+    },
+    {
+      "file": "clock_61.png",
+      "clear_source": "clock_61.jpg",
+      "base_transmission": 0.5949425561406686,
+      "gradient_x": -0.015955065756306896,
+      "gradient_y": 0.17502329738629202,
+      "atmospheric_rgb": [
+        0.858787477016449,
+        0.8618292212486267,
+        0.8854467868804932
+      ],
+      "transmission_min": 0.4830071032047272,
+      "transmission_max": 0.7518545985221863
+    },
+    {
+      "file": "clock_62.png",
+      "clear_source": "clock_62.jpg",
+      "base_transmission": 0.6136488309133308,
+      "gradient_x": -0.02894419930938416,
+      "gradient_y": 0.15681010210222984,
+      "atmospheric_rgb": [
+        0.8154826760292053,
+        0.850200355052948,
+        0.7936872243881226
+      ],
+      "transmission_min": 0.48543569445610046,
+      "transmission_max": 0.7528839707374573
+    },
+    {
+      "file": "clock_63.png",
+      "clear_source": "clock_63.jpg",
+      "base_transmission": 0.45374865755909977,
+      "gradient_x": -0.0067327089439928045,
+      "gradient_y": 0.10548491992621373,
+      "atmospheric_rgb": [
+        0.8184528350830078,
+        0.8578805923461914,
+        0.8481916785240173
+      ],
+      "transmission_min": 0.28655463457107544,
+      "transmission_max": 0.6798510551452637
+    }
+  ]
+}

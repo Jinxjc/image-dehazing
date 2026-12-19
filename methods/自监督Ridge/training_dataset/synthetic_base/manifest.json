@@ -1,0 +1,1186 @@
+{
+  "method": "conservative_traditional_dcp_improved",
+  "config": {
+    "patch_size": 15,
+    "coarse_patch_size": 31,
+    "coarse_weight": 0.1,
+    "dark_percentile": 48.0,
+    "omega": 0.9,
+    "t_min": 0.12,
+    "guided_radius": 10,
+    "guided_eps": 0.0001,
+    "use_color_guided_filter": true,
+    "atmospheric_percentile": 0.1,
+    "atmospheric_channel_cap": 0.975,
+    "atmospheric_luma_mix": 0.55,
+    "bright_threshold_quantile": 0.93,
+    "bright_omega_reduction": 0.03,
+    "bright_t_boost": 0.03,
+    "bright_blend": 0.0,
+    "brightness_recovery": 0.5,
+    "detail_gain": 0.05,
+    "detail_radius": 2,
+    "color_balance_strength": 0.58,
+    "enable_saturation_control": true,
+    "saturation_target": 1.0,
+    "min_saturation_gain": 0.35,
+    "denoise_strength": 0.2
+  },
+  "total": 64,
+  "succeeded": 64,
+  "failed": 0,
+  "records": [
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_00.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_00.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.504588,
+      "atmospheric_light_rgb": [
+        0.876405,
+        0.866512,
+        0.858865
+      ],
+      "gamma": 1.0,
+      "transmission_min": 0.145659,
+      "transmission_max": 0.534683,
+      "transmission_mean": 0.203953,
+      "bright_mask_mean": 0.627873
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_01.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_01.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.551271,
+      "atmospheric_light_rgb": [
+        0.900537,
+        0.897914,
+        0.878073
+      ],
+      "gamma": 0.785859,
+      "transmission_min": 0.136703,
+      "transmission_max": 0.651987,
+      "transmission_mean": 0.287385,
+      "bright_mask_mean": 0.370857
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_02.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_02.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.556379,
+      "atmospheric_light_rgb": [
+        0.924189,
+        0.947847,
+        0.957498
+      ],
+      "gamma": 0.985645,
+      "transmission_min": 0.139854,
+      "transmission_max": 0.60806,
+      "transmission_mean": 0.328252,
+      "bright_mask_mean": 0.446872
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_03.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_03.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.546318,
+      "atmospheric_light_rgb": [
+        0.780963,
+        0.770194,
+        0.768701
+      ],
+      "gamma": 0.547487,
+      "transmission_min": 0.147096,
+      "transmission_max": 0.530025,
+      "transmission_mean": 0.382023,
+      "bright_mask_mean": 0.160146
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_04.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_04.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.547129,
+      "atmospheric_light_rgb": [
+        0.619277,
+        0.616715,
+        0.62941
+      ],
+      "gamma": 0.565939,
+      "transmission_min": 0.135966,
+      "transmission_max": 0.579261,
+      "transmission_mean": 0.32369,
+      "bright_mask_mean": 0.231528
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_05.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_05.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.546378,
+      "atmospheric_light_rgb": [
+        0.963908,
+        0.963854,
+        0.957919
+      ],
+      "gamma": 0.77794,
+      "transmission_min": 0.141179,
+      "transmission_max": 0.785856,
+      "transmission_mean": 0.305345,
+      "bright_mask_mean": 0.35071
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_06.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_06.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.53708,
+      "atmospheric_light_rgb": [
+        0.850066,
+        0.859393,
+        0.844267
+      ],
+      "gamma": 0.78868,
+      "transmission_min": 0.15,
+      "transmission_max": 0.628576,
+      "transmission_mean": 0.329553,
+      "bright_mask_mean": 0.349061
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_07.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_07.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.541044,
+      "atmospheric_light_rgb": [
+        0.974919,
+        0.974919,
+        0.97472
+      ],
+      "gamma": 0.807517,
+      "transmission_min": 0.15,
+      "transmission_max": 0.634256,
+      "transmission_mean": 0.386303,
+      "bright_mask_mean": 0.241569
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_08.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_08.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.548122,
+      "atmospheric_light_rgb": [
+        0.890978,
+        0.890261,
+        0.89903
+      ],
+      "gamma": 0.692489,
+      "transmission_min": 0.136938,
+      "transmission_max": 0.619848,
+      "transmission_mean": 0.373675,
+      "bright_mask_mean": 0.196864
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_09.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_09.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.550284,
+      "atmospheric_light_rgb": [
+        0.942586,
+        0.948101,
+        0.951961
+      ],
+      "gamma": 0.581749,
+      "transmission_min": 0.157014,
+      "transmission_max": 0.680478,
+      "transmission_mean": 0.412614,
+      "bright_mask_mean": 0.292853
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_10.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_10.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.554187,
+      "atmospheric_light_rgb": [
+        0.888996,
+        0.892118,
+        0.877005
+      ],
+      "gamma": 0.984118,
+      "transmission_min": 0.14885,
+      "transmission_max": 0.473529,
+      "transmission_mean": 0.218192,
+      "bright_mask_mean": 0.52964
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_11.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_11.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.55381,
+      "atmospheric_light_rgb": [
+        0.825565,
+        0.785298,
+        0.738988
+      ],
+      "gamma": 0.582656,
+      "transmission_min": 0.209149,
+      "transmission_max": 0.713556,
+      "transmission_mean": 0.489266,
+      "bright_mask_mean": 0.145391
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_12.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_12.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.550137,
+      "atmospheric_light_rgb": [
+        0.865188,
+        0.881423,
+        0.866286
+      ],
+      "gamma": 0.778617,
+      "transmission_min": 0.149886,
+      "transmission_max": 0.498558,
+      "transmission_mean": 0.293835,
+      "bright_mask_mean": 0.225707
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_13.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_13.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.556074,
+      "atmospheric_light_rgb": [
+        0.906861,
+        0.896725,
+        0.911748
+      ],
+      "gamma": 0.557386,
+      "transmission_min": 0.140013,
+      "transmission_max": 0.551387,
+      "transmission_mean": 0.411027,
+      "bright_mask_mean": 0.122492
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_14.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_14.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.549634,
+      "atmospheric_light_rgb": [
+        0.893798,
+        0.879606,
+        0.88354
+      ],
+      "gamma": 0.772496,
+      "transmission_min": 0.136371,
+      "transmission_max": 0.555819,
+      "transmission_mean": 0.29782,
+      "bright_mask_mean": 0.284311
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_15.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_15.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.550837,
+      "atmospheric_light_rgb": [
+        0.912767,
+        0.922418,
+        0.926333
+      ],
+      "gamma": 0.578015,
+      "transmission_min": 0.159426,
+      "transmission_max": 0.642791,
+      "transmission_mean": 0.410351,
+      "bright_mask_mean": 0.297988
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_16.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_16.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.548005,
+      "atmospheric_light_rgb": [
+        0.933724,
+        0.929852,
+        0.922319
+      ],
+      "gamma": 0.709548,
+      "transmission_min": 0.142877,
+      "transmission_max": 0.589878,
+      "transmission_mean": 0.362702,
+      "bright_mask_mean": 0.166569
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_17.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_17.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.548702,
+      "atmospheric_light_rgb": [
+        0.902312,
+        0.888412,
+        0.823334
+      ],
+      "gamma": 0.858483,
+      "transmission_min": 0.187165,
+      "transmission_max": 0.573868,
+      "transmission_mean": 0.378521,
+      "bright_mask_mean": 0.226322
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_18.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_18.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.479801,
+      "atmospheric_light_rgb": [
+        0.945866,
+        0.94284,
+        0.941148
+      ],
+      "gamma": 1.0,
+      "transmission_min": 0.137819,
+      "transmission_max": 0.534694,
+      "transmission_mean": 0.275301,
+      "bright_mask_mean": 0.484176
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_19.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_19.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.545685,
+      "atmospheric_light_rgb": [
+        0.880717,
+        0.88061,
+        0.866599
+      ],
+      "gamma": 0.510053,
+      "transmission_min": 0.148195,
+      "transmission_max": 0.720325,
+      "transmission_mean": 0.544159,
+      "bright_mask_mean": 0.107341
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_20.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_20.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.556492,
+      "atmospheric_light_rgb": [
+        0.960473,
+        0.951934,
+        0.951478
+      ],
+      "gamma": 0.566252,
+      "transmission_min": 0.15,
+      "transmission_max": 0.654586,
+      "transmission_mean": 0.423089,
+      "bright_mask_mean": 0.150814
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_21.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_21.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.553902,
+      "atmospheric_light_rgb": [
+        0.73479,
+        0.81114,
+        0.854531
+      ],
+      "gamma": 0.734097,
+      "transmission_min": 0.213357,
+      "transmission_max": 0.771426,
+      "transmission_mean": 0.55302,
+      "bright_mask_mean": 0.129471
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_22.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_22.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.549352,
+      "atmospheric_light_rgb": [
+        0.801815,
+        0.796423,
+        0.793482
+      ],
+      "gamma": 0.638856,
+      "transmission_min": 0.143699,
+      "transmission_max": 0.612712,
+      "transmission_mean": 0.314125,
+      "bright_mask_mean": 0.255756
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_23.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_23.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.53767,
+      "atmospheric_light_rgb": [
+        0.809479,
+        0.822825,
+        0.822108
+      ],
+      "gamma": 0.825163,
+      "transmission_min": 0.149865,
+      "transmission_max": 0.463445,
+      "transmission_mean": 0.248141,
+      "bright_mask_mean": 0.661829
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_24.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_24.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.550188,
+      "atmospheric_light_rgb": [
+        0.910442,
+        0.911981,
+        0.922071
+      ],
+      "gamma": 0.680432,
+      "transmission_min": 0.136358,
+      "transmission_max": 0.68278,
+      "transmission_mean": 0.459221,
+      "bright_mask_mean": 0.164388
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_25.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_25.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.543989,
+      "atmospheric_light_rgb": [
+        0.971263,
+        0.968808,
+        0.967005
+      ],
+      "gamma": 0.564479,
+      "transmission_min": 0.15,
+      "transmission_max": 0.742932,
+      "transmission_mean": 0.448472,
+      "bright_mask_mean": 0.22956
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_26.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_26.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.551742,
+      "atmospheric_light_rgb": [
+        0.865706,
+        0.86499,
+        0.864323
+      ],
+      "gamma": 0.687381,
+      "transmission_min": 0.15,
+      "transmission_max": 0.663328,
+      "transmission_mean": 0.303874,
+      "bright_mask_mean": 0.332128
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_27.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_27.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.53982,
+      "atmospheric_light_rgb": [
+        0.936773,
+        0.941113,
+        0.935151
+      ],
+      "gamma": 0.988208,
+      "transmission_min": 0.131688,
+      "transmission_max": 0.497933,
+      "transmission_mean": 0.222192,
+      "bright_mask_mean": 0.526165
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_28.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_28.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.54388,
+      "atmospheric_light_rgb": [
+        0.929785,
+        0.926255,
+        0.925736
+      ],
+      "gamma": 0.863036,
+      "transmission_min": 0.147379,
+      "transmission_max": 0.44381,
+      "transmission_mean": 0.281349,
+      "bright_mask_mean": 0.288766
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_29.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_29.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.540621,
+      "atmospheric_light_rgb": [
+        0.884117,
+        0.894484,
+        0.887903
+      ],
+      "gamma": 0.810225,
+      "transmission_min": 0.141143,
+      "transmission_max": 0.571675,
+      "transmission_mean": 0.275343,
+      "bright_mask_mean": 0.374799
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_30.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_30.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.551267,
+      "atmospheric_light_rgb": [
+        0.883341,
+        0.879085,
+        0.894552
+      ],
+      "gamma": 0.633836,
+      "transmission_min": 0.144356,
+      "transmission_max": 0.616075,
+      "transmission_mean": 0.443075,
+      "bright_mask_mean": 0.170442
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_31.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_31.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.547426,
+      "atmospheric_light_rgb": [
+        0.91459,
+        0.93034,
+        0.906737
+      ],
+      "gamma": 0.676371,
+      "transmission_min": 0.145959,
+      "transmission_max": 0.586163,
+      "transmission_mean": 0.359269,
+      "bright_mask_mean": 0.202767
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_32.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_32.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.553764,
+      "atmospheric_light_rgb": [
+        0.71242,
+        0.714868,
+        0.7254
+      ],
+      "gamma": 0.561813,
+      "transmission_min": 0.146748,
+      "transmission_max": 0.492136,
+      "transmission_mean": 0.35971,
+      "bright_mask_mean": 0.424462
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_33.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_33.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.547608,
+      "atmospheric_light_rgb": [
+        0.918932,
+        0.926293,
+        0.918024
+      ],
+      "gamma": 0.664507,
+      "transmission_min": 0.142209,
+      "transmission_max": 0.591226,
+      "transmission_mean": 0.456892,
+      "bright_mask_mean": 0.147418
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_34.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_34.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.549841,
+      "atmospheric_light_rgb": [
+        0.921862,
+        0.914418,
+        0.907469
+      ],
+      "gamma": 0.702073,
+      "transmission_min": 0.143274,
+      "transmission_max": 0.495746,
+      "transmission_mean": 0.310598,
+      "bright_mask_mean": 0.28695
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_35.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_35.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.555893,
+      "atmospheric_light_rgb": [
+        0.836376,
+        0.856494,
+        0.855278
+      ],
+      "gamma": 0.652282,
+      "transmission_min": 0.144254,
+      "transmission_max": 0.603349,
+      "transmission_mean": 0.465101,
+      "bright_mask_mean": 0.104696
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_36.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_36.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.556264,
+      "atmospheric_light_rgb": [
+        0.908448,
+        0.873675,
+        0.846041
+      ],
+      "gamma": 0.771789,
+      "transmission_min": 0.165062,
+      "transmission_max": 0.38591,
+      "transmission_mean": 0.277304,
+      "bright_mask_mean": 0.235828
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_37.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_37.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.548949,
+      "atmospheric_light_rgb": [
+        0.760508,
+        0.760053,
+        0.743829
+      ],
+      "gamma": 0.832387,
+      "transmission_min": 0.141448,
+      "transmission_max": 0.422966,
+      "transmission_mean": 0.22612,
+      "bright_mask_mean": 0.580319
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_38.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_38.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.556311,
+      "atmospheric_light_rgb": [
+        0.838479,
+        0.833129,
+        0.853148
+      ],
+      "gamma": 0.698247,
+      "transmission_min": 0.140631,
+      "transmission_max": 0.538048,
+      "transmission_mean": 0.283752,
+      "bright_mask_mean": 0.344227
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_39.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_39.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.536536,
+      "atmospheric_light_rgb": [
+        0.798781,
+        0.826851,
+        0.822163
+      ],
+      "gamma": 0.928976,
+      "transmission_min": 0.152088,
+      "transmission_max": 0.406298,
+      "transmission_mean": 0.23,
+      "bright_mask_mean": 0.508152
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_40.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_40.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.553089,
+      "atmospheric_light_rgb": [
+        0.825217,
+        0.834364,
+        0.824864
+      ],
+      "gamma": 0.857535,
+      "transmission_min": 0.141747,
+      "transmission_max": 0.454426,
+      "transmission_mean": 0.236254,
+      "bright_mask_mean": 0.436908
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_41.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_41.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.552652,
+      "atmospheric_light_rgb": [
+        0.862163,
+        0.867011,
+        0.848694
+      ],
+      "gamma": 0.936357,
+      "transmission_min": 0.141394,
+      "transmission_max": 0.55068,
+      "transmission_mean": 0.260558,
+      "bright_mask_mean": 0.457392
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_42.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_42.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.548931,
+      "atmospheric_light_rgb": [
+        0.825315,
+        0.831074,
+        0.831538
+      ],
+      "gamma": 0.554026,
+      "transmission_min": 0.134635,
+      "transmission_max": 0.735788,
+      "transmission_mean": 0.444855,
+      "bright_mask_mean": 0.178509
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_43.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_43.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.463067,
+      "atmospheric_light_rgb": [
+        0.837349,
+        0.844795,
+        0.817808
+      ],
+      "gamma": 1.0,
+      "transmission_min": 0.149807,
+      "transmission_max": 0.544411,
+      "transmission_mean": 0.279082,
+      "bright_mask_mean": 0.570916
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_44.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_44.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.561988,
+      "atmospheric_light_rgb": [
+        0.874756,
+        0.868208,
+        0.881908
+      ],
+      "gamma": 0.917092,
+      "transmission_min": 0.137156,
+      "transmission_max": 0.468148,
+      "transmission_mean": 0.223681,
+      "bright_mask_mean": 0.535108
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_45.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_45.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.5399,
+      "atmospheric_light_rgb": [
+        0.844549,
+        0.855137,
+        0.824745
+      ],
+      "gamma": 0.788631,
+      "transmission_min": 0.151833,
+      "transmission_max": 0.448224,
+      "transmission_mean": 0.276193,
+      "bright_mask_mean": 0.291912
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_46.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_46.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.559928,
+      "atmospheric_light_rgb": [
+        0.875127,
+        0.868191,
+        0.878205
+      ],
+      "gamma": 0.763536,
+      "transmission_min": 0.134152,
+      "transmission_max": 0.614825,
+      "transmission_mean": 0.261818,
+      "bright_mask_mean": 0.426739
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_47.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_47.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.553447,
+      "atmospheric_light_rgb": [
+        0.951178,
+        0.960752,
+        0.96062
+      ],
+      "gamma": 0.53016,
+      "transmission_min": 0.146692,
+      "transmission_max": 0.741109,
+      "transmission_mean": 0.53247,
+      "bright_mask_mean": 0.099476
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_48.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_48.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.539713,
+      "atmospheric_light_rgb": [
+        0.922706,
+        0.910518,
+        0.922044
+      ],
+      "gamma": 0.926625,
+      "transmission_min": 0.146263,
+      "transmission_max": 0.714192,
+      "transmission_mean": 0.237505,
+      "bright_mask_mean": 0.644354
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_49.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_49.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.572806,
+      "atmospheric_light_rgb": [
+        0.882208,
+        0.874005,
+        0.876685
+      ],
+      "gamma": 0.71082,
+      "transmission_min": 0.149991,
+      "transmission_max": 0.540596,
+      "transmission_mean": 0.300229,
+      "bright_mask_mean": 0.390061
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_50.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_50.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.482681,
+      "atmospheric_light_rgb": [
+        0.884897,
+        0.880917,
+        0.887337
+      ],
+      "gamma": 1.0,
+      "transmission_min": 0.142778,
+      "transmission_max": 0.33688,
+      "transmission_mean": 0.183874,
+      "bright_mask_mean": 0.676606
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_51.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_51.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.567301,
+      "atmospheric_light_rgb": [
+        0.851202,
+        0.858191,
+        0.861508
+      ],
+      "gamma": 0.958329,
+      "transmission_min": 0.137059,
+      "transmission_max": 0.643601,
+      "transmission_mean": 0.213812,
+      "bright_mask_mean": 0.572757
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_52.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_52.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.54869,
+      "atmospheric_light_rgb": [
+        0.955288,
+        0.962779,
+        0.951002
+      ],
+      "gamma": 0.705087,
+      "transmission_min": 0.146637,
+      "transmission_max": 0.544918,
+      "transmission_mean": 0.355649,
+      "bright_mask_mean": 0.106306
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_53.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_53.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.054795,
+      "atmospheric_light_rgb": [
+        0.717829,
+        0.703446,
+        0.711961
+      ],
+      "gamma": 0.759786,
+      "transmission_min": 0.147132,
+      "transmission_max": 0.369202,
+      "transmission_mean": 0.236771,
+      "bright_mask_mean": 0.414558
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_54.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_54.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.773815,
+      "atmospheric_light_rgb": [
+        0.874175,
+        0.877249,
+        0.867173
+      ],
+      "gamma": 0.703194,
+      "transmission_min": 0.143599,
+      "transmission_max": 0.59751,
+      "transmission_mean": 0.360332,
+      "bright_mask_mean": 0.215046
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_55.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_55.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.710962,
+      "atmospheric_light_rgb": [
+        0.879383,
+        0.876166,
+        0.869562
+      ],
+      "gamma": 0.780461,
+      "transmission_min": 0.138977,
+      "transmission_max": 0.675577,
+      "transmission_mean": 0.290909,
+      "bright_mask_mean": 0.340986
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_56.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_56.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.805479,
+      "atmospheric_light_rgb": [
+        0.904973,
+        0.90352,
+        0.90108
+      ],
+      "gamma": 0.837687,
+      "transmission_min": 0.14913,
+      "transmission_max": 0.568993,
+      "transmission_mean": 0.222653,
+      "bright_mask_mean": 0.427059
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_57.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_57.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.594542,
+      "atmospheric_light_rgb": [
+        0.847743,
+        0.851383,
+        0.855409
+      ],
+      "gamma": 0.57888,
+      "transmission_min": 0.15,
+      "transmission_max": 0.551691,
+      "transmission_mean": 0.368124,
+      "bright_mask_mean": 0.223543
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_58.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_58.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.888508,
+      "atmospheric_light_rgb": [
+        0.732095,
+        0.771654,
+        0.786556
+      ],
+      "gamma": 0.690258,
+      "transmission_min": 0.136877,
+      "transmission_max": 0.64684,
+      "transmission_mean": 0.424182,
+      "bright_mask_mean": 0.245364
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_59.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_59.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.637972,
+      "atmospheric_light_rgb": [
+        0.766088,
+        0.774911,
+        0.787835
+      ],
+      "gamma": 0.556927,
+      "transmission_min": 0.146153,
+      "transmission_max": 0.640704,
+      "transmission_mean": 0.489046,
+      "bright_mask_mean": 0.169235
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_60.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_60.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.600743,
+      "atmospheric_light_rgb": [
+        0.938677,
+        0.929522,
+        0.916728
+      ],
+      "gamma": 0.585815,
+      "transmission_min": 0.136018,
+      "transmission_max": 0.699599,
+      "transmission_mean": 0.46872,
+      "bright_mask_mean": 0.199154
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_61.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_61.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 1.754367,
+      "atmospheric_light_rgb": [
+        0.807907,
+        0.799279,
+        0.795515
+      ],
+      "gamma": 0.536474,
+      "transmission_min": 0.145069,
+      "transmission_max": 0.660185,
+      "transmission_mean": 0.436827,
+      "bright_mask_mean": 0.112022
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_62.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_62.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 2.079914,
+      "atmospheric_light_rgb": [
+        0.89826,
+        0.903554,
+        0.893925
+      ],
+      "gamma": 0.555294,
+      "transmission_min": 0.141114,
+      "transmission_max": 0.752263,
+      "transmission_mean": 0.564976,
+      "bright_mask_mean": 0.081825
+    },
+    {
+      "source": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_hazy\\clock_63.png",
+      "output": "D:\\课程\\计算机视觉\\project\\dehazing_project\\ml_training_data_large\\synthetic_base\\clock_63.png",
+      "status": "ok",
+      "width": 640,
+      "height": 480,
+      "elapsed_seconds": 0.943992,
+      "atmospheric_light_rgb": [
+        0.908355,
+        0.917436,
+        0.914569
+      ],
+      "gamma": 0.925482,
+      "transmission_min": 0.14986,
+      "transmission_max": 0.611116,
+      "transmission_mean": 0.260566,
+      "bright_mask_mean": 0.560994
+    }
+  ]
+}
