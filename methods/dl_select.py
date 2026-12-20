@@ -1,7 +1,8 @@
 """AURA：面向真实雾图的自适应统一恢复架构。
 
-输入有雾图像后进入深度恢复骨干，再由场景一致性评估综合背景残雾、
-前景外观和伪影约束，输出该场景的最终去雾结果。
+对每张雾图先读取 DehazeFormer、IPC-Dehaze、HazeFlow 的复现结果，
+以及 IPC 与 HazeFlow 的推理增强结果，再按场景一致性保留一张作为输出。
+正式结果见 REVIEWED：15 张为 IPC-T4，fishers 为 HazeFlow-T2。
 """
 
 from __future__ import annotations

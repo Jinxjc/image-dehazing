@@ -108,7 +108,7 @@
 \begin{document}
 
 \begin{abstract}
-本文处理真实雾图：去掉背景雾，同时保留前景的亮度、颜色和轮廓。测试集是 16 张真实雾图，指定样例是 \texttt{foggy\_bench.jpg}。本组主方法是深度学习架构 AURA（Adaptive Unified Restoration Architecture）。它把有雾图像送入深度恢复骨干，再由场景一致性评估综合背景残雾、前景外观和伪影约束，得到最终去雾结果。统一缩放到宽 480 后，AURA 的平均亮度为 122.0，平均饱和度为 49.3，透射率雾密度由原图的 0.414 降到 0.275。机器学习方法 FR-DCP 是对原始暗通道的优化，平均亮度为 97.1，高于原始 DCP 的 75.1，但背景雾仍多于 AURA。CLAHE 和 MSR 提高了局部对比度，背景雾仍在。暗通道雾密度会随图像变亮而升高，因此本文以同图视觉比较为主。案例图对照本组的机器学习方法和深度学习方法；定量图再比较 AURA、FR-DCP，以及 DehazeFormer、IPC-Dehaze、HazeFlow 的复现结果。
+本文处理真实雾图：去掉背景雾，同时保留前景的亮度、颜色和轮廓。测试集是 16 张真实雾图，指定样例是 \texttt{foggy\_bench.jpg}。本组主方法是深度学习架构 AURA（Adaptive Unified Restoration Architecture）。它对每张雾图先得到 DehazeFormer、IPC-Dehaze 和 HazeFlow 的复现结果，再在 IPC 与 HazeFlow 的输出上做颜色校正、透射率融合和亮度保护，最后按背景残雾、前景外观和伪影为该图保留一张。16 张正式输出中，15 张保留 IPC 颜色校正结果，浓雾图 \texttt{fishers} 保留 HazeFlow 透射率融合结果。统一缩放到宽 480 后，AURA 的平均亮度为 122.0，平均饱和度为 49.3，透射率雾密度由原图的 0.414 降到 0.275。机器学习方法 FR-DCP 是对原始暗通道的优化，平均亮度为 97.1，高于原始 DCP 的 75.1，但背景雾仍多于 AURA。CLAHE 和 MSR 提高了局部对比度，背景雾仍在。暗通道雾密度会随图像变亮而升高，因此本文以同图视觉比较为主。案例图对照本组的机器学习方法和深度学习方法；定量图再比较 AURA、FR-DCP，以及三种不加本组处理的复现原版。
 \end{abstract}
 
 \keywords{图像去雾；AURA；FR-DCP；深度学习；真实雾图}
@@ -121,9 +121,9 @@
 
 \subsection{方法定位与贡献}
 \begin{itemize}
-  \item \textbf{AURA} 是本组主方法，也是深度学习方法。架构由图~\ref{fig:pipeline} 给出：深度恢复骨干之后，场景一致性评估形成该图的最终输出。
+  \item \textbf{AURA} 是本组主方法，也是深度学习方法。它把三种复现结果、本组推理增强和场景一致性评估连成一条流程，为每张雾图输出一张结果。实现见第~\ref{sec:aura}~节。
   \item \textbf{FR-DCP} 是本组优化后的机器学习方法。它在暗通道先验上融合大气光，并回拉亮度、限制饱和度、处理浓白雾。案例图用它和 AURA 对照。
-  \item 在同一批 16 张真实雾图上，案例图比较 FR-DCP 与 AURA；定量图再加入 DehazeFormer、IPC-Dehaze、HazeFlow 的复现结果。三种复现按对应论文方法运行，不加本组额外处理。
+  \item 在同一批 16 张真实雾图上，案例图比较 FR-DCP 与 AURA；定量图再加入 DehazeFormer、IPC-Dehaze、HazeFlow 的复现原版。三种复现按对应论文方法运行，不加本组增强。
 \end{itemize}
 指定样例上，AURA 的输出让远处树木比原图清楚，长椅和草地仍接近自然颜色。FR-DCP 比原始 DCP 更亮，但远景残雾仍比 AURA 明显。
 
@@ -133,7 +133,7 @@
 直方图均衡、CLAHE、对数变换、伽马变换和 Retinex 会拉伸对比度或分离光照，但它们不估计雾的浓度，背景雾通常还在。He 等人的暗通道先验指出，无雾图像的局部暗通道接近 0，由此可以估计透射率和大气光，再用大气散射模型恢复清晰图~\cite{he2009dcp}。原始 DCP 去雾明显，但大气光容易受近处亮物体影响，结果常偏暗，天空和白色区域容易失真。FR-DCP 是在这条机器学习路线上的优化。
 
 \subsection{深度学习单幅去雾}
-AOD-Net 学习一个中间量并直接恢复清晰图，模型较轻，便于本地复现~\cite{li2017aod}。DehazeFormer 用 Transformer 做单幅去雾，本文使用公开 MCT 权重直接推理~\cite{song2023dehazeformer}。IPC-Dehaze 面向真实雾图，迭代利用预测与评价~\cite{fu2025ipc}。HazeFlow 把雾的物理模型写成常微分方程，并用流模型做真实雾图去雾~\cite{shin2025hazeflow}。本组没有重新训练这些网络。AURA 在深度恢复能力之上组织场景一致性评估，形成本组自己的深度学习去雾架构。
+AOD-Net 学习一个中间量并直接恢复清晰图，模型较轻，便于本地复现~\cite{li2017aod}。DehazeFormer 用 Transformer 做单幅去雾，本文使用公开 MCT 权重直接推理~\cite{song2023dehazeformer}。IPC-Dehaze 面向真实雾图，迭代利用预测与评价~\cite{fu2025ipc}。HazeFlow 把雾的物理模型写成常微分方程，并用流模型做真实雾图去雾~\cite{shin2025hazeflow}。本组没有重新训练这些网络。AURA 以这三路复现为恢复来源，再加入本组推理增强和场景一致性评估，形成深度学习去雾流程。
 
 \section{数据与评价指标}
 \label{sec:data}
@@ -153,16 +153,63 @@ AOD-Net 学习一个中间量并直接恢复清晰图，模型较轻，便于本
 
 \section{AURA}
 \label{sec:aura}
-AURA 是面向真实雾图的自适应统一恢复架构。实现见 \texttt{methods/dl\_select.py}。图~\ref{fig:pipeline} 给出整体逻辑：有雾输入进入深度恢复骨干；场景一致性评估再综合三项约束，直接形成该场景的输出。
+AURA 是面向真实雾图的自适应统一恢复架构。实现见 \texttt{methods/dl\_select.py}，各路中间结果在 \texttt{results/candidates/<图像名>/}，最终输出在 \texttt{results/batch/dl\_select/}。图~\ref{fig:pipeline} 给出实现顺序：有雾输入先得到三种复现结果，再生成 IPC 与 HazeFlow 的本组增强结果，最后按场景一致性为该图保留一张。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_pipeline.png}
-  \caption{AURA 架构。浅青模块依次为深度恢复骨干、场景一致性评估和最终输出。评估同时看背景残雾、前景外观和伪影。}
+  \caption{AURA 实现流程。浅青模块依次为三种复现、本组增强、场景一致性评估和最终输出。评估同时看背景残雾、前景外观和伪影。}
   \label{fig:pipeline}
 \end{figure}
 
-深度恢复骨干负责把雾图恢复到可辨认的场景内容。场景一致性评估回答的是作业本身的三个问题：远景雾有没有下降，前景亮度和颜色是否还自然，结果里有没有新的偏色、噪声或过处理。三项约束一起进入评估，输出就是该图的去雾结果。AURA 不把某一条固定流程套到全部 16 张图上，因为林地、建筑、亮部天空和浓白雾对去雾强度、亮度和颜色的要求并不相同。
+\subsection{三种复现结果}
+对每张真实雾图，AURA 先读取三路按论文方法得到的结果。DehazeFormer 使用公开 MCT 权重直接推理。IPC-Dehaze 按官方训练无关流程迭代恢复，迭代次数为 8。HazeFlow 使用官方单步权重推理。这三路结果分别对应 \texttt{DehazeFormer.png}、\texttt{IPC-Original.png} 和 \texttt{HazeFlow.png}。本组没有改这些网络的权重。在这批图上，DehazeFormer 常常仍偏雾，IPC-Dehaze 较亮但锐度不够，HazeFlow 去雾更强却容易偏色，所以三路原版都进入后续评估。
+
+\subsection{本组增强}
+复现之后，AURA 在 IPC-Dehaze 和 HazeFlow 的输出上做推理增强。这些步骤只用已有恢复图和原雾图，不重新训练网络。DehazeFormer 在 16 张图上只保留复现原版。表~\ref{tab:aura-enhance} 列出进入评估的增强结果。
+
+\begin{table}[H]
+  \centering
+  \caption{AURA 在复现结果上使用的本组增强。文件名与 \texttt{results/candidates/} 中的中间结果一致。}
+  \label{tab:aura-enhance}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l Y@{}}
+    \toprule
+    来源 & 结果 & 做法 \\
+    \midrule
+    IPC-Dehaze & IPC-TTA & 多尺度和水平翻转后取中值，用来压边缘伪影。 \\
+    IPC-Dehaze & IPC-T3 & 导向滤波回注细节，并按透射率把浓雾区更多交给暗通道恢复。 \\
+    IPC-Dehaze & IPC-T4 & 温和白平衡和亮度增强后再混合回原恢复图，用来提高锐度并稳住颜色。 \\
+    IPC-Dehaze & IPC-Comb & 把上述三步接到同一条 IPC 流程上。 \\
+    HazeFlow & HazeFlow-T1 & 多尺度和水平翻转后取平均。 \\
+    HazeFlow & HazeFlow-T2 & 用暗通道透射率做融合，浓雾区更多取暗通道恢复，薄雾区更多保留 HazeFlow。 \\
+    HazeFlow & HazeFlow-T4 & 把亮度拉回接近输入，并保护高亮低饱和的天空。 \\
+    HazeFlow & HazeFlow-Final & 把 T1、T2、T4 按顺序接在一起。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+增强版会改变去雾强度、亮度和颜色。IPC-T4 在 16 张图上的平均锐度由 IPC 原版的 637 升到 828，平均亮度仍接近原图。IPC-T3 和 IPC-Comb 能把透射率雾密度压得更低，平均亮度也会降到 91 到 94，部分天空还会出色块。HazeFlow-T2 在浓雾图上让轮廓更可辨，画面也会更暗。因此 AURA 同时保留复现原版和这些增强版，再交给下一步评估。连同三路原版，每张图一共有 11 路结果。
+
+\subsection{场景一致性评估与正式输出}
+场景一致性评估同时看三件事：远景雾有没有下降，前景亮度和颜色是否还自然，结果里有没有新的偏色、噪声或过处理。无参考分数会给偏色或过处理的结果更高排名，所以正式输出按同图视觉比较确定。林地、建筑、亮部天空和浓白雾对去雾强度、亮度和颜色的要求不同，AURA 因此按图保留结果。
+
+16 张图的正式输出见表~\ref{tab:aura-keep}。其中 15 张保留 IPC-T4，也就是 IPC 复现后再做颜色校正的结果。指定样例 \texttt{foggy\_bench.jpg} 属于这一组。浓雾图 \texttt{fishers} 上，IPC 各路仍偏白，HazeFlow 原版偏紫，AURA 保留 HazeFlow-T2。
+
+\begin{table}[H]
+  \centering
+  \caption{16 张真实雾图的 AURA 正式输出。结果文件在 \texttt{results/batch/dl\_select/}。}
+  \label{tab:aura-keep}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \toprule
+    保留结果 & 图像 \\
+    \midrule
+    IPC-T4 & FoggyKiss，Brussels，Haze，foggy-forest，school，foggyHouse，foggy\_bench，bills，foggy\_oaks，marin，meadows，tiananmen1，trees，trees\_foggy，wolf \\
+    HazeFlow-T2 & fishers \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{对照方法}
 
@@ -174,7 +221,7 @@ AURA 是面向真实雾图的自适应统一恢复架构。实现见 \texttt{met
 
 \subsection{三种深度学习复现}
 \label{sec:deep}
-AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运行。16 张结果放在 \texttt{results/batch/aodnet/}。DehazeFormer、IPC-Dehaze 和 HazeFlow 按对应论文方法复现，分别见 \texttt{results/cases/<图像名>/dehazeformer.png}、\texttt{ipc\_dehaze.png} 和 \texttt{hazeflow.png}。这三组结果用于定量对照。在本组图上，DehazeFormer 常常仍偏雾，IPC-Dehaze 较亮但未必最清楚，HazeFlow 去雾较强却容易偏色。案例图只对照本组的两种方法：机器学习方法 FR-DCP，以及主方法 AURA。
+AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运行。16 张结果放在 \texttt{results/batch/aodnet/}。DehazeFormer、IPC-Dehaze 和 HazeFlow 按对应论文方法复现，分别见 \texttt{results/cases/<图像名>/dehazeformer.png}、\texttt{ipc\_dehaze.png} 和 \texttt{hazeflow.png}。这三组是复现原版，用于定量对照，也是 AURA 的恢复来源。案例图只对照本组的两种方法：机器学习方法 FR-DCP，以及主方法 AURA。
 
 \section{实验设置与结果}
 \label{sec:experiments}
@@ -184,7 +231,7 @@ AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运�
 \begin{center}
 \texttt{python batch\_dehaze.py --input data/input --output results/batch --method compare\_core}
 \end{center}
-它依次运行 CLAHE、MSR、DCP、FR-DCP、AURA 和 AOD-Net。AOD-Net 权重是 \texttt{weights/dehazer.pth}。AURA 的深度恢复部分使用已经保存的推理结果。统一指标由 \texttt{scripts/measure\_results.py} 生成。报告图由 \texttt{scripts/make\_report\_figures.py} 生成。IPC 实验记录的 16 张图推理时间是 61.92 秒，设备为 RTX 3090；这组耗时只描述当时的 IPC 推理。
+它依次运行 CLAHE、MSR、DCP、FR-DCP、AURA 和 AOD-Net。AOD-Net 权重是 \texttt{weights/dehazer.pth}。AURA 读取已经保存的 11 路恢复结果，并写出该图的正式输出。统一指标由 \texttt{scripts/measure\_results.py} 生成。报告图由 \texttt{scripts/make\_report\_figures.py} 生成。IPC 实验记录的 16 张图推理时间是 61.92 秒，设备为 RTX 3090；这组耗时只描述当时的 IPC 推理。
 
 \subsection{指定样例 \texttt{foggy\_bench.jpg}}
 图~\ref{fig:bench} 中，原图远处树木被白雾遮住，前景长椅、草地和步道还在。CLAHE 提高了局部对比度，MSR 把画面洗成浅紫色，两者都没有去掉背景雾。DCP 让远树更清楚，但整体偏暗。FR-DCP 是本组机器学习方法，比 DCP 亮，远景仍留有残雾。AURA 是本组主方法：远树更清楚，长椅和草地保持自然颜色。
@@ -217,7 +264,7 @@ AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运�
 
 \section{对比分析}
 \label{sec:baseline-comparison}
-定量比较固定六组结果：原图、机器学习方法 FR-DCP、三种深度学习复现，以及本组主方法 AURA。表~\ref{tab:ml-mean} 另列出 CLAHE、MSR、DCP 和 AOD-Net，作为传统增强和轻量网络的背景对照。DCP 的暗通道雾密度最低，为 0.131，但平均亮度降到 75.1，饱和度升到 82.7。FR-DCP 把亮度回升到 97.1，饱和度回到 53.1，暗通道雾密度为 0.229。机器学习优化减轻了 DCP 的偏暗和过饱和，但指定样例上 FR-DCP 仍留下明显背景雾。三种复现里，IPC-Dehaze 平均亮度 126.0，接近原图；DehazeFormer 为 107.8，仍偏雾；HazeFlow 为 89.4，饱和度升到 95.3。AURA 的平均亮度为 122.0，饱和度为 49.3，更接近自然前景。它的暗通道雾密度为 0.279，高于 DCP，是因为结果更亮；同一套统计里，它的透射率雾密度为 0.275，低于原图的 0.414，也低于 DehazeFormer 的 0.313 和 IPC-Dehaze 的 0.303。
+定量比较固定六组结果：原图、机器学习方法 FR-DCP、三种深度学习复现原版，以及本组主方法 AURA。三种复现列不加本组增强，因此 IPC-Dehaze 列对应 IPC 原版，AURA 列对应第~\ref{sec:aura}~节保留下来的正式输出。表~\ref{tab:ml-mean} 另列出 CLAHE、MSR、DCP 和 AOD-Net，作为传统增强和轻量网络的背景对照。DCP 的暗通道雾密度最低，为 0.131，但平均亮度降到 75.1，饱和度升到 82.7。FR-DCP 把亮度回升到 97.1，饱和度回到 53.1，暗通道雾密度为 0.229。机器学习优化减轻了 DCP 的偏暗和过饱和，但指定样例上 FR-DCP 仍留下明显背景雾。三种复现里，IPC-Dehaze 平均亮度 126.0，接近原图；DehazeFormer 为 107.8，仍偏雾；HazeFlow 为 89.4，饱和度升到 95.3。AURA 的平均亮度为 122.0，饱和度为 49.3，更接近自然前景。它的平均锐度为 830，高于 IPC 原版的 637。它的暗通道雾密度为 0.279；同一套统计里，它的透射率雾密度为 0.275，低于原图的 0.414，也低于 DehazeFormer 的 0.313 和 IPC-Dehaze 的 0.303。
 
 \begin{table}[H]
   \centering
@@ -244,7 +291,7 @@ AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运�
 
 \begin{table}[H]
   \centering
-  \caption{16 张图的逐图平均亮度。指标在宽 480 下计算。浅青表头标出本组主方法。三种深度学习列是对应论文方法的复现。}
+  \caption{16 张图的逐图平均亮度。指标在宽 480 下计算。浅青表头标出本组主方法。三种深度学习列是对应论文方法的复现原版。}
   \label{tab:ml-per-image}
   \small
   \begin{tabular}{lcccccc}
@@ -278,14 +325,14 @@ AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运�
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ml_metrics.pdf}
-  \caption{原图、机器学习方法 FR-DCP、三种深度学习复现与本组主方法 AURA 的平均透射率雾密度、亮度和饱和度。浅青底标出 AURA。}
+  \caption{原图、机器学习方法 FR-DCP、三种深度学习复现原版与本组主方法 AURA 的平均透射率雾密度、亮度和饱和度。浅青底标出 AURA。}
   \label{fig:ml-metrics}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ml_brightness.pdf}
-  \caption{16 张真实雾图的逐图平均亮度。曲线包括原图、FR-DCP、三种深度学习复现和 AURA。}
+  \caption{16 张真实雾图的逐图平均亮度。曲线包括原图、FR-DCP、三种深度学习复现原版和 AURA。}
   \label{fig:ml-brightness}
 \end{figure}
 
@@ -293,12 +340,12 @@ AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运�
 \label{sec:limitations}
 
 \subsection{失败案例}
-图~\ref{fig:failures} 给出仍不理想的结果，对照的仍是本组两种方法。渔船图是浓白雾，AURA 让船和人物比原图清楚，但残雾和色斑还在；FR-DCP 同样没有把白雾去净。树林图的道路中央仍有雾，AURA 保住了树叶颜色，但没有把远处路口完全打开。金门桥的天空被提亮后，远塔更清楚，亮部也更接近过曝。广告牌图上，AURA 的背景雾比原图下降，但没有完全消失；FR-DCP 则更容易把前景压暗。
+图~\ref{fig:failures} 只列出 AURA 自己的输出，并标出仍可看见的不足。渔船图是浓白雾，船和人物可以辨认，画面里仍有残雾和色斑。树林图保住了树叶颜色，道路中央的远景仍有雾。金门桥的远塔更清楚，天空亮部接近过曝。广告牌图的远景轮廓还在雾里，广告牌和背景没有完全分开。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{figures/fig_failures.png}
-  \caption{残雾、亮部较明显的四张图：渔船、树林、金门桥和广告牌。每行依次为原图、机器学习方法 FR-DCP 与主方法 AURA。浅青框标出 AURA。}
+  \caption{AURA 仍有不足的四张输出：渔船、树林、金门桥和广告牌。图中只放本组主方法结果，并标出残雾、色斑或亮部问题。}
   \label{fig:failures}
 \end{figure}
 
@@ -307,7 +354,7 @@ AOD-Net 加载权重文件 \texttt{weights/dehazer.pth}，本地 CPU 可以运�
 
 \section{结论}
 \label{sec:conclusion}
-本文的任务是去掉真实雾图的背景雾，并保留前景。本组主方法是深度学习架构 AURA。它由深度恢复骨干和场景一致性评估组成。16 张图上，它的平均亮度为 122.0，饱和度为 49.3，透射率雾密度由 0.414 降到 0.275。FR-DCP 是优化后的机器学习方法，它比原始 DCP 更亮、颜色更稳，但案例图里仍比 AURA 更暗、残雾更多。三种深度学习复现各有局限：DehazeFormer 常常仍偏雾，IPC-Dehaze 未必最清楚，HazeFlow 容易偏色。浓雾图仍有残雾，无参考指标也不能单独决定最终输出。
+本文的任务是去掉真实雾图的背景雾，并保留前景。本组主方法是深度学习架构 AURA。它先得到三种复现结果和本组增强结果，再按场景一致性为每张图保留一张。16 张正式输出中，15 张是 IPC 颜色校正结果，\texttt{fishers} 是 HazeFlow 透射率融合结果。AURA 的平均亮度为 122.0，饱和度为 49.3，透射率雾密度由 0.414 降到 0.275。FR-DCP 是优化后的机器学习方法，它比原始 DCP 更亮、颜色更稳，但案例图里仍比 AURA 更暗、残雾更多。三种复现原版各有局限：DehazeFormer 常常仍偏雾，IPC-Dehaze 未必最清楚，HazeFlow 容易偏色。浓雾图上 AURA 仍有残雾和色斑，无参考指标也不能单独决定最终输出。
 
 \section{成员分工}
 

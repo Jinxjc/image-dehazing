@@ -401,59 +401,82 @@ def icon_chroma(draw, cx, cy, color=TEAL) -> None:
 
 
 def make_pipeline() -> None:
-    w, h = 1680, 700
+    w, h = 1760, 860
     canvas = Image.new("RGB", (w, h), PAPER)
     draw = ImageDraw.Draw(canvas)
     draw.text((36, 22), "AURA 架构", font=font(FONT_BOLD, 36), fill=INK)
-    draw.text((36, 70), "有雾图像先进入深度恢复骨干，再由场景一致性评估综合三项约束，输出最终去雾结果。", font=font(FONT_REG, 22), fill=MUTED)
+    draw.text(
+        (36, 70),
+        "有雾图像先得到三种复现结果和本组增强结果，再按场景一致性为该图保留一张输出。",
+        font=font(FONT_REG, 22),
+        fill=MUTED,
+    )
 
     stages = [
         ("有雾输入", False),
-        ("深度恢复骨干", True),
-        ("场景一致性评估", True),
+        ("三种复现", True),
+        ("本组增强", True),
+        ("场景一致性", True),
         ("AURA 输出", True),
     ]
-    box_w, box_h, gap = 300, 118, 78
+    box_w, box_h, gap = 250, 108, 62
     total = len(stages) * box_w + (len(stages) - 1) * gap
     x = (w - total) // 2
-    y = 150
+    y = 132
     boxes = []
     for i, (label, hot) in enumerate(stages):
         fill = TEAL_SOFT if hot else WHITE
         outline = TEAL if hot else LINE
         rounded(draw, (x, y, x + box_w, y + box_h), fill, outline, width=3 if hot else 2, radius=18)
-        draw_centered(draw, (x, y, x + box_w, y + box_h), label, font(FONT_BOLD, 28), TEAL if hot else INK)
+        draw_centered(draw, (x, y, x + box_w, y + box_h), label, font(FONT_BOLD, 26), TEAL if hot else INK)
         boxes.append((x, y, x + box_w, y + box_h))
         if i:
             prev = boxes[i - 1]
             arrow(draw, (prev[2] + 8, y + box_h // 2), (x - 8, y + box_h // 2))
         x += box_w + gap
 
-    constraints = [("背景残雾", "远景雾是否下降"), ("前景外观", "亮度与颜色是否自然"), ("伪影抑制", "有无偏色、噪声或过处理")]
-    eval_box = boxes[2]
-    eval_cx = (eval_box[0] + eval_box[2]) // 2
-    draw.line([(eval_cx, eval_box[3] + 4), (eval_cx, 360)], fill=TEAL, width=3)
+    restore_notes = [
+        (boxes[1], "DehazeFormer", "IPC-Dehaze", "HazeFlow"),
+        (boxes[2], "颜色校正", "透射率融合", "亮度保护"),
+    ]
+    note_y = 268
+    for box, *lines in restore_notes:
+        nx0, nx1 = box[0] - 18, box[2] + 18
+        rounded(draw, (nx0, note_y, nx1, note_y + 118), WHITE, LINE, width=2, radius=14)
+        for i, line in enumerate(lines):
+            draw_centered(draw, (nx0, note_y + 8 + i * 36, nx1, note_y + 42 + i * 36), line, font(FONT_REG, 20), INK)
+        draw.line([((box[0] + box[2]) // 2, box[3] + 4), ((box[0] + box[2]) // 2, note_y - 2)], fill=TEAL, width=3)
 
-    chip_w, chip_h, chip_gap = 360, 132, 48
+    constraints = [("背景残雾", "远景雾是否下降"), ("前景外观", "亮度与颜色是否自然"), ("伪影抑制", "有无偏色、噪声或过处理")]
+    eval_box = boxes[3]
+    eval_cx = (eval_box[0] + eval_box[2]) // 2
+    draw.line([(eval_cx, eval_box[3] + 4), (eval_cx, 430)], fill=TEAL, width=3)
+
+    chip_w, chip_h, chip_gap = 360, 124, 48
     chip_total = len(constraints) * chip_w + (len(constraints) - 1) * chip_gap
     chip_x = (w - chip_total) // 2
-    chip_y = 390
+    chip_y = 460
     chips = []
     for title, hint in constraints:
         rounded(draw, (chip_x, chip_y, chip_x + chip_w, chip_y + chip_h), WHITE, TEAL, width=2, radius=16)
-        draw_centered(draw, (chip_x, chip_y + 18, chip_x + chip_w, chip_y + 68), title, font(FONT_BOLD, 26), TEAL)
-        draw_centered(draw, (chip_x, chip_y + 64, chip_x + chip_w, chip_y + 116), hint, font(FONT_REG, 20), MUTED)
+        draw_centered(draw, (chip_x, chip_y + 16, chip_x + chip_w, chip_y + 62), title, font(FONT_BOLD, 26), TEAL)
+        draw_centered(draw, (chip_x, chip_y + 60, chip_x + chip_w, chip_y + 108), hint, font(FONT_REG, 20), MUTED)
         chips.append((chip_x, chip_y, chip_x + chip_w, chip_y + chip_h))
         chip_x += chip_w + chip_gap
 
     left_cx = (chips[0][0] + chips[0][2]) // 2
     right_cx = (chips[-1][0] + chips[-1][2]) // 2
-    draw.line([(left_cx, 360), (right_cx, 360)], fill=TEAL, width=3)
+    draw.line([(left_cx, 430), (right_cx, 430)], fill=TEAL, width=3)
     for chip in chips:
         cx = (chip[0] + chip[2]) // 2
-        arrow(draw, (cx, 360), (cx, chip[1] - 6))
+        arrow(draw, (cx, 430), (cx, chip[1] - 6))
 
-    draw.text((36, h - 52), "浅青模块是 AURA 的核心步骤。评估结果直接形成该场景的最终输出。", font=font(FONT_REG, 20), fill=MUTED)
+    draw.text(
+        (36, h - 52),
+        "浅青模块是 AURA 的核心步骤。复现原版和增强版都进入评估，输出该场景保留的一张结果。",
+        font=font(FONT_REG, 20),
+        fill=MUTED,
+    )
     canvas.save(OUT / "fig_pipeline.png", dpi=(140, 140))
     print("wrote fig_pipeline.png", canvas.size)
 
@@ -491,11 +514,39 @@ def annotate_bench(draw, name, x, y, w, h, row_label) -> None:
     callout(draw, (x + int(w * 0.46), y + int(h * 0.68)), "前景长椅", (x + w - 128, y + h - 44))
 
 
-def annotate_failure(draw, name, x, y, w, h, row_label) -> None:
-    if name == "DL-Select" and row_label.startswith("渔船"):
-        callout(draw, (x + int(w * 0.50), y + int(h * 0.42)), "残雾与色斑", (x + 10, y + 10))
-    if name == "HazeFlow" and row_label.startswith("广告牌"):
-        callout(draw, (x + int(w * 0.55), y + int(h * 0.35)), "偏色", (x + 10, y + 10))
+def make_failures() -> None:
+    scenes = [
+        ("fishers", "渔船 fishers", "残雾与色斑", (0.50, 0.42)),
+        ("trees", "树林 trees", "道路中央残雾", (0.48, 0.46)),
+        ("marin-headlands-bridge", "金门桥 marin", "亮部接近过曝", (0.62, 0.28)),
+        ("foggy_morning_bills", "广告牌 bills", "远景雾未去净", (0.78, 0.42)),
+    ]
+    cols, cell_w, gap = 2, 520, 16
+    header_h, caption_h, title_h = 42, 40, 78
+    cell_h = int(round(cell_w * 0.68))
+    width = 28 + cols * cell_w + (cols - 1) * gap + 28
+    rows = 2
+    height = title_h + rows * (header_h + cell_h + caption_h + gap) + 16
+    canvas = Image.new("RGB", (width, height), PAPER)
+    draw = ImageDraw.Draw(canvas)
+    draw.text((28, 18), "AURA 仍有不足的结果", font=font(FONT_BOLD, 30), fill=INK)
+    draw.text((28, 54), "只列出本组主方法输出，并标出残雾、色斑或亮部问题。", font=font(FONT_REG, 20), fill=MUTED)
+    for i, (stem, title, note, tip) in enumerate(scenes):
+        r, c = divmod(i, cols)
+        x = 28 + c * (cell_w + gap)
+        y = title_h + r * (header_h + cell_h + caption_h + gap)
+        header_bar(draw, x, y, cell_w, header_h - 6, "DL-Select", highlight=True)
+        im = method_image(stem, "DL-Select")
+        paste_panel(canvas, draw, im, x, y + header_h, cell_w, cell_h, highlight=True)
+        callout(
+            draw,
+            (x + int(cell_w * tip[0]), y + header_h + int(cell_h * tip[1])),
+            note,
+            (x + 12, y + header_h + 12),
+        )
+        draw.text((x, y + header_h + cell_h + 8), title, font=font(FONT_BOLD, 18), fill=INK)
+    canvas.save(OUT / "fig_failures.png", dpi=(300, 300))
+    print("wrote fig_failures.png", canvas.size)
 
 
 def mean_csv(path: Path, methods: list[str], keys: list[str]) -> dict[str, dict[str, float]]:
@@ -637,13 +688,7 @@ def main() -> None:
         OUT / "fig_scenes_b.png",
         cell_w=400,
     )
-    compose_grid(
-        [(SCENES[stem], [(m, method_image(stem, m)) for m in case_methods])
-         for stem in ["fishers", "trees", "marin-headlands-bridge", "foggy_morning_bills"]],
-        OUT / "fig_failures.png",
-        cell_w=380,
-        annotate=annotate_failure,
-    )
+    make_failures()
     make_charts()
 
 

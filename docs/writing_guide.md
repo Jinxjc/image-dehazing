@@ -7,14 +7,15 @@
 | 编号 | 文件 | 用在 |
 | --- | --- | --- |
 | 图 1 | `report/figures/fig_dataset.png` | 16 张测试图总览 |
-| 图 2 | `fig_pipeline.png` | AURA 架构 |
+| 图 2 | `fig_pipeline.png` | AURA 实现流程：三种复现、本组增强、场景一致性、输出 |
+| 表 1–2 | 正文表格 | 本组增强，以及 16 张图的正式输出来源 |
 | 图 3 | `fig_bench.png` | 指定样例：传统增强、DCP、FR-DCP 与 AURA |
 | 图 4–5 | `fig_scenes_a.png`、`fig_scenes_b.png` | 案例对照：原图、FR-DCP 与 AURA |
-| 表 1–2 | 正文表格 | 统一尺寸平均数和逐图亮度 |
-| 图 6–7 | `fig_ml_metrics.pdf`、`fig_ml_brightness.pdf` | 原图、FR-DCP、三种复现与 AURA |
-| 图 8 | `fig_failures.png` | 失败案例：原图、FR-DCP 与 AURA |
+| 表 3–4 | 正文表格 | 统一尺寸平均数和逐图亮度 |
+| 图 6–7 | `fig_ml_metrics.pdf`、`fig_ml_brightness.pdf` | 原图、FR-DCP、三种复现原版与 AURA |
+| 图 8 | `fig_failures.png` | 失败案例：只列出 AURA 输出并标出不足 |
 
-案例图只比较原图、本组机器学习方法 FR-DCP 和本组主方法 AURA。定量图只比较原图、FR-DCP、DehazeFormer、IPC-Dehaze、HazeFlow 和 AURA。
+案例图只比较原图、本组机器学习方法 FR-DCP 和本组主方法 AURA。定量图只比较原图、FR-DCP、DehazeFormer、IPC-Dehaze、HazeFlow 的复现原版和 AURA。失败案例图只放 AURA 自己的结果。
 
 单张原图在 `data/input/`。AURA 结果在 `results/batch/dl_select/`。FR-DCP 结果在 `results/batch/fr_dcp/`。重新出图运行 `python scripts/make_report_figures.py`。
 
@@ -23,12 +24,12 @@
 1. 题目、成员、AURA 一句话定义
 2. 任务：去背景雾、留前景；指定样例 `foggy_bench.jpg`
 3. 图 1：16 张测试图
-4. 图 2：AURA 架构
+4. 图 2：AURA 实现流程，并说明 15 张保留 IPC-T4、渔船保留 HazeFlow-T2
 5. baseline：原图、CLAHE、MSR，指出背景雾还在
 6. 图 3：指定样例上的 DCP、FR-DCP 与 AURA
 7. 图 4 和图 5：案例对照 FR-DCP 与 AURA
-8. 表 1 和图 6：平均数
-9. 图 8：失败案例
+8. 表 3 和图 6：平均数
+9. 图 8：只放 AURA 失败输出，指出残雾、色斑或亮部问题
 10. 结论
 11. 分工
 

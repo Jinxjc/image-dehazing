@@ -9,7 +9,7 @@
 | 输入有雾图像，输出去掉背景雾并保留前景 | 满足 | `data/input/`；本组最终结果见 `results/batch/dl_select/` |
 | 评测样例 `foggy_bench.jpg` 能去掉背景雾 | 满足 | 报告指定样例图，以及 `results/batch/dl_select/foggy_bench_dl_select.png` |
 | 在测试集上批量完成去雾 | 满足 | `python batch_dehaze.py --input data/input --method dl_select` |
-| 去雾效果 | 材料已具备 | AURA 相对原图打开背景，并保持前景颜色 |
+| 去雾效果 | 材料已具备 | AURA 先得到三种复现和组内增强结果，再按场景保留一张；正式输出见 `results/batch/dl_select/` |
 | 加分：比较机器学习与深度学习 | 材料已具备 | 案例图对照本组机器学习方法 FR-DCP 和主方法 AURA |
 | 加分：完整技术报告 | 正文、图表和表格已写入 | `report/main.tex` |
 
