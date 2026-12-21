@@ -6,8 +6,6 @@
 
 报告标题：**真实雾图去雾：自适应统一恢复架构 AURA**
 
-没参加前期实验的同学，按下面顺序就能找到图、表和代码。方法细节见 [`docs/methods.md`](docs/methods.md)，图表对应见 [`docs/writing_guide.md`](docs/writing_guide.md)，作业对照见 [`docs/assignment_checklist.md`](docs/assignment_checklist.md)。
-
 ## 先看这些材料
 
 | 要找什么 | 位置 |
@@ -61,8 +59,6 @@ xelatex main.tex
 | **AURA** | **本组主方法，深度学习** | `methods/dl_select.py`，中间结果在 `results/candidates/`，输出在 `results/batch/dl_select/` |
 
 ## 写报告时注意
-
-- 正文已经写成完整段落。标题下已写徐榆航，其余三名成员姓名留空。邮箱是 yuhangxu22@m.fudan.edu.cn。分工表中徐榆航负责完成深度学习方法、结果以及报告撰写，其余成员留空。
 - 暗通道雾密度会随图像变亮而升高，不能单独当成去雾强弱。报告里的平均数都在宽 480 下重新计算，见 `results/metrics/all_methods.json`。
 - 透射率雾密度 `1-t_bar` 和暗通道雾密度不是同一个量。
 - 案例图对照原图、FR-DCP 和 AURA。定量图比较原图、FR-DCP、三种复现原版和 AURA。失败案例图只列出 AURA 输出。
