@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from methods.dl_select import CANDIDATES, REVIEWED, _resize_pair, measure
+from methods.image_io import imread_color
 
 INPUT = ROOT / "data" / "input"
 METRIC = ROOT / "results" / "metrics"
@@ -21,12 +22,14 @@ BATCH = ROOT / "results" / "batch"
 CASE = ROOT / "results" / "cases"
 CAND = ROOT / "results" / "candidates"
 
-STEMS = list(REVIEWED)
+STEMS = [*REVIEWED, "pikachu"]
 LOCAL = {
     "CLAHE": BATCH / "clahe",
     "MSR": BATCH / "msr",
     "DCP": BATCH / "dcp",
     "FR-DCP": BATCH / "fr_dcp",
+    "CAP": BATCH / "cap",
+    "FR-DCP+CAP": BATCH / "fr_dcp_cap",
     "AOD-Net": BATCH / "aodnet",
     "DL-Select": BATCH / "dl_select",
 }
@@ -54,8 +57,12 @@ def load_local(method: str, stem: str) -> np.ndarray:
         suffix = "clahe"
     elif method == "MSR":
         suffix = "msr"
+    elif method == "CAP":
+        suffix = "cap"
+    elif method == "FR-DCP+CAP":
+        suffix = "fr_dcp_cap"
     path = folder / f"{stem}_{suffix}.png"
-    image = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    image = imread_color(path)
     if image is None:
         raise FileNotFoundError(path)
     return image
@@ -74,12 +81,12 @@ def row_for(stem: str, method: str, original: np.ndarray, image: np.ndarray) -> 
 def main() -> None:
     rows = []
     for stem in STEMS:
-        original = cv2.imread(str(find_input(stem)), cv2.IMREAD_COLOR)
+        original = imread_color(find_input(stem))
         rows.append(row_for(stem, "Original", original, original))
         for method in LOCAL:
             rows.append(row_for(stem, method, original, load_local(method, stem)))
         for name in CANDIDATES:
-            image = cv2.imread(str(CAND / stem / f"{name}.png"), cv2.IMREAD_COLOR)
+            image = imread_color(CAND / stem / f"{name}.png")
             rows.append(row_for(stem, name, original, image))
 
     out_csv = METRIC / "all_methods.csv"
@@ -100,7 +107,7 @@ def main() -> None:
         summary["per_image"][stem] = {
             row["method"]: {key: row[key] for key in keys}
             for row in rows
-            if row["image"] == stem and row["method"] in {"Original", "DCP", "FR-DCP", "AOD-Net", "DehazeFormer", "IPC-Original", "IPC-T4", "HazeFlow", "DL-Select"}
+            if row["image"] == stem and row["method"] in {"Original", "DCP", "FR-DCP", "CAP", "FR-DCP+CAP", "AOD-Net", "DehazeFormer", "IPC-Original", "IPC-T4", "HazeFlow", "DL-Select"}
         }
     (METRIC / "all_methods.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary["means"], ensure_ascii=False, indent=2))

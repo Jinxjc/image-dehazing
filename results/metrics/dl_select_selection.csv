@@ -15,3 +15,4 @@ tiananmen1,IPC-T4,IPC-Dehaze,True,True,0.4479,IPC-Comb,0.543
 trees,IPC-T4,IPC-Dehaze,True,True,0.1447,IPC-T4,0.1447
 trees_foggy,IPC-T4,IPC-Dehaze,True,True,0.1612,IPC-Comb,0.2461
 wolf,IPC-T4,IPC-Dehaze,True,True,0.5022,IPC-Comb,0.6415
+pikachu,IPC-T4,IPC-Dehaze,True,False,-0.2179,IPC-T4,-0.2179

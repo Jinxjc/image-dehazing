@@ -10,6 +10,7 @@ from .baseline import (
 from .dcp import dark_channel_prior
 from .fr_dcp import fr_dcp
 from .dl_select import dl_select
+from .cap import cap_dehaze, train_cap_model
 
 __all__ = [
     "hist",
@@ -22,4 +23,6 @@ __all__ = [
     "dark_channel_prior",
     "fr_dcp",
     "dl_select",
+    "cap_dehaze",
+    "train_cap_model",
 ]

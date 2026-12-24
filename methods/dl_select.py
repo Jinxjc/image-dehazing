@@ -2,7 +2,7 @@
 
 对每张雾图先读取 DehazeFormer、IPC-Dehaze、HazeFlow 的复现结果，
 以及 IPC 与 HazeFlow 的推理增强结果，再按场景一致性保留一张作为输出。
-正式结果见 REVIEWED：15 张为 IPC-T4，fishers 为 HazeFlow-T2。
+正式结果中 16 张为 IPC-T4，fishers 为 HazeFlow-T2；pikachu 按自动评分选择 IPC-T4。
 """
 
 from __future__ import annotations
@@ -11,6 +11,8 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+
+from methods.image_io import imread_color
 
 METHOD_NAME = "AURA"
 METHOD_FULL_NAME = "自适应统一恢复架构"
@@ -128,7 +130,7 @@ def load_candidates(stem: str) -> dict[str, np.ndarray]:
     loaded = {}
     for name in CANDIDATES:
         path = candidate_path(stem, name)
-        image = cv2.imread(str(path), cv2.IMREAD_COLOR)
+        image = imread_color(path)
         if image is None:
             raise FileNotFoundError(f"缺少候选图: {path}")
         loaded[name] = image

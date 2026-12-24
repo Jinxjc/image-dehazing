@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from methods.dl_select import CANDIDATES, REVIEWED, measure, select_best
+from methods.image_io import imread_color, imwrite
 
 SOURCE_COMMIT = "c8016f3d987e7eb0b3bae16c549be2375823f72b"
 CANDIDATE_DIR = ROOT / "results" / "candidates"
@@ -43,6 +44,7 @@ STEMS = [
     "trees",
     "trees_foggy",
     "wolf",
+    "pikachu",
 ]
 
 IPC_LABELS = [
@@ -227,10 +229,10 @@ def write_results() -> None:
     candidate_rows = []
     selections = []
     for stem in STEMS:
-        original = cv2.imread(str(find_input(stem)), cv2.IMREAD_COLOR)
+        original = imread_color(find_input(stem))
         winner = select_best(original, stem)
         out_path = OUTPUT_DIR / f"{stem}_dl_select.png"
-        cv2.imwrite(str(out_path), winner["image"])
+        imwrite(out_path, winner["image"])
         selections.append(
             {
                 "image": stem,

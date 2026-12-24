@@ -2,7 +2,7 @@
 
 本组主方法是 **AURA**（Adaptive Unified Restoration Architecture，自适应统一恢复架构）。它是面向真实雾图的深度学习方法。
 
-**FR-DCP** 是优化后的机器学习方法，用来和原始 DCP 对照，也用于和 AURA 做案例对照。
+**FR-DCP** 是优化后的暗通道方法；**CAP** 是从合成雾图学习亮度—饱和度线性关系的轻量机器学习对照，并与 FR-DCP 组成级联消融。
 
 ## 1. AURA
 
@@ -14,7 +14,9 @@ AURA 的实现顺序见图 `report/figures/fig_pipeline.png`：
 1. 对每张雾图读取 DehazeFormer、IPC-Dehaze、HazeFlow 的复现原版。
 2. 在 IPC 与 HazeFlow 的输出上生成组内增强结果。
 3. 原版和增强版一共 11 路，按场景一致性评估：背景残雾、前景外观、伪影抑制。
-4. 正式输出按同图视觉比较确定。15 张保留 `IPC-T4`，`fishers` 保留 `HazeFlow-T2`。
+4. 正式输出按既定评分和筛选规则确定。17 张图像中 16 张保留 `IPC-T4`，`fishers` 保留 `HazeFlow-T2`。
+
+`pikachu` 按原评分公式选择 `IPC-T4` 作为正式输出。单图去雾效果上 `HazeFlow-T2` 更好，轮廓、对比度和背景层次更清楚，但高饱和度触发重罚，使公式得分低于 `IPC-T4`。
 
 中间结果在 `results/candidates/<图像名>/`。最终结果在 `results/batch/dl_select/`。
 
@@ -34,21 +36,23 @@ AURA 的实现顺序见图 `report/figures/fig_pipeline.png`：
 | HazeFlow-T4 | HazeFlow 增强 | 回拉亮度，并保护高亮低饱和天空 |
 | HazeFlow-Final | HazeFlow 增强 | T1、T2、T4 顺序连接 |
 
-DehazeFormer 在 16 张图上只保留复现原版。增强步骤不重新训练网络。
+DehazeFormer 在 17 张输入上只保留复现原版。增强步骤不重新训练网络。
 
 统一缩放到宽 480 后的平均数：
 
 | 方法 | 暗通道雾密度 | 1-t_bar | 亮度 | 饱和度 |
 | --- | ---: | ---: | ---: | ---: |
-| 原图 | 0.371 | 0.414 | 128.0 | 41.7 |
-| DCP | 0.131 | 0.146 | 75.1 | 82.7 |
-| FR-DCP | 0.229 | 0.231 | 97.1 | 53.1 |
-| DehazeFormer | 0.276 | 0.313 | 107.8 | 55.7 |
-| IPC-Dehaze | 0.310 | 0.303 | 126.0 | 54.8 |
-| HazeFlow | 0.180 | 0.195 | 89.4 | 95.3 |
-| AURA | 0.279 | 0.275 | 122.0 | 49.3 |
+| 原图 | 0.377 | 0.418 | 132.2 | 44.7 |
+| DCP | 0.132 | 0.146 | 81.5 | 88.5 |
+| FR-DCP | 0.240 | 0.241 | 103.5 | 56.8 |
+| CAP | 0.174 | 0.205 | 82.6 | 92.2 |
+| FR-DCP+CAP | 0.057 | 0.060 | 52.7 | 123.4 |
+| DehazeFormer | 0.285 | 0.320 | 112.7 | 58.6 |
+| IPC-Dehaze | 0.325 | 0.317 | 131.5 | 56.5 |
+| HazeFlow | 0.188 | 0.201 | 94.9 | 97.6 |
+| AURA | 0.295 | 0.290 | 127.3 | 51.0 |
 
-表中的 DehazeFormer、IPC-Dehaze、HazeFlow 是复现原版。暗通道雾密度会随亮度升高。HazeFlow 的透射率雾密度更低，但饱和度和偏色也更重。
+表中的 DehazeFormer、IPC-Dehaze、HazeFlow 是复现原版。均值来自全部 17 张测试图像。暗通道雾密度会随亮度升高，需要同时查看逐图结果。HazeFlow 的透射率雾密度更低，但饱和度和偏色也更重。
 
 ## 2. FR-DCP：优化后的机器学习方法
 
@@ -71,20 +75,46 @@ I(x) = J(x) t(x) + A (1 - t(x))
 
 它比 DCP 更亮、颜色更稳，但指定样例上仍留下比 AURA 更多的背景雾。
 
-## 3. 原始 DCP
+## 3. CAP：颜色衰减先验与线性回归
+
+- 代码与模型：`methods/cap.py`、`methods/cap_model.json`
+- 入口：`python batch_dehaze.py --input data/input --output results/batch --method cap`
+- 训练：`python scripts/train_cap.py --input <清晰图目录>`
+- 结果：`results/batch/cap/`
+- 按图归档：`results/candidates/<图像名>/CAP.png`，仅供并排查看，不进入 AURA 的 11 路自动评分池
+
+训练阶段在清晰图上合成随机非均匀雾，并逐像素拟合：
+
+```text
+tau = 0.1836 + 0.8243 * V - 0.7197 * S
+```
+
+其中 `V`、`S` 是归一化 HSV 亮度与饱和度。推理时对 `tau` 做导向滤波，以 `t = clip(exp(-tau), 0.1, 1)` 和大气散射模型恢复图像。已提交模型使用 51 张图训练、13 张图验证，验证集 `R²=0.0882`、`RMSE=0.3539`；仓库附推理模型，当前分支不包含重新训练所用的完整清晰图目录。
+
+CAP 能把 17 张图像的平均亮度压到 82.6、饱和度升到 92.2，去雾指标较强，但明显偏暗偏艳，且平均锐度 590 相比原图没有提升。
+
+## 4. FR-DCP+CAP 级联
+
+- 入口：`python batch_dehaze.py --input data/input --output results/batch --method fr_dcp_cap`
+- 结果：`results/batch/fr_dcp_cap/`
+- 按图归档：`results/candidates/<图像名>/FR-DCP+CAP.png`，不进入 AURA 正式输出的自动评分
+
+该路线把 FR-DCP 输出再次送入 CAP，属于串联消融而非新的端到端模型。17 张图像的平均雾密度进一步降至 0.057 / 0.060，但亮度只有 52.7、饱和度达到 123.4，说明第二次散射逆解放大了压暗和过饱和；适合作为过处理案例，而非推荐输出。
+
+## 5. 原始 DCP
 
 代码：`methods/dcp.py`  
 结果：`results/batch/dcp/`
 
 步骤是 15×15 暗通道、取暗通道最亮 0.1% 像素估计大气光、导向滤波，再按散射模型恢复。它是 FR-DCP 的直接前身。
 
-## 4. 作业 baseline
+## 6. 作业 baseline
 
 代码：`methods/baseline.py`
 
 直方图均衡、拉普拉斯锐化、对数变换、伽马变换、CLAHE、SSR、MSR。它们改变对比度或颜色，不估计雾的浓度。报告里至少放 CLAHE 和 MSR。
 
-## 5. 三种深度学习复现
+## 7. 三种深度学习复现
 
 | 方法 | 本地能否重跑 | 结果位置 |
 | --- | --- | --- |
@@ -95,7 +125,7 @@ I(x) = J(x) t(x) + A (1 - t(x))
 
 这三组是对应论文方法的复现原版，用于定量对照，也是 AURA 的恢复来源。AURA 的增强结果在 `results/candidates/`。报告案例图对照本组机器学习方法 FR-DCP 和主方法 AURA。失败案例图只列出 AURA 自己的输出。
 
-## 6. 指标文件
+## 8. 指标文件
 
 | 文件 | 内容 |
 | --- | --- |
@@ -103,5 +133,8 @@ I(x) = J(x) t(x) + A (1 - t(x))
 | `results/metrics/all_methods.json` | 平均数和报告用的逐图摘要 |
 | `results/metrics/dl_select_selection.csv` | 每张图的 AURA 正式输出来源 |
 | `results/metrics/candidates.csv` | 11 路中间结果的逐图指标 |
+| `results/metrics/cap_training.json` | CAP 合成训练集验证指标 |
+| `results/metrics/cap_comparison.csv` | 原图、FR-DCP、CAP、FR-DCP+CAP 的 17 张逐图指标 |
+| `results/metrics/cap_comparison.json` | CAP 路线均值、配对差值和缺失检查 |
 
-重新统计运行 `python scripts/measure_results.py`。重新出图运行 `python scripts/make_report_figures.py`。
+统一统计运行 `python scripts/measure_results.py`，CAP 专题统计运行 `python scripts/measure_cap.py`，重新出图运行 `python scripts/make_report_figures.py`。

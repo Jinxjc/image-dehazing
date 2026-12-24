@@ -69,6 +69,7 @@ INPUT_NAME = {
     "trees": "trees.png",
     "trees_foggy": "trees_foggy.jpg",
     "wolf": "wolf.jpg",
+    "pikachu": "pikachu.png",
 }
 
 DATASET = [
@@ -88,6 +89,7 @@ DATASET = [
     ("meadows-foggy-smokey-sunbeams", "草甸光束", "天空"),
     ("fishers", "渔船", "浓雾"),
     ("foggy_morning_bills", "广告牌", "浓雾"),
+    ("pikachu", "卡通", "其他"),
 ]
 
 GROUP_COLOR = {
@@ -95,6 +97,7 @@ GROUP_COLOR = {
     "建筑": (62, 98, 148),
     "天空": (176, 132, 64),
     "浓雾": (120, 108, 96),
+    "其他": (126, 104, 154),
 }
 
 LETTERBOX = {
@@ -485,12 +488,12 @@ def make_dataset() -> None:
     cols, cell_w, cell_h, gap = 4, 340, 214, 14
     label_h = 46
     width = 28 + cols * cell_w + (cols - 1) * gap + 28
-    rows = 4
+    rows = (len(DATASET) + cols - 1) // cols
     height = 86 + rows * (cell_h + label_h + gap)
     canvas = Image.new("RGB", (width, height), PAPER)
     draw = ImageDraw.Draw(canvas)
-    draw.text((28, 22), "16 张真实雾图测试集", font=font(FONT_BOLD, 30), fill=INK)
-    draw.text((28, 60), "按林地、建筑、天空和浓雾分组。指定样例为左上角长椅图。", font=font(FONT_REG, 20), fill=MUTED)
+    draw.text((28, 22), "17 张测试图像", font=font(FONT_BOLD, 30), fill=INK)
+    draw.text((28, 60), "按林地、建筑、天空、浓雾和其他分组。指定样例为左上角长椅图。", font=font(FONT_REG, 20), fill=MUTED)
     for i, (stem, short, group) in enumerate(DATASET):
         r, c = divmod(i, cols)
         x = 28 + c * (cell_w + gap)
@@ -652,11 +655,81 @@ def make_charts() -> None:
     ax.set_xticks(x)
     ax.set_xticklabels([short.get(n, n) for n in names], rotation=40, ha="right", fontsize=8)
     ax.set_ylabel("平均亮度")
-    ax.set_ylim(0, 220)
+    ax.set_ylim(0, 240)
     ax.legend(frameon=False, ncol=3, loc="upper right", fontsize=8)
-    ax.set_title("16 张真实雾图的平均亮度", fontsize=12, color="#243038")
+    ax.set_title("17 张测试图像的平均亮度", fontsize=12, color="#243038")
     fig.savefig(OUT / "fig_ml_brightness.pdf", bbox_inches="tight", pad_inches=0.12)
     fig.savefig(OUT / "fig_ml_brightness.png", dpi=220, bbox_inches="tight", pad_inches=0.12)
+    plt.close(fig)
+
+
+def make_cap_chart() -> None:
+    summary = json.loads((ROOT / "results" / "metrics" / "all_methods.json").read_text(encoding="utf-8"))
+    means = summary["means"]
+    keys = ["Original", "FR-DCP", "CAP", "FR-DCP+CAP"]
+    labels = ["原图", "FR-DCP", "CAP", "FR-DCP+CAP"]
+    colors = ["#c5c1ba", "#8fbfa4", "#c3b4d8", "#e0a39a"]
+    x = np.arange(len(keys))
+
+    plt.rcParams.update({
+        "font.family": "Microsoft YaHei",
+        "axes.unicode_minus": False,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "figure.facecolor": "#f7f5f2",
+        "savefig.facecolor": "#f7f5f2",
+    })
+    fig, axes = plt.subplots(1, 3, figsize=(11.4, 4.15), constrained_layout=True)
+
+    ax = axes[0]
+    width = 0.34
+    dark = [means[k]["haze"] for k in keys]
+    fade = [means[k]["fade"] for k in keys]
+    ax.bar(x - width / 2, dark, width, color="#7f9fbe", label="暗通道雾密度", zorder=2)
+    ax.bar(x + width / 2, fade, width, color="#1c7a6c", label="透射率雾密度", zorder=2)
+    for values, offset in ((dark, -width / 2), (fade, width / 2)):
+        for idx, value in enumerate(values):
+            ax.text(
+                x[idx] + offset,
+                value + 0.012,
+                f"{value:.3f}",
+                ha="right" if offset < 0 else "left",
+                va="bottom",
+                fontsize=8,
+            )
+    ax.set_title("雾密度（越低越好）", fontsize=12, pad=8, color="#243038")
+    ax.set_ylabel("指标值", fontsize=9)
+    ax.legend(frameon=False, fontsize=8)
+
+    ax = axes[1]
+    brightness = [means[k]["brightness"] for k in keys]
+    saturation = [means[k]["saturation"] for k in keys]
+    ax.bar(x - width / 2, brightness, width, color="#e6b85c", label="亮度", zorder=2)
+    ax.bar(x + width / 2, saturation, width, color="#8b82c4", label="饱和度", zorder=2)
+    for values, offset in ((brightness, -width / 2), (saturation, width / 2)):
+        for idx, value in enumerate(values):
+            ax.text(x[idx] + offset, value + 2.0, f"{value:.1f}", ha="center", va="bottom", fontsize=8)
+    ax.set_title("亮度与饱和度", fontsize=12, pad=8, color="#243038")
+    ax.set_ylabel("0–255", fontsize=9)
+    ax.legend(frameon=False, fontsize=8)
+    ax.set_ylim(0, max(brightness + saturation) * 1.2)
+
+    ax = axes[2]
+    sharpness = [means[k]["sharpness"] for k in keys]
+    bars = ax.bar(x, sharpness, width=0.62, color=colors, zorder=2)
+    for bar, value in zip(bars, sharpness):
+        ax.text(bar.get_x() + bar.get_width() / 2, value + 18, f"{value:.0f}",
+                ha="center", va="bottom", fontsize=8)
+    ax.set_title("平均锐度", fontsize=12, pad=8, color="#243038")
+    ax.set_ylabel("拉普拉斯方差", fontsize=9)
+    ax.set_ylim(0, max(sharpness) * 1.2)
+
+    for ax in axes:
+        style_axes(ax)
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=8, rotation=24, ha="right")
+    fig.savefig(OUT / "fig_cap_comparison.pdf", bbox_inches="tight", pad_inches=0.12)
+    fig.savefig(OUT / "fig_cap_comparison.png", dpi=220, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
 
@@ -690,6 +763,7 @@ def main() -> None:
     )
     make_failures()
     make_charts()
+    make_cap_chart()
 
 
 if __name__ == "__main__":

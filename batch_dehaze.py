@@ -14,7 +14,6 @@ from pathlib import Path
 
 import cv2
 
-from methods.aodnet import aodnet_dehaze, load_aodnet
 from methods.baseline import (
     MSR_image,
     SSR_image,
@@ -24,6 +23,7 @@ from methods.baseline import (
     laplacian,
     log_transform,
 )
+from methods.cap import cap_dehaze, load_cap_model
 from methods.dcp import dark_channel_prior
 from methods.dl_select import dl_select
 from methods.fr_dcp import fr_dcp
@@ -55,12 +55,23 @@ def run_one(
     stem: str = "",
     aod_model=None,
     aod_device=None,
+    cap_model=None,
     weight_path: str = "weights/dehazer.pth",
 ):
     if method == "aodnet":
+        from methods.aodnet import aodnet_dehaze
+
         return aodnet_dehaze(image_bgr, weight_path=weight_path, model=aod_model, device=aod_device)
     if method == "dl_select":
         return dl_select(image_bgr, stem)
+    if method == "cap":
+        if cap_model is None:
+            raise ValueError("CAP model missing; run scripts/train_cap.py first")
+        return cap_dehaze(image_bgr, cap_model)
+    if method == "fr_dcp_cap":
+        if cap_model is None:
+            raise ValueError("CAP model missing; run scripts/train_cap.py first")
+        return cap_dehaze(fr_dcp(image_bgr), cap_model)
     if method not in TRADITIONAL_METHODS:
         raise ValueError(f"未知方法: {method}")
     return TRADITIONAL_METHODS[method](image_bgr)
@@ -74,9 +85,10 @@ def main() -> None:
         "--method",
         type=str,
         default="dl_select",
-        help="方法名: hist/laplacian/log/gamma/clahe/ssr/msr/dcp/fr_dcp/dl_select/aodnet/all/compare_core",
+        help="方法名: hist/laplacian/log/gamma/clahe/ssr/msr/dcp/fr_dcp/cap/fr_dcp_cap/dl_select/aodnet/all/compare_core",
     )
     parser.add_argument("--weights", type=str, default="weights/dehazer.pth", help="AOD-Net 权重路径")
+    parser.add_argument("--cap-model", type=str, default="methods/cap_model.json", help="CAP 模型 JSON")
     args = parser.parse_args()
 
     in_path = Path(args.input)
@@ -88,15 +100,22 @@ def main() -> None:
         raise SystemExit(f"未找到图片: {in_path}")
 
     if args.method == "all":
-        methods = list(TRADITIONAL_METHODS.keys()) + ["dl_select", "aodnet"]
+        methods = list(TRADITIONAL_METHODS.keys()) + ["cap", "fr_dcp_cap", "dl_select", "aodnet"]
     elif args.method == "compare_core":
-        methods = ["clahe", "msr", "dcp", "fr_dcp", "dl_select", "aodnet"]
+        methods = ["clahe", "msr", "dcp", "fr_dcp", "cap", "fr_dcp_cap", "dl_select", "aodnet"]
     else:
         methods = [args.method]
 
     aod_model = aod_device = None
     if "aodnet" in methods:
+        from methods.aodnet import load_aodnet
+
         aod_model, aod_device = load_aodnet(args.weights)
+    cap_model = (
+        load_cap_model(Path(args.cap_model))
+        if {"cap", "fr_dcp_cap"}.intersection(methods)
+        else None
+    )
 
     for img_path in images:
         image = cv2.imread(str(img_path), cv2.IMREAD_COLOR)
@@ -106,11 +125,16 @@ def main() -> None:
         rel = img_path.name if in_path.is_file() else img_path.relative_to(in_path)
         stem = Path(rel).stem
         for method in methods:
-            result = run_one(image, method, stem, aod_model, aod_device, args.weights)
+            result = run_one(image, method, stem, aod_model, aod_device, cap_model, args.weights)
             save_dir = out_root / method
             save_dir.mkdir(parents=True, exist_ok=True)
             save_path = save_dir / f"{stem}_{method}.png"
             cv2.imwrite(str(save_path), result)
+            candidate_name = {"cap": "CAP.png", "fr_dcp_cap": "FR-DCP+CAP.png"}.get(method)
+            if candidate_name:
+                candidate_dir = out_root.parent / "candidates" / stem
+                candidate_dir.mkdir(parents=True, exist_ok=True)
+                cv2.imwrite(str(candidate_dir / candidate_name), result)
             print(f"[OK] {method}: {save_path}")
 
 

@@ -1,168 +1,186 @@
 {
-  "n": 16,
+  "n": 17,
   "width": 480,
   "means": {
     "Original": {
-      "haze": 0.3707,
-      "fade": 0.4142,
-      "brightness": 128.036,
-      "saturation": 41.7251,
-      "sharpness": 628.8041,
-      "contrast": 48.8481,
-      "cast": 0.0261
+      "haze": 0.3772,
+      "fade": 0.4181,
+      "brightness": 132.1885,
+      "saturation": 44.7415,
+      "sharpness": 595.7274,
+      "contrast": 46.9993,
+      "cast": 0.0301
     },
     "CLAHE": {
-      "haze": 0.3292,
-      "fade": 0.3546,
-      "brightness": 133.5225,
-      "saturation": 32.7816,
-      "sharpness": 1722.1361,
-      "contrast": 49.3649,
-      "cast": 0.0172
+      "haze": 0.3343,
+      "fade": 0.3579,
+      "brightness": 136.588,
+      "saturation": 36.206,
+      "sharpness": 1626.9114,
+      "contrast": 47.9009,
+      "cast": 0.0198
     },
     "MSR": {
-      "haze": 0.5602,
-      "fade": 0.6868,
-      "brightness": 173.1969,
-      "saturation": 28.9126,
-      "sharpness": 445.9031,
-      "contrast": 13.7014,
-      "cast": 0.0289
+      "haze": 0.5671,
+      "fade": 0.6962,
+      "brightness": 176.5034,
+      "saturation": 30.6676,
+      "sharpness": 421.1859,
+      "contrast": 13.2489,
+      "cast": 0.0326
     },
     "DCP": {
-      "haze": 0.1306,
-      "fade": 0.1456,
-      "brightness": 75.063,
-      "saturation": 82.6912,
-      "sharpness": 908.9396,
-      "contrast": 46.7506,
-      "cast": 0.0348
-    },
-    "FR-DCP": {
-      "haze": 0.229,
-      "fade": 0.2305,
-      "brightness": 97.1381,
-      "saturation": 53.0529,
-      "sharpness": 939.2537,
-      "contrast": 51.0139,
-      "cast": 0.0278
-    },
-    "AOD-Net": {
-      "haze": 0.1615,
-      "fade": 0.2016,
-      "brightness": 77.0618,
-      "saturation": 102.3552,
-      "sharpness": 1067.809,
-      "contrast": 50.3985,
-      "cast": 0.0364
-    },
-    "DL-Select": {
-      "haze": 0.2787,
-      "fade": 0.2747,
-      "brightness": 121.9698,
-      "saturation": 49.263,
-      "sharpness": 830.0371,
-      "contrast": 58.3604,
-      "cast": 0.0175
-    },
-    "DehazeFormer": {
-      "haze": 0.2762,
-      "fade": 0.3128,
-      "brightness": 107.8093,
-      "saturation": 55.7474,
-      "sharpness": 505.3834,
-      "contrast": 52.349,
-      "cast": 0.0257
-    },
-    "IPC-Original": {
-      "haze": 0.3104,
-      "fade": 0.3034,
-      "brightness": 125.9508,
-      "saturation": 54.7749,
-      "sharpness": 637.0724,
-      "contrast": 59.9999,
-      "cast": 0.0261
-    },
-    "IPC-TTA": {
-      "haze": 0.312,
-      "fade": 0.3048,
-      "brightness": 126.0038,
-      "saturation": 55.7309,
-      "sharpness": 517.9711,
-      "contrast": 60.2911,
-      "cast": 0.0266
-    },
-    "IPC-T3": {
-      "haze": 0.185,
-      "fade": 0.2091,
-      "brightness": 91.0811,
-      "saturation": 70.4343,
-      "sharpness": 505.6701,
-      "contrast": 42.8386,
-      "cast": 0.0325
-    },
-    "IPC-T4": {
-      "haze": 0.2994,
-      "fade": 0.2923,
-      "brightness": 127.1477,
-      "saturation": 48.4887,
-      "sharpness": 828.4258,
-      "contrast": 58.9831,
-      "cast": 0.0174
-    },
-    "IPC-Comb": {
-      "haze": 0.1825,
-      "fade": 0.1975,
-      "brightness": 93.8768,
-      "saturation": 59.6888,
-      "sharpness": 592.0114,
-      "contrast": 43.6096,
-      "cast": 0.0213
-    },
-    "HazeFlow": {
-      "haze": 0.1802,
-      "fade": 0.1953,
-      "brightness": 89.371,
-      "saturation": 95.2746,
-      "sharpness": 557.4214,
-      "contrast": 52.3015,
-      "cast": 0.0416
-    },
-    "HazeFlow-T1": {
-      "haze": 0.1835,
-      "fade": 0.2009,
-      "brightness": 89.073,
-      "saturation": 95.8904,
-      "sharpness": 407.2396,
-      "contrast": 52.0427,
+      "haze": 0.1324,
+      "fade": 0.146,
+      "brightness": 81.5472,
+      "saturation": 88.521,
+      "sharpness": 859.8762,
+      "contrast": 45.6702,
       "cast": 0.0423
     },
+    "FR-DCP": {
+      "haze": 0.2405,
+      "fade": 0.2407,
+      "brightness": 103.4915,
+      "saturation": 56.7844,
+      "sharpness": 888.7882,
+      "contrast": 49.5082,
+      "cast": 0.0327
+    },
+    "CAP": {
+      "haze": 0.1741,
+      "fade": 0.2051,
+      "brightness": 82.6341,
+      "saturation": 92.1646,
+      "sharpness": 590.4566,
+      "contrast": 49.8865,
+      "cast": 0.0404
+    },
+    "FR-DCP+CAP": {
+      "haze": 0.0567,
+      "fade": 0.0596,
+      "brightness": 52.6959,
+      "saturation": 123.449,
+      "sharpness": 889.919,
+      "contrast": 49.3481,
+      "cast": 0.0467
+    },
+    "AOD-Net": {
+      "haze": 0.1649,
+      "fade": 0.2031,
+      "brightness": 82.1004,
+      "saturation": 105.4455,
+      "sharpness": 1012.8939,
+      "contrast": 48.8699,
+      "cast": 0.0419
+    },
+    "DL-Select": {
+      "haze": 0.2949,
+      "fade": 0.2898,
+      "brightness": 127.2807,
+      "saturation": 51.0333,
+      "sharpness": 785.6755,
+      "contrast": 55.9828,
+      "cast": 0.0198
+    },
+    "DehazeFormer": {
+      "haze": 0.2852,
+      "fade": 0.3196,
+      "brightness": 112.696,
+      "saturation": 58.5872,
+      "sharpness": 478.8401,
+      "contrast": 50.3168,
+      "cast": 0.0298
+    },
+    "IPC-Original": {
+      "haze": 0.3254,
+      "fade": 0.3171,
+      "brightness": 131.5323,
+      "saturation": 56.4873,
+      "sharpness": 603.4199,
+      "contrast": 57.4201,
+      "cast": 0.0293
+    },
+    "IPC-TTA": {
+      "haze": 0.3268,
+      "fade": 0.3185,
+      "brightness": 131.6023,
+      "saturation": 57.4051,
+      "sharpness": 490.0519,
+      "contrast": 57.6293,
+      "cast": 0.0302
+    },
+    "IPC-T3": {
+      "haze": 0.1869,
+      "fade": 0.209,
+      "brightness": 96.9845,
+      "saturation": 75.9237,
+      "sharpness": 479.8445,
+      "contrast": 41.974,
+      "cast": 0.0388
+    },
+    "IPC-T4": {
+      "haze": 0.3145,
+      "fade": 0.3064,
+      "brightness": 132.154,
+      "saturation": 50.3045,
+      "sharpness": 784.159,
+      "contrast": 56.5688,
+      "cast": 0.0196
+    },
+    "IPC-Comb": {
+      "haze": 0.1841,
+      "fade": 0.1977,
+      "brightness": 98.715,
+      "saturation": 65.4543,
+      "sharpness": 560.4805,
+      "contrast": 42.8216,
+      "cast": 0.0262
+    },
+    "HazeFlow": {
+      "haze": 0.1875,
+      "fade": 0.2008,
+      "brightness": 94.924,
+      "saturation": 97.5887,
+      "sharpness": 534.5154,
+      "contrast": 50.8605,
+      "cast": 0.0454
+    },
+    "HazeFlow-T1": {
+      "haze": 0.191,
+      "fade": 0.2066,
+      "brightness": 94.5544,
+      "saturation": 98.0728,
+      "sharpness": 388.5969,
+      "contrast": 50.5365,
+      "cast": 0.0461
+    },
     "HazeFlow-T2": {
-      "haze": 0.1581,
-      "fade": 0.179,
-      "brightness": 80.0705,
-      "saturation": 86.536,
-      "sharpness": 461.3748,
-      "contrast": 44.1871,
-      "cast": 0.0365
+      "haze": 0.1623,
+      "fade": 0.1813,
+      "brightness": 86.2786,
+      "saturation": 91.0165,
+      "sharpness": 441.6961,
+      "contrast": 43.2182,
+      "cast": 0.0425
     },
     "HazeFlow-T4": {
-      "haze": 0.2271,
-      "fade": 0.2227,
-      "brightness": 110.5861,
-      "saturation": 87.5058,
-      "sharpness": 860.3901,
-      "contrast": 60.7696,
-      "cast": 0.0409
+      "haze": 0.2346,
+      "fade": 0.2294,
+      "brightness": 115.6277,
+      "saturation": 89.7396,
+      "sharpness": 819.9166,
+      "contrast": 58.7925,
+      "cast": 0.0443
     },
     "HazeFlow-Final": {
-      "haze": 0.2209,
-      "fade": 0.2147,
-      "brightness": 105.7586,
-      "saturation": 82.2552,
-      "sharpness": 567.0906,
-      "contrast": 55.4905,
-      "cast": 0.0411
+      "haze": 0.2251,
+      "fade": 0.2183,
+      "brightness": 110.9531,
+      "saturation": 85.8851,
+      "sharpness": 538.7735,
+      "contrast": 53.8263,
+      "cast": 0.0455
     }
   },
   "per_image": {
@@ -192,6 +210,24 @@
         "saturation": 0.0,
         "sharpness": 911.1413,
         "contrast": 72.103,
+        "cast": 0.0
+      },
+      "CAP": {
+        "haze": 0.1086,
+        "fade": 0.1032,
+        "brightness": 54.9505,
+        "saturation": 0.0,
+        "sharpness": 766.2908,
+        "contrast": 81.934,
+        "cast": 0.0
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0454,
+        "fade": 0.0431,
+        "brightness": 32.7053,
+        "saturation": 0.0,
+        "sharpness": 781.5525,
+        "contrast": 80.1567,
         "cast": 0.0
       },
       "AOD-Net": {
@@ -277,6 +313,24 @@
         "contrast": 48.6551,
         "cast": 0.0
       },
+      "CAP": {
+        "haze": 0.0362,
+        "fade": 0.0369,
+        "brightness": 17.7347,
+        "saturation": 0.0,
+        "sharpness": 308.0663,
+        "contrast": 46.2996,
+        "cast": 0.0
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0273,
+        "fade": 0.026,
+        "brightness": 11.5377,
+        "saturation": 0.0,
+        "sharpness": 342.1282,
+        "contrast": 50.5689,
+        "cast": 0.0
+      },
       "AOD-Net": {
         "haze": 0.0694,
         "fade": 0.0698,
@@ -359,6 +413,24 @@
         "sharpness": 78.9394,
         "contrast": 41.5228,
         "cast": 0.0281
+      },
+      "CAP": {
+        "haze": 0.3014,
+        "fade": 0.4236,
+        "brightness": 102.8215,
+        "saturation": 64.8972,
+        "sharpness": 47.3274,
+        "contrast": 54.6248,
+        "cast": 0.0324
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0684,
+        "fade": 0.0948,
+        "brightness": 43.4891,
+        "saturation": 146.4252,
+        "sharpness": 61.5385,
+        "contrast": 38.6744,
+        "cast": 0.0315
       },
       "AOD-Net": {
         "haze": 0.1817,
@@ -443,6 +515,24 @@
         "contrast": 63.2963,
         "cast": 0.0092
       },
+      "CAP": {
+        "haze": 0.5102,
+        "fade": 0.5615,
+        "brightness": 153.3991,
+        "saturation": 18.3003,
+        "sharpness": 70.9504,
+        "contrast": 57.5018,
+        "cast": 0.0119
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.1823,
+        "fade": 0.1755,
+        "brightness": 75.1931,
+        "saturation": 79.4668,
+        "sharpness": 140.558,
+        "contrast": 78.4515,
+        "cast": 0.0129
+      },
       "AOD-Net": {
         "haze": 0.4734,
         "fade": 0.5819,
@@ -525,6 +615,24 @@
         "sharpness": 71.4771,
         "contrast": 37.7795,
         "cast": 0.0522
+      },
+      "CAP": {
+        "haze": 0.1833,
+        "fade": 0.2084,
+        "brightness": 80.9484,
+        "saturation": 129.4074,
+        "sharpness": 57.597,
+        "contrast": 44.5026,
+        "cast": 0.0674
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0667,
+        "fade": 0.0766,
+        "brightness": 44.7275,
+        "saturation": 177.9167,
+        "sharpness": 63.4606,
+        "contrast": 34.1477,
+        "cast": 0.066
       },
       "AOD-Net": {
         "haze": 0.0937,
@@ -609,6 +717,24 @@
         "contrast": 38.5541,
         "cast": 0.0032
       },
+      "CAP": {
+        "haze": 0.1977,
+        "fade": 0.2532,
+        "brightness": 75.877,
+        "saturation": 56.8702,
+        "sharpness": 334.8095,
+        "contrast": 45.5032,
+        "cast": 0.0044
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0055,
+        "fade": 0.0064,
+        "brightness": 14.3723,
+        "saturation": 99.0053,
+        "sharpness": 784.4702,
+        "contrast": 31.3346,
+        "cast": 0.0027
+      },
       "AOD-Net": {
         "haze": 0.1726,
         "fade": 0.2636,
@@ -691,6 +817,24 @@
         "sharpness": 1502.0135,
         "contrast": 56.7668,
         "cast": 0.0021
+      },
+      "CAP": {
+        "haze": 0.1386,
+        "fade": 0.1719,
+        "brightness": 65.8277,
+        "saturation": 58.9296,
+        "sharpness": 1297.4028,
+        "contrast": 52.6852,
+        "cast": 0.0049
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0252,
+        "fade": 0.0258,
+        "brightness": 27.9322,
+        "saturation": 73.2892,
+        "sharpness": 2604.5002,
+        "contrast": 59.1461,
+        "cast": 0.0035
       },
       "AOD-Net": {
         "haze": 0.1732,
@@ -775,6 +919,24 @@
         "contrast": 41.7149,
         "cast": 0.0193
       },
+      "CAP": {
+        "haze": 0.1677,
+        "fade": 0.1732,
+        "brightness": 87.4362,
+        "saturation": 93.9703,
+        "sharpness": 813.2522,
+        "contrast": 48.6213,
+        "cast": 0.0237
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0141,
+        "fade": 0.0134,
+        "brightness": 45.6787,
+        "saturation": 137.2322,
+        "sharpness": 1830.395,
+        "contrast": 48.3593,
+        "cast": 0.0256
+      },
       "AOD-Net": {
         "haze": 0.23,
         "fade": 0.2384,
@@ -857,6 +1019,24 @@
         "sharpness": 475.0555,
         "contrast": 47.8819,
         "cast": 0.0116
+      },
+      "CAP": {
+        "haze": 0.1033,
+        "fade": 0.1794,
+        "brightness": 52.878,
+        "saturation": 84.7599,
+        "sharpness": 245.979,
+        "contrast": 35.4649,
+        "cast": 0.0057
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0262,
+        "fade": 0.0288,
+        "brightness": 30.803,
+        "saturation": 114.0326,
+        "sharpness": 694.8141,
+        "contrast": 44.2097,
+        "cast": 0.0134
       },
       "AOD-Net": {
         "haze": 0.1385,
@@ -941,6 +1121,24 @@
         "contrast": 74.2481,
         "cast": 0.0015
       },
+      "CAP": {
+        "haze": 0.2057,
+        "fade": 0.2307,
+        "brightness": 75.2758,
+        "saturation": 77.2997,
+        "sharpness": 1112.9521,
+        "contrast": 70.3666,
+        "cast": 0.0042
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.1224,
+        "fade": 0.1166,
+        "brightness": 53.5414,
+        "saturation": 106.0733,
+        "sharpness": 1320.4181,
+        "contrast": 81.2359,
+        "cast": 0.0067
+      },
       "AOD-Net": {
         "haze": 0.2622,
         "fade": 0.275,
@@ -1023,6 +1221,24 @@
         "sharpness": 697.3394,
         "contrast": 62.4191,
         "cast": 0.0122
+      },
+      "CAP": {
+        "haze": 0.2017,
+        "fade": 0.2247,
+        "brightness": 81.2804,
+        "saturation": 61.2741,
+        "sharpness": 568.2435,
+        "contrast": 65.8344,
+        "cast": 0.0162
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0619,
+        "fade": 0.0588,
+        "brightness": 44.3037,
+        "saturation": 80.072,
+        "sharpness": 551.5701,
+        "contrast": 59.1388,
+        "cast": 0.0232
       },
       "AOD-Net": {
         "haze": 0.23,
@@ -1107,6 +1323,24 @@
         "contrast": 44.8431,
         "cast": 0.0131
       },
+      "CAP": {
+        "haze": 0.0567,
+        "fade": 0.0539,
+        "brightness": 55.2702,
+        "saturation": 153.4245,
+        "sharpness": 1312.3137,
+        "contrast": 50.2214,
+        "cast": 0.0147
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0166,
+        "fade": 0.0158,
+        "brightness": 44.9592,
+        "saturation": 169.9122,
+        "sharpness": 1591.9867,
+        "contrast": 44.5084,
+        "cast": 0.0152
+      },
       "AOD-Net": {
         "haze": 0.0791,
         "fade": 0.0751,
@@ -1189,6 +1423,24 @@
         "sharpness": 289.3886,
         "contrast": 55.222,
         "cast": 0.0695
+      },
+      "CAP": {
+        "haze": 0.2904,
+        "fade": 0.3682,
+        "brightness": 118.5173,
+        "saturation": 114.2768,
+        "sharpness": 173.4701,
+        "contrast": 60.126,
+        "cast": 0.0704
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.1053,
+        "fade": 0.1386,
+        "brightness": 78.6072,
+        "saturation": 161.0938,
+        "sharpness": 232.513,
+        "contrast": 42.62,
+        "cast": 0.0834
       },
       "AOD-Net": {
         "haze": 0.212,
@@ -1273,6 +1525,24 @@
         "contrast": 33.0992,
         "cast": 0.0716
       },
+      "CAP": {
+        "haze": 0.0314,
+        "fade": 0.0409,
+        "brightness": 69.7092,
+        "saturation": 180.9248,
+        "sharpness": 90.4468,
+        "contrast": 22.8545,
+        "cast": 0.0897
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0329,
+        "fade": 0.0312,
+        "brightness": 63.9449,
+        "saturation": 181.4365,
+        "sharpness": 110.9472,
+        "contrast": 24.2219,
+        "cast": 0.0836
+      },
       "AOD-Net": {
         "haze": 0.0352,
         "fade": 0.0451,
@@ -1355,6 +1625,24 @@
         "sharpness": 2373.75,
         "contrast": 51.9238,
         "cast": 0.049
+      },
+      "CAP": {
+        "haze": 0.0508,
+        "fade": 0.0506,
+        "brightness": 42.5763,
+        "saturation": 173.899,
+        "sharpness": 1236.2657,
+        "contrast": 48.8512,
+        "cast": 0.0593
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0603,
+        "fade": 0.0573,
+        "brightness": 44.1049,
+        "saturation": 163.8706,
+        "sharpness": 1537.3173,
+        "contrast": 49.5659,
+        "cast": 0.0572
       },
       "AOD-Net": {
         "haze": 0.0246,
@@ -1439,6 +1727,24 @@
         "contrast": 46.1924,
         "cast": 0.1021
       },
+      "CAP": {
+        "haze": 0.1154,
+        "fade": 0.1563,
+        "brightness": 77.7471,
+        "saturation": 141.9634,
+        "sharpness": 1523.6508,
+        "contrast": 37.9068,
+        "cast": 0.1054
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0236,
+        "fade": 0.0272,
+        "brightness": 57.4626,
+        "saturation": 197.5408,
+        "sharpness": 2369.8264,
+        "contrast": 36.8918,
+        "cast": 0.1498
+      },
       "AOD-Net": {
         "haze": 0.0554,
         "fade": 0.0802,
@@ -1492,6 +1798,107 @@
         "sharpness": 1484.1259,
         "contrast": 38.7116,
         "cast": 0.1169
+      }
+    },
+    "pikachu": {
+      "Original": {
+        "haze": 0.4813,
+        "fade": 0.4805,
+        "brightness": 198.6293,
+        "saturation": 93.0039,
+        "sharpness": 66.501,
+        "contrast": 17.4186,
+        "cast": 0.0941
+      },
+      "DCP": {
+        "haze": 0.1614,
+        "fade": 0.1533,
+        "brightness": 185.2955,
+        "saturation": 181.797,
+        "sharpness": 74.8626,
+        "contrast": 28.3844,
+        "cast": 0.1618
+      },
+      "FR-DCP": {
+        "haze": 0.4251,
+        "fade": 0.4038,
+        "brightness": 205.1467,
+        "saturation": 116.489,
+        "sharpness": 81.341,
+        "contrast": 25.4178,
+        "cast": 0.111
+      },
+      "CAP": {
+        "haze": 0.2598,
+        "fade": 0.2508,
+        "brightness": 192.5303,
+        "saturation": 156.6009,
+        "sharpness": 78.7433,
+        "contrast": 24.7721,
+        "cast": 0.1771
+      },
+      "FR-DCP+CAP": {
+        "haze": 0.0806,
+        "fade": 0.0765,
+        "brightness": 182.467,
+        "saturation": 211.2662,
+        "sharpness": 110.6276,
+        "contrast": 35.6866,
+        "cast": 0.2189
+      },
+      "AOD-Net": {
+        "haze": 0.2195,
+        "fade": 0.2265,
+        "brightness": 162.7177,
+        "saturation": 154.8906,
+        "sharpness": 134.2527,
+        "contrast": 24.4131,
+        "cast": 0.1308
+      },
+      "DL-Select": {
+        "haze": 0.5548,
+        "fade": 0.5319,
+        "brightness": 212.2551,
+        "saturation": 79.3583,
+        "sharpness": 75.8906,
+        "contrast": 17.94,
+        "cast": 0.0553
+      },
+      "DehazeFormer": {
+        "haze": 0.4297,
+        "fade": 0.4289,
+        "brightness": 190.8836,
+        "saturation": 104.0246,
+        "sharpness": 54.148,
+        "contrast": 17.8011,
+        "cast": 0.0959
+      },
+      "IPC-Original": {
+        "haze": 0.5646,
+        "fade": 0.5363,
+        "brightness": 220.8358,
+        "saturation": 83.8849,
+        "sharpness": 64.98,
+        "contrast": 16.1429,
+        "cast": 0.0812
+      },
+      "IPC-T4": {
+        "haze": 0.5548,
+        "fade": 0.5319,
+        "brightness": 212.2551,
+        "saturation": 79.3583,
+        "sharpness": 75.8906,
+        "contrast": 17.94,
+        "cast": 0.0553
+      },
+      "HazeFlow": {
+        "haze": 0.3053,
+        "fade": 0.29,
+        "brightness": 183.7726,
+        "saturation": 134.6144,
+        "sharpness": 168.0204,
+        "contrast": 27.8053,
+        "cast": 0.1053
       }
     }
   }
