@@ -1,145 +1,157 @@
 {
   "n": 17,
   "candidate_count": 11,
-  "mixed_wins": 17,
-  "images_where_best_mixed_beats_best_original": 14,
-  "images_where_best_original_beats_best_mixed": 3,
+  "mixed_wins": 15,
+  "scoring_model": {
+    "name": "AURA expert-preference quadratic",
+    "version": 1,
+    "regularization": 0.2,
+    "feature_count": 11,
+    "coefficient_count": 77
+  },
+  "images_where_best_mixed_beats_best_original": 15,
+  "images_where_best_original_beats_best_mixed": 2,
   "selection_counts": {
-    "IPC-T4": 16,
+    "IPC-TTA": 3,
+    "IPC-T4": 10,
+    "HazeFlow-T1": 1,
+    "DehazeFormer": 1,
+    "IPC-Original": 1,
     "HazeFlow-T2": 1
   },
   "means": {
     "DehazeFormer": {
-      "score": 0.0913,
-      "haze": 0.2852,
-      "fade": 0.3196,
-      "brightness": 112.696,
-      "saturation": 58.5872,
-      "sharpness": 478.8401,
-      "contrast": 50.3168,
-      "cast": 0.0298
+      "score": 1.3718,
+      "haze": 0.2703,
+      "fade": 0.3006,
+      "brightness": 111.8812,
+      "saturation": 58.8848,
+      "sharpness": 923.0772,
+      "contrast": 53.3029,
+      "cast": 0.0297
     },
     "IPC-Original": {
-      "score": 0.2116,
-      "haze": 0.3254,
-      "fade": 0.3171,
-      "brightness": 131.5323,
-      "saturation": 56.4873,
-      "sharpness": 603.4199,
-      "contrast": 57.4201,
-      "cast": 0.0293
+      "score": 4.5663,
+      "haze": 0.3036,
+      "fade": 0.2943,
+      "brightness": 129.9288,
+      "saturation": 56.736,
+      "sharpness": 1325.4515,
+      "contrast": 60.9304,
+      "cast": 0.0287
     },
     "IPC-TTA": {
-      "score": 0.137,
-      "haze": 0.3268,
-      "fade": 0.3185,
-      "brightness": 131.6023,
-      "saturation": 57.4051,
-      "sharpness": 490.0519,
-      "contrast": 57.6293,
-      "cast": 0.0302
+      "score": 3.2783,
+      "haze": 0.3097,
+      "fade": 0.3007,
+      "brightness": 130.6717,
+      "saturation": 57.8519,
+      "sharpness": 1008.9678,
+      "contrast": 60.577,
+      "cast": 0.0298
     },
     "IPC-T3": {
-      "score": 0.2437,
-      "haze": 0.1869,
-      "fade": 0.209,
-      "brightness": 96.9845,
-      "saturation": 75.9237,
-      "sharpness": 479.8445,
-      "contrast": 41.974,
-      "cast": 0.0388
+      "score": -3.0777,
+      "haze": 0.1698,
+      "fade": 0.186,
+      "brightness": 96.3329,
+      "saturation": 76.6452,
+      "sharpness": 1054.837,
+      "contrast": 45.0977,
+      "cast": 0.0387
     },
     "IPC-T4": {
-      "score": 0.366,
-      "haze": 0.3145,
-      "fade": 0.3064,
-      "brightness": 132.154,
-      "saturation": 50.3045,
-      "sharpness": 784.159,
-      "contrast": 56.5688,
-      "cast": 0.0196
+      "score": 5.5551,
+      "haze": 0.2925,
+      "fade": 0.2837,
+      "brightness": 130.7051,
+      "saturation": 50.8232,
+      "sharpness": 1692.4136,
+      "contrast": 60.2902,
+      "cast": 0.019
     },
     "IPC-Comb": {
-      "score": 0.5284,
-      "haze": 0.1841,
-      "fade": 0.1977,
-      "brightness": 98.715,
-      "saturation": 65.4543,
-      "sharpness": 560.4805,
-      "contrast": 42.8216,
-      "cast": 0.0262
+      "score": -1.9985,
+      "haze": 0.1672,
+      "fade": 0.176,
+      "brightness": 98.2406,
+      "saturation": 66.1936,
+      "sharpness": 1181.2462,
+      "contrast": 46.0583,
+      "cast": 0.0263
     },
     "HazeFlow": {
-      "score": -0.1835,
-      "haze": 0.1875,
-      "fade": 0.2008,
-      "brightness": 94.924,
-      "saturation": 97.5887,
-      "sharpness": 534.5154,
-      "contrast": 50.8605,
-      "cast": 0.0454
+      "score": -3.5005,
+      "haze": 0.172,
+      "fade": 0.1811,
+      "brightness": 94.9878,
+      "saturation": 97.6236,
+      "sharpness": 1374.1243,
+      "contrast": 53.8636,
+      "cast": 0.0447
     },
     "HazeFlow-T1": {
-      "score": -0.2569,
-      "haze": 0.191,
-      "fade": 0.2066,
-      "brightness": 94.5544,
-      "saturation": 98.0728,
-      "sharpness": 388.5969,
-      "contrast": 50.5365,
-      "cast": 0.0461
+      "score": -3.8273,
+      "haze": 0.1779,
+      "fade": 0.1897,
+      "brightness": 94.6102,
+      "saturation": 97.7368,
+      "sharpness": 937.6223,
+      "contrast": 53.3758,
+      "cast": 0.0453
     },
     "HazeFlow-T2": {
-      "score": -0.1014,
-      "haze": 0.1623,
-      "fade": 0.1813,
-      "brightness": 86.2786,
-      "saturation": 91.0165,
-      "sharpness": 441.6961,
-      "contrast": 43.2182,
-      "cast": 0.0425
+      "score": -2.9881,
+      "haze": 0.1489,
+      "fade": 0.1617,
+      "brightness": 86.9235,
+      "saturation": 91.2104,
+      "sharpness": 1120.0105,
+      "contrast": 47.0215,
+      "cast": 0.0423
     },
     "HazeFlow-T4": {
-      "score": -0.0585,
-      "haze": 0.2346,
-      "fade": 0.2294,
-      "brightness": 115.6277,
-      "saturation": 89.7396,
-      "sharpness": 819.9166,
-      "contrast": 58.7925,
-      "cast": 0.0443
+      "score": -0.9693,
+      "haze": 0.2159,
+      "fade": 0.2088,
+      "brightness": 115.6193,
+      "saturation": 89.918,
+      "sharpness": 1985.3454,
+      "contrast": 62.1111,
+      "cast": 0.0439
     },
     "HazeFlow-Final": {
-      "score": 0.0138,
-      "haze": 0.2251,
-      "fade": 0.2183,
-      "brightness": 110.9531,
-      "saturation": 85.8851,
-      "sharpness": 538.7735,
-      "contrast": 53.8263,
-      "cast": 0.0455
+      "score": 1.5888,
+      "haze": 0.208,
+      "fade": 0.1995,
+      "brightness": 110.8081,
+      "saturation": 85.9909,
+      "sharpness": 1255.381,
+      "contrast": 57.0251,
+      "cast": 0.0452
     }
   },
   "dl_select_mean": {
-    "score": 0.4232,
-    "haze": 0.2949,
-    "fade": 0.2898,
-    "brightness": 127.2807,
-    "saturation": 51.0333,
-    "sharpness": 785.6755,
-    "contrast": 55.9828,
-    "cast": 0.0198
+    "score": 6.4069,
+    "haze": 0.2687,
+    "fade": 0.2627,
+    "brightness": 126.2311,
+    "saturation": 60.3302,
+    "sharpness": 1502.9972,
+    "contrast": 61.3297,
+    "cast": 0.0285
   },
   "selections": [
     {
       "image": "FoggyKiss",
-      "selected": "IPC-T4",
+      "selected": "IPC-TTA",
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.157,
-      "score_leader": "HazeFlow",
-      "score_leader_score": 0.2854
+      "score": -2.7933,
+      "score_leader": "IPC-TTA",
+      "score_leader_score": -2.7933,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "Foggy_Day_in_Brussels_by_BenHeine",
@@ -147,29 +159,32 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.1883,
-      "score_leader": "HazeFlow-T4",
-      "score_leader_score": 0.5118
+      "score": 4.7567,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 4.7567,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "Haze",
+      "selected": "HazeFlow-T1",
+      "family": "HazeFlow",
+      "mixed": true,
+      "reviewed": true,
+      "score": 9.9833,
+      "score_leader": "HazeFlow-T1",
+      "score_leader_score": 9.9833,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
+    },
+    {
+      "image": "fishers",
       "selected": "IPC-T4",
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.491,
-      "score_leader": "HazeFlow-Final",
-      "score_leader_score": 1.0896
-    },
-    {
-      "image": "fishers",
-      "selected": "HazeFlow-T2",
-      "family": "HazeFlow",
-      "mixed": true,
-      "reviewed": true,
-      "score": 1.2834,
-      "score_leader": "IPC-Comb",
-      "score_leader_score": 1.4554
+      "score": 8.1194,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 8.1194,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "foggy-forest",
@@ -177,9 +192,10 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.5664,
-      "score_leader": "DehazeFormer",
-      "score_leader_score": 0.8191
+      "score": 15.2103,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 15.2103,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "foggy-school-morning",
@@ -187,9 +203,10 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 1.3066,
+      "score": 8.0045,
       "score_leader": "IPC-T4",
-      "score_leader_score": 1.3066
+      "score_leader_score": 8.0045,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "foggyHouse",
@@ -197,9 +214,10 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 1.0171,
-      "score_leader": "HazeFlow-Final",
-      "score_leader_score": 1.1295
+      "score": 8.5114,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 8.5114,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "foggy_bench",
@@ -207,19 +225,21 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 1.1761,
-      "score_leader": "HazeFlow",
-      "score_leader_score": 1.1779
+      "score": 3.6849,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 3.6849,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "foggy_morning_bills",
-      "selected": "IPC-T4",
+      "selected": "IPC-TTA",
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.1349,
-      "score_leader": "IPC-Comb",
-      "score_leader_score": 0.9065
+      "score": 5.8343,
+      "score_leader": "IPC-TTA",
+      "score_leader_score": 5.8343,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "foggy_oaks",
@@ -227,19 +247,21 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": -0.0622,
-      "score_leader": "IPC-T3",
-      "score_leader_score": 0.3506
+      "score": 1.5472,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 1.5472,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "marin-headlands-bridge",
-      "selected": "IPC-T4",
-      "family": "IPC-Dehaze",
-      "mixed": true,
+      "selected": "DehazeFormer",
+      "family": "DehazeFormer",
+      "mixed": false,
       "reviewed": true,
-      "score": -0.4918,
-      "score_leader": "IPC-Comb",
-      "score_leader_score": 0.6137
+      "score": 2.4619,
+      "score_leader": "DehazeFormer",
+      "score_leader_score": 2.4619,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "meadows-foggy-smokey-sunbeams",
@@ -247,19 +269,21 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.3902,
+      "score": 0.6074,
       "score_leader": "IPC-T4",
-      "score_leader_score": 0.3902
+      "score_leader_score": 0.6074,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "tiananmen1",
-      "selected": "IPC-T4",
+      "selected": "IPC-TTA",
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.4479,
-      "score_leader": "IPC-Comb",
-      "score_leader_score": 0.543
+      "score": 6.9184,
+      "score_leader": "IPC-TTA",
+      "score_leader_score": 6.9184,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "trees",
@@ -267,9 +291,10 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.1447,
+      "score": 9.291,
       "score_leader": "IPC-T4",
-      "score_leader_score": 0.1447
+      "score_leader_score": 9.291,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "trees_foggy",
@@ -277,29 +302,32 @@
       "family": "IPC-Dehaze",
       "mixed": true,
       "reviewed": true,
-      "score": 0.1612,
-      "score_leader": "IPC-Comb",
-      "score_leader_score": 0.2461
+      "score": 10.1775,
+      "score_leader": "IPC-T4",
+      "score_leader_score": 10.1775,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "wolf",
-      "selected": "IPC-T4",
+      "selected": "IPC-Original",
       "family": "IPC-Dehaze",
-      "mixed": true,
+      "mixed": false,
       "reviewed": true,
-      "score": 0.5022,
-      "score_leader": "IPC-Comb",
-      "score_leader_score": 0.6415
+      "score": 6.0753,
+      "score_leader": "IPC-Original",
+      "score_leader_score": 6.0753,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     },
     {
       "image": "pikachu",
-      "selected": "IPC-T4",
-      "family": "IPC-Dehaze",
+      "selected": "HazeFlow-T2",
+      "family": "HazeFlow",
       "mixed": true,
-      "reviewed": false,
-      "score": -0.2179,
-      "score_leader": "IPC-T4",
-      "score_leader_score": -0.2179
+      "reviewed": true,
+      "score": 10.5263,
+      "score_leader": "HazeFlow-T2",
+      "score_leader_score": 10.5263,
+      "scoring_model": "aura-expert-preference-quadratic-v1"
     }
   ]
 }

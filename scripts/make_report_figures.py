@@ -106,14 +106,6 @@ LETTERBOX = {
     "foggy_oaks": (8, 13, 512, 349),
 }
 
-# 案例图若仍带着相框，按该图自己的内容区裁切。候选图已在提取时裁过。
-CASE_CROP = {
-    ("FoggyKiss", "DehazeFormer"): (12, 12, 516, 347),
-    ("foggy_oaks", "DehazeFormer"): (9, 0, 511, 336),
-    ("marin-headlands-bridge", "DehazeFormer"): (13, 1, 514, 316),
-}
-
-
 def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
@@ -177,11 +169,6 @@ def method_image(stem: str, method: str) -> Image.Image:
         im = load_rgb(AOD_DIR / f"{stem}_aodnet.png")
     elif method == "DehazeFormer":
         im = load_rgb(CASE_DIR / stem / "dehazeformer.png")
-        box = CASE_CROP.get((stem, "DehazeFormer"))
-        if box is None:
-            return im
-        x0, y0, x1, y1 = box
-        return im.crop((max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1)))
     elif method == "IPC-Dehaze":
         return load_rgb(CASE_DIR / stem / "ipc_dehaze.png")
     elif method == "HazeFlow":

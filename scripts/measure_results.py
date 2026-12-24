@@ -22,7 +22,8 @@ BATCH = ROOT / "results" / "batch"
 CASE = ROOT / "results" / "cases"
 CAND = ROOT / "results" / "candidates"
 
-STEMS = [*REVIEWED, "pikachu"]
+# REVIEWED 现在是 17 张图的完整回归基准，不再额外追加 pikachu。
+STEMS = list(REVIEWED)
 LOCAL = {
     "CLAHE": BATCH / "clahe",
     "MSR": BATCH / "msr",

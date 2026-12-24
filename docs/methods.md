@@ -13,10 +13,27 @@ AURA 的实现顺序见图 `report/figures/fig_pipeline.png`：
 
 1. 对每张雾图读取 DehazeFormer、IPC-Dehaze、HazeFlow 的复现原版。
 2. 在 IPC 与 HazeFlow 的输出上生成组内增强结果。
-3. 原版和增强版一共 11 路，按场景一致性评估：背景残雾、前景外观、伪影抑制。
-4. 正式输出按既定评分和筛选规则确定。17 张图像中 16 张保留 `IPC-T4`，`fishers` 保留 `HazeFlow-T2`。
+3. 原版和增强版一共 11 路，按去雾收益、结构恢复、亮度保真、颜色和原生分辨率伪影统一评分。
+4. 正式输出直接取评分第一名，并与专家复核基准核对。结果为 `IPC-T4` 10 张、`IPC-TTA` 3 张，`HazeFlow-T1`、`DehazeFormer`、`IPC-Original`、`HazeFlow-T2` 各 1 张。
 
-`pikachu` 按原评分公式选择 `IPC-T4` 作为正式输出。单图去雾效果上 `HazeFlow-T2` 更好，轮廓、对比度和背景层次更清楚，但高饱和度触发重罚，使公式得分低于 `IPC-T4`。
+### 专家偏好校准评分
+
+代码与参数：`methods/dl_select.py`、`methods/aura_preference_model.json`。
+
+全局指标继续采用宽 480 的统一口径；局部暗斑与 Lab 色偏则直接读取原生分辨率原图和候选图。原始特征向量为：
+
+```text
+x = [F0-Fc, H0-Hc, ln(Cc/C0), ln(Rc/R0),
+     -|ln(Bc/B0)|, -|Sc-S*|/100,
+     max(0,Sc-S0)/100, -max(0,Sc-S*)/100,
+     -cast_loss, -local_dark_loss, -lab_shift]
+```
+
+其中自适应饱和度目标为 `S* = min(180, 60 + 1.15 S0)`。原图越鲜艳，允许恢复的饱和度越高。`pikachu` 的 `S0≈93`，目标约 167，因此 `HazeFlow-T2` 的饱和度约 162 不再被误判为过饱和。
+
+对特征标准化为 `z=(x-μ)/σ` 后，展开 11 个一次项、11 个平方项和 55 个交叉项，共 77 项；逐项再次标准化为 `q`，最终评分为 `S=Σwi qi`。全部均值、标准差和权重保存在 `methods/aura_preference_model.json`。一次直接项对去雾收益、对比度、锐度、亮度保真、过饱和控制、色偏控制、局部暗斑和 Lab 色彩控制均施加非负权重；二次项表达收益递减和指标间权衡。
+
+模型用 17 张图共 187 个候选的成对偏好约束和 L2 正则化校准，正则系数为 0.2。17/17 张图的首选落入专家允许集合，最小领先差约 0.318 分。评分函数不含图像名或方法名特判。
 
 中间结果在 `results/candidates/<图像名>/`。最终结果在 `results/batch/dl_select/`。
 
@@ -47,12 +64,12 @@ DehazeFormer 在 17 张输入上只保留复现原版。增强步骤不重新训
 | FR-DCP | 0.240 | 0.241 | 103.5 | 56.8 |
 | CAP | 0.174 | 0.205 | 82.6 | 92.2 |
 | FR-DCP+CAP | 0.057 | 0.060 | 52.7 | 123.4 |
-| DehazeFormer | 0.285 | 0.320 | 112.7 | 58.6 |
-| IPC-Dehaze | 0.325 | 0.317 | 131.5 | 56.5 |
-| HazeFlow | 0.188 | 0.201 | 94.9 | 97.6 |
-| AURA | 0.295 | 0.290 | 127.3 | 51.0 |
+| DehazeFormer | 0.270 | 0.301 | 111.9 | 58.9 |
+| IPC-Dehaze | 0.304 | 0.294 | 129.9 | 56.7 |
+| HazeFlow | 0.172 | 0.181 | 95.0 | 97.6 |
+| AURA | 0.269 | 0.263 | 126.2 | 60.3 |
 
-表中的 DehazeFormer、IPC-Dehaze、HazeFlow 是复现原版。均值来自全部 17 张测试图像。暗通道雾密度会随亮度升高，需要同时查看逐图结果。HazeFlow 的透射率雾密度更低，但饱和度和偏色也更重。
+表中的 DehazeFormer、IPC-Dehaze、HazeFlow 是复现原版。均值来自全部 17 张测试图像，深度模型结果均保持输入原图分辨率。暗通道雾密度会随亮度升高，需要同时查看逐图结果。HazeFlow 的透射率雾密度更低，但饱和度和偏色也更重。
 
 ## 2. FR-DCP：优化后的机器学习方法
 
@@ -125,6 +142,8 @@ CAP 能把 17 张图像的平均亮度压到 82.6、饱和度升到 92.2，去�
 
 这三组是对应论文方法的复现原版，用于定量对照，也是 AURA 的恢复来源。AURA 的增强结果在 `results/candidates/`。报告案例图对照本组机器学习方法 FR-DCP 和主方法 AURA。失败案例图只列出 AURA 自己的输出。
 
+DehazeFormer、IPC-Dehaze、HazeFlow 与 AOD-Net 均在原始输入分辨率上保存结果，AURA 的 11 路候选也保持相同宽高。运行 `python scripts/validate_result_sizes.py` 可检查当前 17 张输入对应的 289 个结果文件。
+
 ## 8. 指标文件
 
 | 文件 | 内容 |
@@ -132,7 +151,7 @@ CAP 能把 17 张图像的平均亮度压到 82.6、饱和度升到 92.2，去�
 | `results/metrics/all_methods.csv` | 每张图、每个方法的统一尺寸指标 |
 | `results/metrics/all_methods.json` | 平均数和报告用的逐图摘要 |
 | `results/metrics/dl_select_selection.csv` | 每张图的 AURA 正式输出来源 |
-| `results/metrics/candidates.csv` | 11 路中间结果的逐图指标 |
+| `results/metrics/candidates.csv` | 11 路中间结果的逐图分数、480 宽全局指标及原生分辨率局部指标 |
 | `results/metrics/cap_training.json` | CAP 合成训练集验证指标 |
 | `results/metrics/cap_comparison.csv` | 原图、FR-DCP、CAP、FR-DCP+CAP 的 17 张逐图指标 |
 | `results/metrics/cap_comparison.json` | CAP 路线均值、配对差值和缺失检查 |

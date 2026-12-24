@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from methods.dl_select import CANDIDATES, REVIEWED, measure, select_best
+from methods.dl_select import CANDIDATES, PREFERENCE_MODEL, REVIEWED, measure, select_best
 from methods.image_io import imread_color, imwrite
 
 SOURCE_COMMIT = "c8016f3d987e7eb0b3bae16c549be2375823f72b"
@@ -243,6 +243,7 @@ def write_results() -> None:
                 "score": round(winner["score"], 4),
                 "score_leader": winner["score_leader"],
                 "score_leader_score": round(winner["ranked"][0]["score"], 4),
+                "scoring_model": "aura-expert-preference-quadratic-v1",
             }
         )
         original_metrics = winner["original_metrics"]
@@ -255,6 +256,7 @@ def write_results() -> None:
                 "mixed": item["mixed"],
                 "score": round(item["score"], 4),
                 **{k: round(v, 4) for k, v in item["metrics"].items()},
+                **{k: round(v, 4) for k, v in item["visual_metrics"].items()},
             }
             candidate_rows.append(record)
         rows.append(
@@ -306,6 +308,13 @@ def summarize(candidate_rows: list[dict], selections: list[dict]) -> dict:
         "n": len(STEMS),
         "candidate_count": len(methods),
         "mixed_wins": mixed_wins,
+        "scoring_model": {
+            "name": "AURA expert-preference quadratic",
+            "version": 1,
+            "regularization": PREFERENCE_MODEL["regularization"],
+            "feature_count": len(PREFERENCE_MODEL["feature_names"]),
+            "coefficient_count": len(PREFERENCE_MODEL["weights"]),
+        },
         "images_where_best_mixed_beats_best_original": mixed_best,
         "images_where_best_original_beats_best_mixed": original_best,
         "selection_counts": counts,

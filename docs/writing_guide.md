@@ -26,7 +26,7 @@
 1. 题目、成员、AURA 一句话定义
 2. 任务：去背景雾、留前景；指定样例 `foggy_bench.jpg`
 3. 图 1：17 张测试图像
-4. 图 2：AURA 实现流程，并说明 16 张保留 IPC-T4、渔船保留 HazeFlow-T2
+4. 图 2：AURA 实现流程，并说明新评分选择 10 张 IPC-T4、3 张 IPC-TTA，其余四路各 1 张
 5. baseline：原图、CLAHE、MSR，指出背景雾还在
 6. 图 3：指定样例上的 DCP、FR-DCP 与 AURA
 7. 图 4 和图 5：案例对照 FR-DCP 与 AURA
