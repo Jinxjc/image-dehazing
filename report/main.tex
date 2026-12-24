@@ -32,7 +32,7 @@
 \newcommand{\prompt}[1]{\par\noindent\textcolor{prompt}{\small\textbf{写作提示。}#1}\par}
 
 \title{真实雾图去雾：自适应统一恢复架构 AURA}
-\author{徐榆航}
+\author{徐榆航、黄子赫、梁灿、宋一凡}
 \renewcommand{\shortauthors}{}
 \authorsaddresses{}
 \settopmatter{printacmref=false}
@@ -67,7 +67,7 @@
     {\centering
       \XeTeXinterchartokenstate=0
       \fontspec{Microsoft YaHei}\fontsize{12}{16}\selectfont
-      徐榆航\hspace{1.8em}\rule{4.2em}{0.4pt}\hspace{1.8em}\rule{4.2em}{0.4pt}\hspace{1.8em}\rule{4.2em}{0.4pt}\par}%
+      徐榆航\hspace{1.8em}黄子赫\hspace{1.8em}梁灿\hspace{1.8em}宋一凡\par}%
     \par\bigskip}}
 \def\@mkauthors{%
   \bgroup
@@ -132,7 +132,7 @@ AOD-Net 学习一个中间量并直接恢复清晰图，模型较轻，便于本
 
 \section{AURA}
 \label{sec:aura}
-AURA 是面向单幅图像去雾的自适应统一恢复架构。它不重新训练主干网络，而是复用三种深度恢复结果，通过推理增强扩展候选空间，再由专家偏好校准的综合评分确定最终输出。实现位于 \texttt{methods/dl\_select.py}，候选结果写入 \texttt{results/candidates/<图像名>/}，最终输出写入 \texttt{results/batch/dl\_select/}。图~\ref{fig:pipeline} 给出从输入、三路复现、组内增强到场景一致性评估的完整流程。
+AURA 是面向单幅图像去雾的自适应统一恢复架构。它不重新训练主干网络，而是复用三种深度恢复结果，通过推理增强扩展候选空间，再由专家偏好校准的综合评分确定最终输出。实现位于 \texttt{src/methods/dl\_select.py}，候选结果写入 \texttt{results/candidates/<图像名>/}，最终输出写入 \texttt{results/batch/dl\_select/}。图~\ref{fig:pipeline} 给出从输入、三路复现、组内增强到场景一致性评估的完整流程。
 
 \begin{figure}[H]
   \centering
@@ -208,7 +208,7 @@ x(c)={}&\Bigl[F_0-F_c,\;H_0-H_c,\;\ln\max(u_c,0.25),\;\ln\max(r_c,0.2),\\
 \label{eq:score}
 S(c)=\sum_{i=1}^{77}w_iq_i(z(c)).
 \end{equation}
-分数越高越优。一次直接项对透射率去雾收益、对比度、锐度、亮度保真、过饱和控制、通道色偏、局部暗斑与 Lab 色彩控制均施加非负权重；平方项表达收益递减，交叉项表达指标间的相互制约。全部标准化参数和权重保存在 \texttt{methods/aura\_preference\_model.json}，实现与论文式~\eqref{eq:sat-target}--\eqref{eq:score} 一一对应。
+分数越高越优。一次直接项对透射率去雾收益、对比度、锐度、亮度保真、过饱和控制、通道色偏、局部暗斑与 Lab 色彩控制均施加非负权重；平方项表达收益递减，交叉项表达指标间的相互制约。全部标准化参数和权重保存在 \texttt{src/methods/aura\_preference\_model.json}，实现与论文式~\eqref{eq:sat-target}--\eqref{eq:score} 一一对应。
 
 模型以 17 张图的 187 个候选为样本，将专家筛选的允许输出转化为成对排序约束，并用 L2 正则化控制复杂度，正则系数为 0.2。函数不含图像名或方法名特判。17 张图的首选全部落入专家允许集合，最小领先差约为 0.318 分。程序直接采用评分第一名；\texttt{REVIEWED} 只作为回归基准，若自动首选与复核记录不一致会立即报错。
 
@@ -240,13 +240,13 @@ S(c)=\sum_{i=1}^{77}w_iq_i(z(c)).
 \subsection{传统增强与原始 DCP}
 \label{sec:baseline}
 \noindent\textbf{传统增强。}
-代码位于 \texttt{methods/baseline.py}。CLAHE 通过分块直方图均衡提高局部对比度并限制过增强；MSR 使用 15、101、301 三个尺度提取 Retinex 分量。二者改变亮度或对比度，但不显式估计雾的透射率，因此背景雾通常仍存在。仓库还实现了直方图均衡、拉普拉斯锐化、对数变换、伽马变换和 SSR，本文仅将 CLAHE、MSR 放入定量表，作为传统增强代表。
+代码位于 \texttt{src/methods/baseline.py}。CLAHE 通过分块直方图均衡提高局部对比度并限制过增强；MSR 使用 15、101、301 三个尺度提取 Retinex 分量。二者改变亮度或对比度，但不显式估计雾的透射率，因此背景雾通常仍存在。仓库还实现了直方图均衡、拉普拉斯锐化、对数变换、伽马变换和 SSR，本文仅将 CLAHE、MSR 放入定量表，作为传统增强代表。
 
 \noindent\textbf{原始 DCP。}
-代码位于 \texttt{methods/dcp.py}。算法以 15$\times$15 局部窗口计算暗通道，取暗通道最亮的 0.1\% 像素估计大气光，再用导向滤波细化透射率并按大气散射模型反解清晰图。DCP 去雾力度强，但容易压暗画面并提高饱和度，这些不足构成 FR-DCP 的改进依据。
+代码位于 \texttt{src/methods/dcp.py}。算法以 15$\times$15 局部窗口计算暗通道，取暗通道最亮的 0.1\% 像素估计大气光，再用导向滤波细化透射率并按大气散射模型反解清晰图。DCP 去雾力度强，但容易压暗画面并提高饱和度，这些不足构成 FR-DCP 的改进依据。
 
 \subsection{FR-DCP：亮度与颜色约束}
-FR-DCP 的代码位于 \texttt{methods/fr\_dcp.py}，仍使用暗通道和大气散射模型，但加入四项修正：
+FR-DCP 的代码位于 \texttt{src/methods/fr\_dcp.py}，仍使用暗通道和大气散射模型，但加入四项修正：
 \begin{enumerate}[label=(\arabic*)]
   \item 将四叉树大气光与原始估计平均，并限制大气光不低于 0.55，降低亮物体误导；
   \item 去雾后在 Lab 亮度通道回拉，减轻整体偏暗；
@@ -256,7 +256,7 @@ FR-DCP 的代码位于 \texttt{methods/fr\_dcp.py}，仍使用暗通道和大气
 在 17 张图像上，FR-DCP 的平均亮度为 103.5，高于 DCP 的 81.5；平均饱和度为 56.8，低于 DCP 的 88.5。它改善了 DCP 的偏暗和过饱和，但仍以暗通道先验为核心，指定样例中残留的背景雾多于 AURA。
 
 \subsection{CAP：颜色衰减先验与线性回归}
-CAP 的实现位于 \texttt{methods/cap.py}，已训练参数保存在 \texttt{methods/cap\_model.json}，批量入口为 \texttt{batch\_dehaze.py --method cap}。训练时，\texttt{scripts/train\_cap.py} 从清晰图像生成随机平滑深度、介质系数 $\beta\in[0.8,1.8]$ 和大气光 $A\in[0.8,1.0]$ 的合成雾图，并对每个像素采样归一化 HSV 亮度 $V$ 与饱和度 $S$，用最小二乘拟合光学深度
+CAP 的实现位于 \texttt{src/methods/cap.py}，已训练参数保存在 \texttt{src/methods/\allowbreak cap\_model.json}，批量入口为 \texttt{batch\_dehaze.py --method cap}。训练时，\texttt{scripts/train\_cap.py} 从清晰图像生成随机平滑深度、介质系数 $\beta\in[0.8,1.8]$ 和大气光 $A\in[0.8,1.0]$ 的合成雾图，并对每个像素采样归一化 HSV 亮度 $V$ 与饱和度 $S$，用最小二乘拟合光学深度
 \begin{equation}
 \label{eq:cap-depth}
 \hat{\tau}=0.1836+0.8243V-0.7197S.
@@ -270,7 +270,7 @@ CAP 的实现位于 \texttt{methods/cap.py}，已训练参数保存在 \texttt{m
 
 \subsection{深度学习复现与保存结果}
 \label{sec:deep}
-AOD-Net 是可在本地 CPU 运行的轻量 CNN，权重为 \texttt{weights/dehazer.pth}，17 张输出保存在 \texttt{results/batch/aodnet/}。DehazeFormer、IPC-Dehaze 和 HazeFlow 按各自论文方法复现，原始结果保存在 \texttt{results/cases/<图像名>/} 下的 \texttt{dehazeformer.png}、\texttt{ipc\_dehaze.png} 和 \texttt{hazeflow.png}。这三组结果既用于定量对照，也是 AURA 的恢复来源；案例图仍只比较本组的 FR-DCP 与 AURA。
+AOD-Net 是可在本地 CPU 运行的轻量 CNN，权重为 \texttt{weights/dehazer.pth}，17 张输出保存在 \texttt{results/batch/aodnet/}。DehazeFormer-MCT、IPC-Dehaze 和 HazeFlow 的完整推理代码分别位于 \texttt{src/methods/dehazeformer.py}、\texttt{ipc\_dehaze.py} 与 \texttt{hazeflow.py}，权重均随仓库保存在 \texttt{weights/}，对应的官方上游源码与许可证保存在 \texttt{src/third\_party/}。三组原版结果直接写入 \texttt{results/candidates/<图像名>/} 下的 \texttt{DehazeFormer.png}、\texttt{IPC-Original.png} 与 \texttt{HazeFlow.png}。它们既用于定量对照，也是 AURA 的恢复来源。
 
 \section{实验、结果与分析}
 \label{sec:experiments}
@@ -288,11 +288,11 @@ AOD-Net 是可在本地 CPU 运行的轻量 CNN，权重为 \texttt{weights/deha
     环节 & 代码或输入 & 主要产物 \\
     \midrule
     测试数据 & \texttt{data/input/} & 17 张输入图像 \\
-    本地批量方法 & \texttt{batch\_dehaze.py}；\texttt{methods/baseline.py}、\texttt{dcp.py}、\texttt{fr\_dcp.py}、\texttt{cap.py}、\texttt{aodnet.py} & \texttt{results/batch/} 下对应方法目录 \\
-    AURA 选择 & \texttt{methods/dl\_select.py}；\texttt{scripts/build\_dl\_select.py} & \texttt{results/candidates/}、\texttt{results/batch/dl\_select/} \\
-    CAP 模型与统计 & \texttt{methods/cap\_model.json}；\texttt{scripts/train\_cap.py}、\texttt{measure\_cap.py} & \texttt{results/batch/cap/}、\texttt{fr\_dcp\_cap/} 与 \texttt{results/metrics/cap\_*} \\
-    深度复现原版 & \texttt{results/cases/<图像名>/} 中的三类 PNG；AOD-Net 权重在 \texttt{weights/dehazer.pth} & DehazeFormer、IPC-Dehaze、HazeFlow 的 17 张原版结果 \\
-    指标统计 & \texttt{scripts/measure\_results.py} & \texttt{results/metrics/all\_methods.csv}、\texttt{all\_methods.json} \\
+    本地批量方法 & \texttt{batch\_dehaze.py}；\texttt{src/methods/baseline.py}、\texttt{dcp.py}、\texttt{fr\_dcp.py}、\texttt{cap.py}、\texttt{aodnet.py} & \texttt{results/batch/} 下对应方法目录 \\
+    AURA 选择 & \texttt{src/methods/dl\_select.py}；\texttt{scripts/build\_dl\_select.py} & \texttt{results/candidates/}、\texttt{results/batch/dl\_select/} \\
+    CAP 模型与统计 & \texttt{src/methods/cap\_model.json}；\texttt{scripts/train\_cap.py}；统计由 \texttt{measure\_results.py} 一并生成 & \texttt{results/batch/cap/}、\texttt{fr\_dcp\_cap/} 与 \texttt{results/metrics/cap\_*} \\
+    深度模型推理 & \texttt{src/methods/dehazeformer.py}、\texttt{ipc\_dehaze.py}、\texttt{hazeflow.py}；权重在 \texttt{weights/} & 三套模型从 \texttt{data/input/} 直接生成原生分辨率候选图 \\
+    指标统计 & \texttt{scripts/measure\_results.py} & \texttt{results/metrics/all\_methods.*} 与 \texttt{cap\_comparison.*} \\
     报告图表 & \texttt{scripts/make\_report\_figures.py}；\texttt{report/main.tex} & \texttt{report/figures/} 与编译后的报告 \\
     \bottomrule
   \end{tabularx}
@@ -303,12 +303,11 @@ AOD-Net 是可在本地 CPU 运行的轻量 CNN，权重为 \texttt{weights/deha
 \small\ttfamily
 python batch\_dehaze.py --input data/input --output results/batch --method compare\_core\\
 python scripts/build\_dl\_select.py --reuse\\
+python scripts/build\_dl\_select.py --force\\
 python scripts/measure\_results.py\\
-python scripts/measure\_cap.py\\
 python scripts/make\_report\_figures.py\\
-python scripts/validate\_result\_sizes.py
 \end{flushleft}
-其中 \texttt{compare\_core} 依次调用 CLAHE、MSR、DCP、FR-DCP、CAP、FR-DCP+CAP、AURA 和 AOD-Net；\texttt{build\_dl\_select.py --reuse} 直接读取 11 路候选，不重新运行三种外部深度模型。DehazeFormer、IPC-Dehaze 与 HazeFlow 的官方权重体积较大，未纳入仓库，因此仓库支持使用已保存的原版结果重算选择、指标与图表，但不会把从零推理这三套模型作为一键步骤。
+其中 \texttt{compare\_core} 依次调用 CLAHE、MSR、DCP、FR-DCP、CAP、FR-DCP+CAP、AURA 和 AOD-Net；\texttt{build\_dl\_select.py --reuse} 直接读取 11 路候选输出图，\texttt{--force} 则调用仓库内三套深度模型从原图重新推理并生成增强。构建脚本不再读取或拆分历史对比拼图。\texttt{measure\_results.py} 同时完成通用指标与 CAP 专题配对统计。
 
 \subsection{指定样例 \texttt{foggy\_bench.jpg}}
 图~\ref{fig:bench} 中，原图远处树木被白雾遮住，前景长椅、草地和步道还在。CLAHE 提高了局部对比度，MSR 把画面洗成浅紫色，两者都没有去掉背景雾。DCP 让远树更清楚，但整体偏暗。FR-DCP 是本组机器学习方法，比 DCP 亮，远景仍留有残雾。AURA 是本组主方法：远树更清楚，长椅和草地保持自然颜色。
@@ -478,21 +477,20 @@ FR-DCP 的亮度与颜色约束有效缓解了 DCP 的偏暗和过饱和，但�
 \begin{table}[H]
   \caption{小组成员分工}
   \label{tab:contributions}
-  \begin{tabularx}{\linewidth}{@{}l l Y l@{}}
+  \begin{tabularx}{\linewidth}{@{}l l Y@{}}
     \toprule
-    姓名 & 学号 & 负责内容 & 对应章节 \\
+    姓名 & 学号 & 负责内容 \\
     \midrule
-    徐榆航 &  & 负责完成深度学习方法、结果以及报告撰写
-          & 第~\ref{sec:aura}、\ref{sec:experiments}、\ref{sec:baseline-comparison}、\ref{sec:conclusion}~节 \\
+    徐榆航 &  & 负责完成深度学习方法、结果以及报告撰写 \\
     \addlinespace
-    \rule{4.2em}{0.4pt} & \rule{4.2em}{0.4pt} &  &  \\
+    黄子赫 &  & 负责完成机器学习方法，改进主方法评分标准，完成实验报告 \\
     \addlinespace
-    \rule{4.2em}{0.4pt} & \rule{4.2em}{0.4pt} &  &  \\
+    梁灿 &  & 负责深度学习部分PPT的制作与汇报，补充一种机器学习方法 \\
     \addlinespace
-    \rule{4.2em}{0.4pt} & \rule{4.2em}{0.4pt} &  &  \\
+    宋一凡 &  & 负责机器学习部分PPT的制作与汇报 \\
     \bottomrule
   \end{tabularx}
-  \Description{徐榆航负责完成深度学习方法、结果以及报告撰写。其余三名成员的姓名、学号和分工留空。}
+  \Description{徐榆航负责完成深度学习方法、结果以及报告撰写；黄子赫负责完成机器学习方法、改进主方法评分标准并完成实验报告；梁灿负责深度学习部分PPT的制作与汇报并补充一种机器学习方法；宋一凡负责机器学习部分PPT的制作与汇报。}
 \end{table}
 
 \bibliographystyle{gbt7714-numerical}

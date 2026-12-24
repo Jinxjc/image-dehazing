@@ -1,7 +1,6 @@
 {
   "n": 17,
   "candidate_count": 11,
-  "mixed_wins": 15,
   "scoring_model": {
     "name": "AURA expert-preference quadratic",
     "version": 1,
@@ -9,6 +8,7 @@
     "feature_count": 11,
     "coefficient_count": 77
   },
+  "mixed_wins": 15,
   "images_where_best_mixed_beats_best_original": 15,
   "images_where_best_original_beats_best_mixed": 2,
   "selection_counts": {

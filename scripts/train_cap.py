@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from methods.cap import train_cap_model
+from src.methods.cap import train_cap_model
 
 
 def main() -> None:
@@ -21,7 +21,7 @@ def main() -> None:
         required=True,
         help="directory of clear training images",
     )
-    parser.add_argument("--model", type=Path, default=ROOT / "methods/cap_model.json")
+    parser.add_argument("--model", type=Path, default=ROOT / "src" / "methods" / "cap_model.json")
     parser.add_argument("--report", type=Path, default=ROOT / "results/metrics/cap_training.json")
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--haze-variants", type=int, default=2)

@@ -12,10 +12,14 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Large third-party checkpoints stay outside the repo.
+# 实验临时权重忽略；推理所需模型显式纳入仓库。
 experiments/**/weights/
 *.pth
 !weights/dehazer.pth
+!weights/dehazeformer_mct.pth
+!weights/ipc_predictor.pth
+!weights/ipc_critic.pth
+!weights/hazeflow.pth
 *.pk
 *.pkl
 

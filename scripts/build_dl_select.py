@@ -1,238 +1,193 @@
-"""从既有对比拼图整理恢复分支，并生成 DL-Select 的最终结果。"""
+"""从原图直接推理 11 路 AURA 候选，评分并写出正式输出。
+
+默认会补齐缺失候选，已有候选可由 ``--reuse`` 直接复用。``--force`` 会调用仓库
+内的 DehazeFormer、IPC-Dehaze、HazeFlow 推理代码重新生成候选，不再读取或拆分
+任何历史对比拼图。
+"""
 
 from __future__ import annotations
 
+import argparse
 import csv
-import io
+import gc
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 import cv2
-import numpy as np
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from methods.dl_select import CANDIDATES, PREFERENCE_MODEL, REVIEWED, measure, select_best
-from methods.image_io import imread_color, imwrite
+from src.methods.aura_tricks import (
+    hazeflow_t2,
+    hazeflow_t4,
+    ipc_t3,
+    ipc_t4,
+    tta_dehaze,
+)
+from src.methods.dcp import dark_channel_prior
+from src.methods.dehazeformer import DEFAULT_WEIGHT_PATH as DEHAZEFORMER_WEIGHT
+from src.methods.dehazeformer import dehazeformer_dehaze, load_dehazeformer
+from src.methods.dl_select import CANDIDATES, PREFERENCE_MODEL, REVIEWED, select_best
+from src.methods.fr_dcp import fr_dcp
+from src.methods.hazeflow import DEFAULT_WEIGHT_PATH as HAZEFLOW_WEIGHT
+from src.methods.hazeflow import hazeflow_dehaze, load_hazeflow
+from src.methods.image_io import imread_color, imwrite
+from src.methods.ipc_dehaze import DEFAULT_CRITIC_PATH, DEFAULT_PREDICTOR_PATH, load_ipc_dehaze
 
-SOURCE_COMMIT = "c8016f3d987e7eb0b3bae16c549be2375823f72b"
 CANDIDATE_DIR = ROOT / "results" / "candidates"
 OUTPUT_DIR = ROOT / "results" / "batch" / "dl_select"
+FR_DCP_DIR = ROOT / "results" / "batch" / "fr_dcp"
 METRIC_DIR = ROOT / "results" / "metrics"
-CASE_DIR = ROOT / "results" / "cases"
 INPUT_DIR = ROOT / "data" / "input"
+STEMS = list(REVIEWED)
 
-STEMS = [
-    "FoggyKiss",
-    "Foggy_Day_in_Brussels_by_BenHeine",
-    "Haze",
-    "fishers",
-    "foggy-forest",
-    "foggy-school-morning",
-    "foggyHouse",
-    "foggy_bench",
-    "foggy_morning_bills",
-    "foggy_oaks",
-    "marin-headlands-bridge",
-    "meadows-foggy-smokey-sunbeams",
-    "tiananmen1",
-    "trees",
-    "trees_foggy",
-    "wolf",
-    "pikachu",
-]
-
-IPC_LABELS = [
-    "Original",
-    "DCP",
-    "AOD-Net",
-    "IPC-Original",
-    "IPC-TTA",
-    "IPC-T3",
-    "IPC-T4",
-    "IPC-Comb",
-    "DehazeFormer",
-]
-# 对比拼图裁出后，这三张仍带着原图相框或底部署名。坐标是拼图单元格去掉标题栏之后的内容区。
-PANEL_CROP = {
-    "FoggyKiss": (2, 0, 495, 330),
-    "foggy_oaks": (9, 0, 511, 336),
-    "marin-headlands-bridge": (1, 0, 491, 315),
-}
-
-# HazeFlow 拼图和 DehazeFormer 案例图的尺寸与 IPC 拼图不同，相框要按各自尺寸裁。
-FRAME_CROP = {
-    ("FoggyKiss", "dehazeformer"): (12, 12, 507, 343),
-    ("foggy_oaks", "dehazeformer"): (9, 0, 511, 336),
-    ("marin-headlands-bridge", "dehazeformer"): (14, 1, 503, 314),
-    ("FoggyKiss", "hazeflow"): (2, 1, 424, 278),
-    ("foggy_oaks", "hazeflow"): (2, 2, 423, 282),
-    ("marin-headlands-bridge", "hazeflow"): (11, 0, 425, 271),
-}
-
-HF_LABELS = [
-    "Original",
-    "DCP",
-    "AOD-Net",
-    "DehazeFormer",
-    "HazeFlow",
-    "HazeFlow-T1",
-    "HazeFlow-T2",
-    "HazeFlow-T4",
-    "HazeFlow-Final",
-]
+IPC_NAMES = ("IPC-Original", "IPC-TTA", "IPC-T3", "IPC-T4", "IPC-Comb")
+HAZEFLOW_NAMES = ("HazeFlow", "HazeFlow-T1", "HazeFlow-T2", "HazeFlow-T4", "HazeFlow-Final")
 
 
 def find_input(stem: str) -> Path:
     for path in INPUT_DIR.iterdir():
-        if path.stem == stem:
+        if path.is_file() and path.stem == stem:
             return path
     raise FileNotFoundError(stem)
 
 
-def git_image(spec: str) -> Image.Image:
-    data = subprocess.check_output(["git", "show", spec], cwd=ROOT)
-    return Image.open(io.BytesIO(data)).convert("RGB")
+def _missing(stem: str, names: tuple[str, ...]) -> bool:
+    return any(not (CANDIDATE_DIR / stem / f"{name}.png").is_file() for name in names)
 
 
-def split_panels(strip: Image.Image, labels: list[str]) -> dict[str, Image.Image]:
-    arr = np.asarray(strip)
-    height, width = arr.shape[:2]
-    cell_h, cell_w = height // 3, width // 3
-    panels = {}
-    for index, label in enumerate(labels):
-        row, col = divmod(index, 3)
-        cell = arr[row * cell_h : (row + 1) * cell_h, col * cell_w : (col + 1) * cell_w]
-        gray = cell.mean(axis=2)
-        header = 0
-        seen_bar = False
-        for y in range(min(70, cell.shape[0] // 3)):
-            mean = float(gray[y].mean())
-            if mean < 70:
-                seen_bar = True
-                header = y + 1
-            elif seen_bar and mean <= 100:
-                header = y + 1
-            elif seen_bar and mean > 100:
-                break
-        panels[label] = trim_border(Image.fromarray(cell[header:, :, :]))
-    return panels
+def _save(stem: str, name: str, image) -> None:
+    destination = CANDIDATE_DIR / stem / f"{name}.png"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    imwrite(destination, image)
 
 
-def trim_border(image: Image.Image) -> Image.Image:
-    """去掉对比拼图里残留的黑边、白边和底部署名条。"""
-    arr = np.asarray(image)
-    gray = arr.mean(axis=2)
-    height, width = gray.shape
+def _release_gpu() -> None:
+    gc.collect()
+    try:
+        import torch
 
-    def is_border(line: np.ndarray) -> bool:
-        mean = float(line.mean())
-        return (mean < 28 or mean > 232) and float(line.std()) < 18
-
-    top = 0
-    while top < height // 8 and is_border(gray[top]):
-        top += 1
-    bottom = height
-    while bottom > height * 7 // 8 and is_border(gray[bottom - 1]):
-        bottom -= 1
-    left = 0
-    while left < width // 8 and is_border(gray[:, left]):
-        left += 1
-    right = width
-    while right > width * 7 // 8 and is_border(gray[:, right - 1]):
-        right -= 1
-    if right - left < width * 0.7 or bottom - top < height * 0.7:
-        return image
-    return Image.fromarray(arr[top:bottom, left:right])
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except ImportError:
+        pass
 
 
-def crop_frame(stem: str, kind: str, image: Image.Image) -> Image.Image:
-    box = FRAME_CROP.get((stem, kind))
-    if box is None:
-        return image
-    x0, y0, x1, y1 = box
-    if image.size == (x1 - x0, y1 - y0) or image.width < x1 or image.height < y1:
-        return image
-    return image.crop(box)
+def ensure_fr_dcp(stem: str, original) -> None:
+    """保证每个候选目录也有一张 FR-DCP 对照结果。"""
+    destination = CANDIDATE_DIR / stem / "FR-DCP.png"
+    if destination.is_file():
+        return
+    cached = FR_DCP_DIR / f"{stem}_fr_dcp.png"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if cached.is_file():
+        shutil.copyfile(cached, destination)
+    else:
+        imwrite(destination, fr_dcp(original))
+        FR_DCP_DIR.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(destination, cached)
 
 
-def crop_letterbox(stem: str, image: Image.Image, original: Image.Image | None = None) -> Image.Image:
-    box = PANEL_CROP.get(stem)
-    if box is None:
-        return image
-    x0, y0, x1, y1 = box
-    if image.size == (x1 - x0, y1 - y0) or image.width < x1 or image.height < y1:
-        return image
-    return image.crop(box)
+def infer_all(stems: list[str], force: bool = False, device: str | None = None) -> None:
+    """按模型分组调用仓库内三套官方实现，避免多个大模型同时占用显存。"""
+    need_dehazeformer = force or any(_missing(stem, ("DehazeFormer",)) for stem in stems)
+    need_ipc = force or any(_missing(stem, IPC_NAMES) for stem in stems)
+    need_hazeflow = force or any(_missing(stem, HAZEFLOW_NAMES) for stem in stems)
+    originals = {}
+    for stem in stems:
+        original = imread_color(find_input(stem))
+        if original is None:
+            raise FileNotFoundError(find_input(stem))
+        originals[stem] = original
+        ensure_fr_dcp(stem, original)
 
+    if need_dehazeformer:
+        print(f"[load] DehazeFormer-MCT: {DEHAZEFORMER_WEIGHT}")
+        model, model_device = load_dehazeformer(DEHAZEFORMER_WEIGHT, device)
+        for stem, original in originals.items():
+            if not force and (CANDIDATE_DIR / stem / "DehazeFormer.png").is_file():
+                continue
+            output = dehazeformer_dehaze(original, model=model, device=model_device)
+            if output.shape != original.shape:
+                raise RuntimeError(f"DehazeFormer 输出尺寸异常: {output.shape} != {original.shape}")
+            _save(stem, "DehazeFormer", output)
+            print(f"  DehazeFormer: {stem}")
+        del model
+        _release_gpu()
 
-def recrop_saved() -> None:
-    """候选图已经抽出时，只补做相框裁切，不再重新拆对比拼图。"""
-    for stem in STEMS:
-        original = Image.open(find_input(stem)).convert("RGB")
-        dest = CANDIDATE_DIR / stem
-        for name in CANDIDATES:
-            path = dest / f"{name}.png"
-            image = Image.open(path).convert("RGB")
-            crop_letterbox(stem, image, original).save(path)
-        for case_name, source in (("ipc_dehaze.png", "IPC-Original.png"), ("hazeflow.png", "HazeFlow.png")):
-            image = Image.open(dest / source).convert("RGB")
-            image.save(CASE_DIR / stem / case_name)
-        print(f"recropped {stem}")
+    if need_ipc:
+        print(f"[load] IPC-Dehaze: {DEFAULT_PREDICTOR_PATH}, {DEFAULT_CRITIC_PATH}")
+        model = load_ipc_dehaze(DEFAULT_PREDICTOR_PATH, DEFAULT_CRITIC_PATH, device)
+        for stem, original in originals.items():
+            if not force and not _missing(stem, IPC_NAMES):
+                continue
+            original_ipc = model.dehaze(original)
+            dcp = dark_channel_prior(original)
+            ipc_tta = tta_dehaze(model.dehaze, original, aggregate="median")
+            ipc_t3_image = ipc_t3(original, original_ipc, dcp)
+            ipc_t4_image = ipc_t4(original_ipc)
+            ipc_combined = ipc_t4(ipc_t3(original, ipc_tta, dcp))
+            for name, output in {
+                "IPC-Original": original_ipc,
+                "IPC-TTA": ipc_tta,
+                "IPC-T3": ipc_t3_image,
+                "IPC-T4": ipc_t4_image,
+                "IPC-Comb": ipc_combined,
+            }.items():
+                if output.shape != original.shape:
+                    raise RuntimeError(f"{name} 输出尺寸异常: {output.shape} != {original.shape}")
+                _save(stem, name, output)
+            print(f"  IPC-Dehaze: {stem}")
+        del model
+        _release_gpu()
 
-
-def extract_candidates() -> None:
-    for stem in STEMS:
-        dest = CANDIDATE_DIR / stem
-        if dest.exists():
-            shutil.rmtree(dest)
-        dest.mkdir(parents=True)
-        ipc = split_panels(git_image(f"{SOURCE_COMMIT}:docs/pj_ipc/{stem}_compare.png"), IPC_LABELS)
-        hazeflow = split_panels(git_image(f"{SOURCE_COMMIT}:docs/pj_hazeflow/{stem}_compare.png"), HF_LABELS)
-        dehazeformer = crop_frame(
-            stem, "dehazeformer", Image.open(CASE_DIR / stem / "dehazeformer.png").convert("RGB")
-        )
-        dehazeformer.save(CASE_DIR / stem / "dehazeformer.png")
-        saved = {
-            "DehazeFormer": dehazeformer,
-            "IPC-Original": ipc["IPC-Original"],
-            "IPC-TTA": ipc["IPC-TTA"],
-            "IPC-T3": ipc["IPC-T3"],
-            "IPC-T4": ipc["IPC-T4"],
-            "IPC-Comb": ipc["IPC-Comb"],
-            "HazeFlow": hazeflow["HazeFlow"],
-            "HazeFlow-T1": hazeflow["HazeFlow-T1"],
-            "HazeFlow-T2": hazeflow["HazeFlow-T2"],
-            "HazeFlow-T4": hazeflow["HazeFlow-T4"],
-            "HazeFlow-Final": hazeflow["HazeFlow-Final"],
-        }
-        for name, image in saved.items():
-            if name != "DehazeFormer":
-                image = crop_letterbox(stem, image)
-            if name.startswith("HazeFlow"):
-                image = crop_frame(stem, "hazeflow", image)
-            image.save(dest / f"{name}.png")
-        Image.open(dest / "IPC-Original.png").save(CASE_DIR / stem / "ipc_dehaze.png")
-        Image.open(dest / "HazeFlow.png").save(CASE_DIR / stem / "hazeflow.png")
-        print(f"extracted {stem}")
+    if need_hazeflow:
+        print(f"[load] HazeFlow: {HAZEFLOW_WEIGHT}")
+        model, model_device = load_hazeflow(HAZEFLOW_WEIGHT, device)
+        for stem, original in originals.items():
+            if not force and not _missing(stem, HAZEFLOW_NAMES):
+                continue
+            original_flow = hazeflow_dehaze(original, model=model, device=model_device)
+            dcp = dark_channel_prior(original)
+            flow_t1 = tta_dehaze(
+                lambda image: hazeflow_dehaze(image, model=model, device=model_device),
+                original,
+                scales=(1.0, 0.75),
+                flips=(False, True),
+                aggregate="mean",
+            )
+            flow_t2 = hazeflow_t2(original_flow, original, dcp)
+            flow_t4 = hazeflow_t4(original_flow, original)
+            flow_final = hazeflow_t4(hazeflow_t2(flow_t1, original, dcp), original)
+            for name, output in {
+                "HazeFlow": original_flow,
+                "HazeFlow-T1": flow_t1,
+                "HazeFlow-T2": flow_t2,
+                "HazeFlow-T4": flow_t4,
+                "HazeFlow-Final": flow_final,
+            }.items():
+                if output.shape != original.shape:
+                    raise RuntimeError(f"{name} 输出尺寸异常: {output.shape} != {original.shape}")
+                _save(stem, name, output)
+            print(f"  HazeFlow: {stem}")
 
 
 def write_results() -> None:
+    """只读取直接推理输出图进行评分，不接触任何对比图或拼图。"""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     METRIC_DIR.mkdir(parents=True, exist_ok=True)
-    rows = []
     candidate_rows = []
     selections = []
     for stem in STEMS:
         original = imread_color(find_input(stem))
+        if original is None:
+            raise FileNotFoundError(find_input(stem))
+        ensure_fr_dcp(stem, original)
         winner = select_best(original, stem)
-        out_path = OUTPUT_DIR / f"{stem}_dl_select.png"
-        imwrite(out_path, winner["image"])
+        imwrite(OUTPUT_DIR / f"{stem}_dl_select.png", winner["image"])
         selections.append(
             {
                 "image": stem,
@@ -246,41 +201,34 @@ def write_results() -> None:
                 "scoring_model": "aura-expert-preference-quadratic-v1",
             }
         )
-        original_metrics = winner["original_metrics"]
-        rows.append({"image": stem, "method": "Original", **{k: round(v, 4) for k, v in original_metrics.items()}})
         for item in winner["ranked"]:
-            record = {
-                "image": stem,
-                "method": item["name"],
-                "family": item["family"],
-                "mixed": item["mixed"],
-                "score": round(item["score"], 4),
-                **{k: round(v, 4) for k, v in item["metrics"].items()},
-                **{k: round(v, 4) for k, v in item["visual_metrics"].items()},
-            }
-            candidate_rows.append(record)
-        rows.append(
-            {
-                "image": stem,
-                "method": "DL-Select",
-                "selected": winner["name"],
-                **{k: round(v, 4) for k, v in winner["metrics"].items()},
-            }
-        )
+            candidate_rows.append(
+                {
+                    "image": stem,
+                    "method": item["name"],
+                    "family": item["family"],
+                    "mixed": item["mixed"],
+                    "score": round(item["score"], 4),
+                    **{key: round(value, 4) for key, value in item["metrics"].items()},
+                    **{key: round(value, 4) for key, value in item["visual_metrics"].items()},
+                }
+            )
         print(f"{stem}: {winner['name']} ({winner['score']:.3f})")
 
     with (METRIC_DIR / "dl_select_selection.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(selections[0].keys()))
         writer.writeheader()
         writer.writerows(selections)
-
     with (METRIC_DIR / "candidates.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(candidate_rows[0].keys()))
         writer.writeheader()
         writer.writerows(candidate_rows)
 
     summary = summarize(candidate_rows, selections)
-    (METRIC_DIR / "dl_select.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    (METRIC_DIR / "dl_select.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 def mean_of(rows: list[dict], method: str, key: str) -> float:
@@ -289,7 +237,6 @@ def mean_of(rows: list[dict], method: str, key: str) -> float:
 
 
 def summarize(candidate_rows: list[dict], selections: list[dict]) -> dict:
-    methods = list(CANDIDATES)
     counts: dict[str, int] = {}
     for item in selections:
         counts[item["selected"]] = counts.get(item["selected"], 0) + 1
@@ -304,10 +251,10 @@ def summarize(candidate_rows: list[dict], selections: list[dict]) -> dict:
             mixed_best += 1
         else:
             original_best += 1
+    metric_keys = ("score", "haze", "fade", "brightness", "saturation", "sharpness", "contrast", "cast")
     return {
         "n": len(STEMS),
-        "candidate_count": len(methods),
-        "mixed_wins": mixed_wins,
+        "candidate_count": len(CANDIDATES),
         "scoring_model": {
             "name": "AURA expert-preference quadratic",
             "version": 1,
@@ -315,15 +262,13 @@ def summarize(candidate_rows: list[dict], selections: list[dict]) -> dict:
             "feature_count": len(PREFERENCE_MODEL["feature_names"]),
             "coefficient_count": len(PREFERENCE_MODEL["weights"]),
         },
+        "mixed_wins": mixed_wins,
         "images_where_best_mixed_beats_best_original": mixed_best,
         "images_where_best_original_beats_best_mixed": original_best,
         "selection_counts": counts,
         "means": {
-            method: {
-                key: mean_of(candidate_rows, method, key)
-                for key in ("score", "haze", "fade", "brightness", "saturation", "sharpness", "contrast", "cast")
-            }
-            for method in methods
+            method: {key: mean_of(candidate_rows, method, key) for key in metric_keys}
+            for method in CANDIDATES
         },
         "dl_select_mean": {
             key: round(
@@ -336,17 +281,23 @@ def summarize(candidate_rows: list[dict], selections: list[dict]) -> dict:
                 / len(selections),
                 4,
             )
-            for key in ("score", "haze", "fade", "brightness", "saturation", "sharpness", "contrast", "cast")
+            for key in metric_keys
         },
         "selections": selections,
     }
 
 
 def main() -> None:
-    if "--reuse" not in sys.argv:
-        extract_candidates()
+    parser = argparse.ArgumentParser(description="构建 AURA 直接推理候选与正式输出")
+    parser.add_argument("--reuse", action="store_true", help="不运行模型，直接复用 results/candidates 中的输出图")
+    parser.add_argument("--force", action="store_true", help="强制用仓库内推理代码重新生成候选")
+    parser.add_argument("--device", default=None, help="cuda、cpu 或具体设备")
+    args = parser.parse_args()
+    if args.reuse and args.force:
+        parser.error("--reuse 与 --force 不能同时使用")
+    if not args.reuse:
+        infer_all(STEMS, force=args.force, device=args.device)
     write_results()
-    measure(np.zeros((32, 32, 3), np.uint8))
 
 
 if __name__ == "__main__":

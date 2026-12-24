@@ -44,8 +44,8 @@
 - 指定样例结果：`results/batch/dl_select/foggy_bench_dl_select.png`
 - 机器学习对照：`results/batch/fr_dcp/`
 - CAP 与级联结果：`results/batch/cap/`、`results/batch/fr_dcp_cap/`
-- 三种复现：`results/cases/<图像名>/dehazeformer.png`、`ipc_dehaze.png`、`hazeflow.png`
+- 三种复现：`results/candidates/<图像名>/DehazeFormer.png`、`IPC-Original.png`、`HazeFlow.png`
 - 报告图：`report/figures/fig_dataset.png`、`fig_pipeline.png`、`fig_bench.png`、`fig_scenes_a.png`、`fig_scenes_b.png`、`fig_ml_metrics.png`、`fig_ml_brightness.png`、`fig_cap_comparison.png`、`fig_failures.png`
 - 平均数：`results/metrics/all_methods.json`
 
-标题页成员目前只写徐榆航，其余三名成员姓名和学号留空。
+标题页作者为徐榆航、黄子赫、梁灿、宋一凡。成员分工已按最新版报告补齐，学号栏仍留空待填写。

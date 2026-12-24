@@ -6,7 +6,7 @@
 
 ## 1. AURA
 
-代码：`methods/dl_select.py`  
+代码：`src/methods/dl_select.py`
 入口：`python batch_dehaze.py --input data/input --output results/batch --method dl_select`
 
 AURA 的实现顺序见图 `report/figures/fig_pipeline.png`：
@@ -18,7 +18,7 @@ AURA 的实现顺序见图 `report/figures/fig_pipeline.png`：
 
 ### 专家偏好校准评分
 
-代码与参数：`methods/dl_select.py`、`methods/aura_preference_model.json`。
+代码与参数：`src/methods/dl_select.py`、`src/methods/aura_preference_model.json`。
 
 全局指标继续采用宽 480 的统一口径；局部暗斑与 Lab 色偏则直接读取原生分辨率原图和候选图。原始特征向量为：
 
@@ -31,7 +31,7 @@ x = [F0-Fc, H0-Hc, ln(Cc/C0), ln(Rc/R0),
 
 其中自适应饱和度目标为 `S* = min(180, 60 + 1.15 S0)`。原图越鲜艳，允许恢复的饱和度越高。`pikachu` 的 `S0≈93`，目标约 167，因此 `HazeFlow-T2` 的饱和度约 162 不再被误判为过饱和。
 
-对特征标准化为 `z=(x-μ)/σ` 后，展开 11 个一次项、11 个平方项和 55 个交叉项，共 77 项；逐项再次标准化为 `q`，最终评分为 `S=Σwi qi`。全部均值、标准差和权重保存在 `methods/aura_preference_model.json`。一次直接项对去雾收益、对比度、锐度、亮度保真、过饱和控制、色偏控制、局部暗斑和 Lab 色彩控制均施加非负权重；二次项表达收益递减和指标间权衡。
+对特征标准化为 `z=(x-μ)/σ` 后，展开 11 个一次项、11 个平方项和 55 个交叉项，共 77 项；逐项再次标准化为 `q`，最终评分为 `S=Σwi qi`。全部均值、标准差和权重保存在 `src/methods/aura_preference_model.json`。一次直接项对去雾收益、对比度、锐度、亮度保真、过饱和控制、色偏控制、局部暗斑和 Lab 色彩控制均施加非负权重；二次项表达收益递减和指标间权衡。
 
 模型用 17 张图共 187 个候选的成对偏好约束和 L2 正则化校准，正则系数为 0.2。17/17 张图的首选落入专家允许集合，最小领先差约 0.318 分。评分函数不含图像名或方法名特判。
 
@@ -73,7 +73,7 @@ DehazeFormer 在 17 张输入上只保留复现原版。增强步骤不重新训
 
 ## 2. FR-DCP：优化后的机器学习方法
 
-代码：`methods/fr_dcp.py`  
+代码：`src/methods/fr_dcp.py`
 入口：`python batch_dehaze.py --input data/input --output results/batch --method fr_dcp`  
 结果：`results/batch/fr_dcp/`
 
@@ -94,7 +94,7 @@ I(x) = J(x) t(x) + A (1 - t(x))
 
 ## 3. CAP：颜色衰减先验与线性回归
 
-- 代码与模型：`methods/cap.py`、`methods/cap_model.json`
+- 代码与模型：`src/methods/cap.py`、`src/methods/cap_model.json`
 - 入口：`python batch_dehaze.py --input data/input --output results/batch --method cap`
 - 训练：`python scripts/train_cap.py --input <清晰图目录>`
 - 结果：`results/batch/cap/`
@@ -120,14 +120,14 @@ CAP 能把 17 张图像的平均亮度压到 82.6、饱和度升到 92.2，去�
 
 ## 5. 原始 DCP
 
-代码：`methods/dcp.py`  
+代码：`src/methods/dcp.py`
 结果：`results/batch/dcp/`
 
 步骤是 15×15 暗通道、取暗通道最亮 0.1% 像素估计大气光、导向滤波，再按散射模型恢复。它是 FR-DCP 的直接前身。
 
 ## 6. 作业 baseline
 
-代码：`methods/baseline.py`
+代码：`src/methods/baseline.py`
 
 直方图均衡、拉普拉斯锐化、对数变换、伽马变换、CLAHE、SSR、MSR。它们改变对比度或颜色，不估计雾的浓度。报告里至少放 CLAHE 和 MSR。
 
@@ -136,13 +136,15 @@ CAP 能把 17 张图像的平均亮度压到 82.6、饱和度升到 92.2，去�
 | 方法 | 本地能否重跑 | 结果位置 |
 | --- | --- | --- |
 | AOD-Net | 能，CPU 即可 | `results/batch/aodnet/` |
-| DehazeFormer MCT | 权重不在仓库 | `results/cases/<图名>/dehazeformer.png` |
-| IPC-Dehaze | 权重不在仓库 | `results/cases/<图名>/ipc_dehaze.png` |
-| HazeFlow | 权重不在仓库 | `results/cases/<图名>/hazeflow.png` |
+| DehazeFormer MCT | 能，代码与权重均在仓库 | `results/candidates/<图名>/DehazeFormer.png` |
+| IPC-Dehaze | 能，代码与 predictor/critic 权重均在仓库 | `results/candidates/<图名>/IPC-Original.png` |
+| HazeFlow | 能，代码与单步权重均在仓库 | `results/candidates/<图名>/HazeFlow.png` |
 
-这三组是对应论文方法的复现原版，用于定量对照，也是 AURA 的恢复来源。AURA 的增强结果在 `results/candidates/`。报告案例图对照本组机器学习方法 FR-DCP 和主方法 AURA。失败案例图只列出 AURA 自己的输出。
+- DehazeFormer-MCT 推理位于 `src/methods/dehazeformer.py`，权重为 `weights/dehazeformer_mct.pth`，来自作者官方 Demo 的混合数据权重。
+- IPC-Dehaze 推理位于 `src/methods/ipc_dehaze.py`，权重为 `weights/ipc_predictor.pth` 与 `weights/ipc_critic.pth`，采用官方 8 轮 predictor–critic 解码。
+- HazeFlow 推理位于 `src/methods/hazeflow.py`，权重为 `weights/hazeflow.pth`，采用官方单步 checkpoint 与 DCP 透射率条件。
 
-DehazeFormer、IPC-Dehaze、HazeFlow 与 AOD-Net 均在原始输入分辨率上保存结果，AURA 的 11 路候选也保持相同宽高。运行 `python scripts/validate_result_sizes.py` 可检查当前 17 张输入对应的 289 个结果文件。
+三套上游推理源码固定在 `src/third_party/`，许可证随目录保留。`scripts/build_dl_select.py` 默认补齐缺失候选，`--force` 从 `data/input/` 原图重新推理；`--reuse` 直接使用已有直接输出图评分，任何步骤都不读取对比拼图。`src/methods/aura_tricks.py` 负责 TTA、DCP 融合、细节回注和高亮保护等 AURA 增强。三个模型输出均由推理代码检查并保持原图宽高，AURA 评分入口还会复核候选尺寸。
 
 ## 8. 指标文件
 
@@ -156,4 +158,4 @@ DehazeFormer、IPC-Dehaze、HazeFlow 与 AOD-Net 均在原始输入分辨率上�
 | `results/metrics/cap_comparison.csv` | 原图、FR-DCP、CAP、FR-DCP+CAP 的 17 张逐图指标 |
 | `results/metrics/cap_comparison.json` | CAP 路线均值、配对差值和缺失检查 |
 
-统一统计运行 `python scripts/measure_results.py`，CAP 专题统计运行 `python scripts/measure_cap.py`，重新出图运行 `python scripts/make_report_figures.py`。
+统一统计运行 `python scripts/measure_results.py`，该脚本同时生成 `all_methods.*` 与 `cap_comparison.*`；重新出图运行 `python scripts/make_report_figures.py`。

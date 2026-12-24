@@ -99,6 +99,138 @@
   "missing_outputs": [],
   "rows": [
     {
+      "image": "FoggyKiss",
+      "method": "Original",
+      "haze": 0.2675,
+      "fade": 0.2541,
+      "brightness": 103.5616,
+      "saturation": 0.0,
+      "sharpness": 779.6487,
+      "contrast": 86.4837,
+      "cast": 0.0
+    },
+    {
+      "image": "FoggyKiss",
+      "method": "FR-DCP",
+      "haze": 0.1787,
+      "fade": 0.1698,
+      "brightness": 78.8217,
+      "saturation": 0.0,
+      "sharpness": 911.1413,
+      "contrast": 72.103,
+      "cast": 0.0
+    },
+    {
+      "image": "FoggyKiss",
+      "method": "CAP",
+      "haze": 0.1086,
+      "fade": 0.1032,
+      "brightness": 54.9505,
+      "saturation": 0.0,
+      "sharpness": 766.2908,
+      "contrast": 81.934,
+      "cast": 0.0
+    },
+    {
+      "image": "FoggyKiss",
+      "method": "FR-DCP+CAP",
+      "haze": 0.0454,
+      "fade": 0.0431,
+      "brightness": 32.7053,
+      "saturation": 0.0,
+      "sharpness": 781.5525,
+      "contrast": 80.1567,
+      "cast": 0.0
+    },
+    {
+      "image": "Foggy_Day_in_Brussels_by_BenHeine",
+      "method": "Original",
+      "haze": 0.2401,
+      "fade": 0.2345,
+      "brightness": 83.3243,
+      "saturation": 0.0,
+      "sharpness": 360.982,
+      "contrast": 50.4295,
+      "cast": 0.0
+    },
+    {
+      "image": "Foggy_Day_in_Brussels_by_BenHeine",
+      "method": "FR-DCP",
+      "haze": 0.1426,
+      "fade": 0.1355,
+      "brightness": 52.7495,
+      "saturation": 0.0,
+      "sharpness": 398.0315,
+      "contrast": 48.6551,
+      "cast": 0.0
+    },
+    {
+      "image": "Foggy_Day_in_Brussels_by_BenHeine",
+      "method": "CAP",
+      "haze": 0.0362,
+      "fade": 0.0369,
+      "brightness": 17.7347,
+      "saturation": 0.0,
+      "sharpness": 308.0663,
+      "contrast": 46.2996,
+      "cast": 0.0
+    },
+    {
+      "image": "Foggy_Day_in_Brussels_by_BenHeine",
+      "method": "FR-DCP+CAP",
+      "haze": 0.0273,
+      "fade": 0.026,
+      "brightness": 11.5377,
+      "saturation": 0.0,
+      "sharpness": 342.1282,
+      "contrast": 50.5689,
+      "cast": 0.0
+    },
+    {
+      "image": "Haze",
+      "method": "Original",
+      "haze": 0.4143,
+      "fade": 0.5791,
+      "brightness": 130.9745,
+      "saturation": 43.1877,
+      "sharpness": 53.9237,
+      "contrast": 46.272,
+      "cast": 0.0327
+    },
+    {
+      "image": "Haze",
+      "method": "FR-DCP",
+      "haze": 0.2492,
+      "fade": 0.3088,
+      "brightness": 89.247,
+      "saturation": 55.0139,
+      "sharpness": 78.9394,
+      "contrast": 41.5228,
+      "cast": 0.0281
+    },
+    {
+      "image": "Haze",
+      "method": "CAP",
+      "haze": 0.3014,
+      "fade": 0.4236,
+      "brightness": 102.8215,
+      "saturation": 64.8972,
+      "sharpness": 47.3274,
+      "contrast": 54.6248,
+      "cast": 0.0324
+    },
+    {
+      "image": "Haze",
+      "method": "FR-DCP+CAP",
+      "haze": 0.0684,
+      "fade": 0.0948,
+      "brightness": 43.4891,
+      "saturation": 146.4252,
+      "sharpness": 61.5385,
+      "contrast": 38.6744,
+      "cast": 0.0315
+    },
+    {
       "image": "fishers",
       "method": "Original",
       "haze": 0.6844,
@@ -231,6 +363,50 @@
       "cast": 0.0027
     },
     {
+      "image": "foggyHouse",
+      "method": "Original",
+      "haze": 0.4409,
+      "fade": 0.4957,
+      "brightness": 136.5607,
+      "saturation": 15.4912,
+      "sharpness": 590.7094,
+      "contrast": 38.308,
+      "cast": 0.0113
+    },
+    {
+      "image": "foggyHouse",
+      "method": "FR-DCP",
+      "haze": 0.2223,
+      "fade": 0.2148,
+      "brightness": 89.4019,
+      "saturation": 20.2984,
+      "sharpness": 1502.0135,
+      "contrast": 56.7668,
+      "cast": 0.0021
+    },
+    {
+      "image": "foggyHouse",
+      "method": "CAP",
+      "haze": 0.1386,
+      "fade": 0.1719,
+      "brightness": 65.8277,
+      "saturation": 58.9296,
+      "sharpness": 1297.4028,
+      "contrast": 52.6852,
+      "cast": 0.0049
+    },
+    {
+      "image": "foggyHouse",
+      "method": "FR-DCP+CAP",
+      "haze": 0.0252,
+      "fade": 0.0258,
+      "brightness": 27.9322,
+      "saturation": 73.2892,
+      "sharpness": 2604.5002,
+      "contrast": 59.1461,
+      "cast": 0.0035
+    },
+    {
       "image": "foggy_bench",
       "method": "Original",
       "haze": 0.4723,
@@ -273,50 +449,6 @@
       "sharpness": 1830.395,
       "contrast": 48.3593,
       "cast": 0.0256
-    },
-    {
-      "image": "Foggy_Day_in_Brussels_by_BenHeine",
-      "method": "Original",
-      "haze": 0.2401,
-      "fade": 0.2345,
-      "brightness": 83.3243,
-      "saturation": 0.0,
-      "sharpness": 360.982,
-      "contrast": 50.4295,
-      "cast": 0.0
-    },
-    {
-      "image": "Foggy_Day_in_Brussels_by_BenHeine",
-      "method": "FR-DCP",
-      "haze": 0.1426,
-      "fade": 0.1355,
-      "brightness": 52.7495,
-      "saturation": 0.0,
-      "sharpness": 398.0315,
-      "contrast": 48.6551,
-      "cast": 0.0
-    },
-    {
-      "image": "Foggy_Day_in_Brussels_by_BenHeine",
-      "method": "CAP",
-      "haze": 0.0362,
-      "fade": 0.0369,
-      "brightness": 17.7347,
-      "saturation": 0.0,
-      "sharpness": 308.0663,
-      "contrast": 46.2996,
-      "cast": 0.0
-    },
-    {
-      "image": "Foggy_Day_in_Brussels_by_BenHeine",
-      "method": "FR-DCP+CAP",
-      "haze": 0.0273,
-      "fade": 0.026,
-      "brightness": 11.5377,
-      "saturation": 0.0,
-      "sharpness": 342.1282,
-      "contrast": 50.5689,
-      "cast": 0.0
     },
     {
       "image": "foggy_morning_bills",
@@ -407,138 +539,6 @@
       "cast": 0.0067
     },
     {
-      "image": "foggyHouse",
-      "method": "Original",
-      "haze": 0.4409,
-      "fade": 0.4957,
-      "brightness": 136.5607,
-      "saturation": 15.4912,
-      "sharpness": 590.7094,
-      "contrast": 38.308,
-      "cast": 0.0113
-    },
-    {
-      "image": "foggyHouse",
-      "method": "FR-DCP",
-      "haze": 0.2223,
-      "fade": 0.2148,
-      "brightness": 89.4019,
-      "saturation": 20.2984,
-      "sharpness": 1502.0135,
-      "contrast": 56.7668,
-      "cast": 0.0021
-    },
-    {
-      "image": "foggyHouse",
-      "method": "CAP",
-      "haze": 0.1386,
-      "fade": 0.1719,
-      "brightness": 65.8277,
-      "saturation": 58.9296,
-      "sharpness": 1297.4028,
-      "contrast": 52.6852,
-      "cast": 0.0049
-    },
-    {
-      "image": "foggyHouse",
-      "method": "FR-DCP+CAP",
-      "haze": 0.0252,
-      "fade": 0.0258,
-      "brightness": 27.9322,
-      "saturation": 73.2892,
-      "sharpness": 2604.5002,
-      "contrast": 59.1461,
-      "cast": 0.0035
-    },
-    {
-      "image": "FoggyKiss",
-      "method": "Original",
-      "haze": 0.2675,
-      "fade": 0.2541,
-      "brightness": 103.5616,
-      "saturation": 0.0,
-      "sharpness": 779.6487,
-      "contrast": 86.4837,
-      "cast": 0.0
-    },
-    {
-      "image": "FoggyKiss",
-      "method": "FR-DCP",
-      "haze": 0.1787,
-      "fade": 0.1698,
-      "brightness": 78.8217,
-      "saturation": 0.0,
-      "sharpness": 911.1413,
-      "contrast": 72.103,
-      "cast": 0.0
-    },
-    {
-      "image": "FoggyKiss",
-      "method": "CAP",
-      "haze": 0.1086,
-      "fade": 0.1032,
-      "brightness": 54.9505,
-      "saturation": 0.0,
-      "sharpness": 766.2908,
-      "contrast": 81.934,
-      "cast": 0.0
-    },
-    {
-      "image": "FoggyKiss",
-      "method": "FR-DCP+CAP",
-      "haze": 0.0454,
-      "fade": 0.0431,
-      "brightness": 32.7053,
-      "saturation": 0.0,
-      "sharpness": 781.5525,
-      "contrast": 80.1567,
-      "cast": 0.0
-    },
-    {
-      "image": "Haze",
-      "method": "Original",
-      "haze": 0.4143,
-      "fade": 0.5791,
-      "brightness": 130.9745,
-      "saturation": 43.1877,
-      "sharpness": 53.9237,
-      "contrast": 46.272,
-      "cast": 0.0327
-    },
-    {
-      "image": "Haze",
-      "method": "FR-DCP",
-      "haze": 0.2492,
-      "fade": 0.3088,
-      "brightness": 89.247,
-      "saturation": 55.0139,
-      "sharpness": 78.9394,
-      "contrast": 41.5228,
-      "cast": 0.0281
-    },
-    {
-      "image": "Haze",
-      "method": "CAP",
-      "haze": 0.3014,
-      "fade": 0.4236,
-      "brightness": 102.8215,
-      "saturation": 64.8972,
-      "sharpness": 47.3274,
-      "contrast": 54.6248,
-      "cast": 0.0324
-    },
-    {
-      "image": "Haze",
-      "method": "FR-DCP+CAP",
-      "haze": 0.0684,
-      "fade": 0.0948,
-      "brightness": 43.4891,
-      "saturation": 146.4252,
-      "sharpness": 61.5385,
-      "contrast": 38.6744,
-      "cast": 0.0315
-    },
-    {
       "image": "marin-headlands-bridge",
       "method": "Original",
       "haze": 0.4259,
@@ -625,50 +625,6 @@
       "sharpness": 1591.9867,
       "contrast": 44.5084,
       "cast": 0.0152
-    },
-    {
-      "image": "pikachu",
-      "method": "Original",
-      "haze": 0.4813,
-      "fade": 0.4805,
-      "brightness": 198.6293,
-      "saturation": 93.0039,
-      "sharpness": 66.501,
-      "contrast": 17.4186,
-      "cast": 0.0941
-    },
-    {
-      "image": "pikachu",
-      "method": "FR-DCP",
-      "haze": 0.4251,
-      "fade": 0.4038,
-      "brightness": 205.1467,
-      "saturation": 116.489,
-      "sharpness": 81.341,
-      "contrast": 25.4178,
-      "cast": 0.111
-    },
-    {
-      "image": "pikachu",
-      "method": "CAP",
-      "haze": 0.2598,
-      "fade": 0.2508,
-      "brightness": 192.5303,
-      "saturation": 156.6009,
-      "sharpness": 78.7433,
-      "contrast": 24.7721,
-      "cast": 0.1771
-    },
-    {
-      "image": "pikachu",
-      "method": "FR-DCP+CAP",
-      "haze": 0.0806,
-      "fade": 0.0765,
-      "brightness": 182.467,
-      "saturation": 211.2662,
-      "sharpness": 110.6276,
-      "contrast": 35.6866,
-      "cast": 0.2189
     },
     {
       "image": "tiananmen1",
@@ -845,6 +801,50 @@
       "sharpness": 2369.8264,
       "contrast": 36.8918,
       "cast": 0.1498
+    },
+    {
+      "image": "pikachu",
+      "method": "Original",
+      "haze": 0.4813,
+      "fade": 0.4805,
+      "brightness": 198.6293,
+      "saturation": 93.0039,
+      "sharpness": 66.501,
+      "contrast": 17.4186,
+      "cast": 0.0941
+    },
+    {
+      "image": "pikachu",
+      "method": "FR-DCP",
+      "haze": 0.4251,
+      "fade": 0.4038,
+      "brightness": 205.1467,
+      "saturation": 116.489,
+      "sharpness": 81.341,
+      "contrast": 25.4178,
+      "cast": 0.111
+    },
+    {
+      "image": "pikachu",
+      "method": "CAP",
+      "haze": 0.2598,
+      "fade": 0.2508,
+      "brightness": 192.5303,
+      "saturation": 156.6009,
+      "sharpness": 78.7433,
+      "contrast": 24.7721,
+      "cast": 0.1771
+    },
+    {
+      "image": "pikachu",
+      "method": "FR-DCP+CAP",
+      "haze": 0.0806,
+      "fade": 0.0765,
+      "brightness": 182.467,
+      "saturation": 211.2662,
+      "sharpness": 110.6276,
+      "contrast": 35.6866,
+      "cast": 0.2189
     }
   ]
 }

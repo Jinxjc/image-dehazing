@@ -21,7 +21,6 @@ CAND_DIR = ROOT / "results" / "candidates"
 CLAHE_DIR = ROOT / "results" / "batch" / "clahe"
 MSR_DIR = ROOT / "results" / "batch" / "msr"
 AOD_DIR = ROOT / "results" / "batch" / "aodnet"
-CASE_DIR = ROOT / "results" / "cases"
 
 FONT_REG = r"C:\Windows\Fonts\msyh.ttc"
 FONT_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
@@ -168,11 +167,11 @@ def method_image(stem: str, method: str) -> Image.Image:
     elif method == "AOD-Net":
         im = load_rgb(AOD_DIR / f"{stem}_aodnet.png")
     elif method == "DehazeFormer":
-        im = load_rgb(CASE_DIR / stem / "dehazeformer.png")
+        return load_rgb(CAND_DIR / stem / "DehazeFormer.png")
     elif method == "IPC-Dehaze":
-        return load_rgb(CASE_DIR / stem / "ipc_dehaze.png")
+        return load_rgb(CAND_DIR / stem / "IPC-Original.png")
     elif method == "HazeFlow":
-        return load_rgb(CASE_DIR / stem / "hazeflow.png")
+        return load_rgb(CAND_DIR / stem / "HazeFlow.png")
     elif method == "IPC-T4":
         return load_rgb(CAND_DIR / stem / "IPC-T4.png")
     else:
@@ -574,12 +573,6 @@ def make_charts() -> None:
     summary = json.loads((ROOT / "results" / "metrics" / "all_methods.json").read_text(encoding="utf-8"))
     means = summary["means"]
     ml = json.loads((ROOT / "results" / "metrics" / "dl_select.json").read_text(encoding="utf-8"))
-    ipc = mean_csv(ROOT / "results" / "metrics" / "ipc.csv",
-                   ["Original", "DCP", "AOD-Net", "DehazeFormer", "IPC-Original"],
-                   ["haze_density", "brightness", "contrast", "laplacian_var", "saturation"])
-    hf = mean_csv(ROOT / "results" / "metrics" / "hazeflow.csv",
-                  ["original", "dcp", "aodnet", "dehazeformer", "hazeflow"],
-                  ["brightness", "contrast", "lap_var", "saturation", "fade"])
     plt.rcParams.update({
         "font.family": "Microsoft YaHei",
         "axes.unicode_minus": False,
