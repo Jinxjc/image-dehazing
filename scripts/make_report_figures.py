@@ -71,33 +71,7 @@ INPUT_NAME = {
     "pikachu": "pikachu.png",
 }
 
-DATASET = [
-    ("foggy_bench", "长椅", "林地"),
-    ("foggy-forest", "林地", "林地"),
-    ("trees", "树林", "林地"),
-    ("trees_foggy", "雾林", "林地"),
-    ("foggy-school-morning", "校园", "林地"),
-    ("foggy_oaks", "橡树", "林地"),
-    ("FoggyKiss", "林间人物", "林地"),
-    ("wolf", "动物", "林地"),
-    ("Haze", "城市", "建筑"),
-    ("foggyHouse", "房屋", "建筑"),
-    ("tiananmen1", "天安门", "建筑"),
-    ("Foggy_Day_in_Brussels_by_BenHeine", "街景", "建筑"),
-    ("marin-headlands-bridge", "金门桥", "天空"),
-    ("meadows-foggy-smokey-sunbeams", "草甸光束", "天空"),
-    ("fishers", "渔船", "浓雾"),
-    ("foggy_morning_bills", "广告牌", "浓雾"),
-    ("pikachu", "卡通", "其他"),
-]
-
-GROUP_COLOR = {
-    "林地": (46, 122, 92),
-    "建筑": (62, 98, 148),
-    "天空": (176, 132, 64),
-    "浓雾": (120, 108, 96),
-    "其他": (126, 104, 154),
-}
+DATASET = sorted(INPUT_NAME, key=lambda stem: INPUT_NAME[stem].lower())
 
 LETTERBOX = {
     "marin-headlands-bridge": (26, 26, 990, 646),
@@ -141,23 +115,24 @@ LABELS = {
     "CLAHE": "CLAHE",
     "MSR": "MSR",
     "DCP": "DCP",
-    "FR-DCP": "FR-DCP · 机器学习",
+    "FR-DCP": "FR-DCP",
     "AOD-Net": "AOD-Net",
     "DehazeFormer": "DehazeFormer",
     "IPC-Dehaze": "IPC-Dehaze",
     "HazeFlow": "HazeFlow",
     "IPC-T4": "IPC-T4",
-    "DL-Select": "AURA · 本组",
+    "DL-Select": "AURA",
 }
 
 
-def method_image(stem: str, method: str) -> Image.Image:
+def method_image(stem: str, method: str, *, trim_select: bool = False) -> Image.Image:
     if method == "Original":
         im = load_rgb(find_input(stem))
     elif method == "DCP":
         im = load_rgb(DCP_DIR / f"{stem}_dcp.png")
     elif method == "DL-Select":
-        return load_rgb(OPT_DIR / f"{stem}_dl_select.png")
+        im = load_rgb(OPT_DIR / f"{stem}_dl_select.png")
+        return trim_letterbox(stem, im) if trim_select else im
     elif method == "FR-DCP":
         im = load_rgb(FR_DIR / f"{stem}_fr_dcp.png")
     elif method == "CLAHE":
@@ -261,11 +236,11 @@ def compose_grid(rows, out_path: Path, cell_w=420, annotate=None) -> None:
         y += title_h
         for c, (name, _) in enumerate(items):
             x = gap + c * (cell_w + gap)
-            header_bar(draw, x, y, cell_w, header_h - 6, name, highlight=(name == "DL-Select"))
+            header_bar(draw, x, y, cell_w, header_h - 6, name)
         y += header_h
         for c, (name, im) in enumerate(items):
             x = gap + c * (cell_w + gap)
-            paste_panel(canvas, draw, im, x, y, cell_w, cell_h, highlight=(name == "DL-Select"))
+            paste_panel(canvas, draw, im, x, y, cell_w, cell_h)
             if annotate:
                 annotate(draw, name, x, y, cell_w, cell_h, row_label)
         y += cell_h + gap + 8
@@ -302,12 +277,12 @@ def compose_blocks(scenes, blocks, out_path: Path, cell_w=330) -> None:
             x_shift = (full_w - row_w) // 2
             for c, (name, _) in enumerate(items):
                 x = label_w + gap + x_shift + c * (cell_w + gap)
-                header_bar(draw, x, y, cell_w, header_h - 6, name, highlight=(name == "DL-Select"))
+                header_bar(draw, x, y, cell_w, header_h - 6, name)
             y += header_h
             draw_centered(draw, (4, y, label_w, y + cell_h), group_name, row_font, MUTED)
             for c, (name, im) in enumerate(items):
                 x = label_w + gap + x_shift + c * (cell_w + gap)
-                paste_panel(canvas, draw, im, x, y, cell_w, cell_h, highlight=(name == "DL-Select"))
+                paste_panel(canvas, draw, im, x, y, cell_w, cell_h)
             y += cell_h + gap
         y += scene_gap
     canvas.save(out_path, dpi=(300, 300))
@@ -390,16 +365,10 @@ def icon_chroma(draw, cx, cy, color=TEAL) -> None:
 
 
 def make_pipeline() -> None:
-    w, h = 1760, 860
+    w, h = 1760, 630
     canvas = Image.new("RGB", (w, h), PAPER)
     draw = ImageDraw.Draw(canvas)
     draw.text((36, 22), "AURA 架构", font=font(FONT_BOLD, 36), fill=INK)
-    draw.text(
-        (36, 70),
-        "有雾图像先得到三种复现结果和本组增强结果，再按场景一致性为该图保留一张输出。",
-        font=font(FONT_REG, 22),
-        fill=MUTED,
-    )
 
     stages = [
         ("有雾输入", False),
@@ -460,12 +429,6 @@ def make_pipeline() -> None:
         cx = (chip[0] + chip[2]) // 2
         arrow(draw, (cx, 430), (cx, chip[1] - 6))
 
-    draw.text(
-        (36, h - 52),
-        "浅青模块是 AURA 的核心步骤。复现原版和增强版都进入评估，输出该场景保留的一张结果。",
-        font=font(FONT_REG, 20),
-        fill=MUTED,
-    )
     canvas.save(OUT / "fig_pipeline.png", dpi=(140, 140))
     print("wrote fig_pipeline.png", canvas.size)
 
@@ -475,23 +438,25 @@ def make_dataset() -> None:
     label_h = 46
     width = 28 + cols * cell_w + (cols - 1) * gap + 28
     rows = (len(DATASET) + cols - 1) // cols
-    height = 86 + rows * (cell_h + label_h + gap)
+    start_y = 74
+    height = start_y + rows * (cell_h + label_h + gap)
     canvas = Image.new("RGB", (width, height), PAPER)
     draw = ImageDraw.Draw(canvas)
     draw.text((28, 22), "17 张测试图像", font=font(FONT_BOLD, 30), fill=INK)
-    draw.text((28, 60), "按林地、建筑、天空、浓雾和其他分组。指定样例为左上角长椅图。", font=font(FONT_REG, 20), fill=MUTED)
-    for i, (stem, short, group) in enumerate(DATASET):
+    for i, stem in enumerate(DATASET):
         r, c = divmod(i, cols)
         x = 28 + c * (cell_w + gap)
-        y = 96 + r * (cell_h + label_h + gap)
+        y = start_y + r * (cell_h + label_h + gap)
         im = trim_letterbox(stem, load_rgb(find_input(stem)))
-        paste_panel(canvas, draw, im, x, y, cell_w, cell_h, highlight=(stem == "foggy_bench"))
-        color = GROUP_COLOR[group]
-        rounded(draw, (x, y + cell_h + 8, x + 78, y + cell_h + 36), (*color, ), radius=8)
-        # rounded fill needs RGB; redraw chip
-        draw.rounded_rectangle((x, y + cell_h + 8, x + 78, y + cell_h + 36), radius=8, fill=color)
-        draw_centered(draw, (x, y + cell_h + 8, x + 78, y + cell_h + 36), group, font(FONT_BOLD, 16), WHITE)
-        draw.text((x + 88, y + cell_h + 10), short, font=font(FONT_BOLD, 18), fill=INK)
+        paste_panel(canvas, draw, im, x, y, cell_w, cell_h)
+        name = INPUT_NAME[stem]
+        draw_centered(
+            draw,
+            (x, y + cell_h + 6, x + cell_w, y + cell_h + label_h - 4),
+            name,
+            font(FONT_REG, 16),
+            INK,
+        )
     canvas.save(OUT / "fig_dataset.png", dpi=(300, 300))
     print("wrote fig_dataset.png", canvas.size)
 
@@ -505,7 +470,7 @@ def annotate_bench(draw, name, x, y, w, h, row_label) -> None:
 
 def make_failures() -> None:
     scenes = [
-        ("fishers", "渔船 fishers", "残雾与色斑", (0.50, 0.42)),
+        ("fishers", "渔船 fishers", "残雾与色斑", (0.48, 0.70)),
         ("trees", "树林 trees", "道路中央残雾", (0.48, 0.46)),
         ("marin-headlands-bridge", "金门桥 marin", "亮部接近过曝", (0.62, 0.28)),
         ("foggy_morning_bills", "广告牌 bills", "远景雾未去净", (0.78, 0.42)),
@@ -524,9 +489,9 @@ def make_failures() -> None:
         r, c = divmod(i, cols)
         x = 28 + c * (cell_w + gap)
         y = title_h + r * (header_h + cell_h + caption_h + gap)
-        header_bar(draw, x, y, cell_w, header_h - 6, "DL-Select", highlight=True)
+        header_bar(draw, x, y, cell_w, header_h - 6, "DL-Select")
         im = method_image(stem, "DL-Select")
-        paste_panel(canvas, draw, im, x, y + header_h, cell_w, cell_h, highlight=True)
+        paste_panel(canvas, draw, im, x, y + header_h, cell_w, cell_h)
         callout(
             draw,
             (x + int(cell_w * tip[0]), y + header_h + int(cell_h * tip[1])),
@@ -565,14 +530,9 @@ def style_axes(ax) -> None:
     ax.tick_params(length=3, labelsize=10, colors="#3a4148")
 
 
-def highlight_bar(ax, index: int) -> None:
-    ax.axvspan(index - 0.42, index + 0.42, color="#e5f4ef", zorder=0)
-
-
 def make_charts() -> None:
     summary = json.loads((ROOT / "results" / "metrics" / "all_methods.json").read_text(encoding="utf-8"))
     means = summary["means"]
-    ml = json.loads((ROOT / "results" / "metrics" / "dl_select.json").read_text(encoding="utf-8"))
     plt.rcParams.update({
         "font.family": "Microsoft YaHei",
         "axes.unicode_minus": False,
@@ -582,20 +542,19 @@ def make_charts() -> None:
         "savefig.facecolor": "#f7f5f2",
     })
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.4, 4.15), constrained_layout=True)
-    labels = ["原图", "FR-DCP", "DehazeFormer", "IPC-Dehaze", "HazeFlow", "AURA"]
-    colors = ["#c5c1ba", "#b7c7b0", "#c3b4d8", "#8fbfa4", "#e0a39a", "#7dbeae"]
-    keys = ["Original", "FR-DCP", "DehazeFormer", "IPC-Original", "HazeFlow", "DL-Select"]
+    fig, axes = plt.subplots(1, 4, figsize=(15.2, 4.15), constrained_layout=True)
+    labels = ["原图", "FR-DCP", "CAP", "DehazeFormer", "IPC-Dehaze", "HazeFlow", "AURA"]
+    keys = ["Original", "FR-DCP", "CAP", "DehazeFormer", "IPC-Original", "HazeFlow", "DL-Select"]
     series = [
-        ("透射率雾密度 $1-\\bar{t}$", [means[k]["fade"] for k in keys], "越低表示透射率越高"),
+        ("平均暗通道雾密度", [means[k]["haze"] for k in keys], "指标值"),
+        ("平均透射率雾密度 $1-\\bar{t}$", [means[k]["fade"] for k in keys], "指标值"),
         ("平均亮度", [means[k]["brightness"] for k in keys], "0–255"),
-        ("平均饱和度", [means[k]["saturation"] for k in keys], "HSV 的 S 通道均值"),
+        ("平均饱和度", [means[k]["saturation"] for k in keys], "HSV S 通道均值"),
     ]
     for ax, (title, values, ylabel) in zip(axes, series):
-        highlight_bar(ax, 5)
-        bars = ax.bar(labels, values, color=colors, width=0.66, zorder=2)
-        ax.tick_params(axis="x", labelsize=8)
-        ax.tick_params(axis="x", labelrotation=32)
+        bars = ax.bar(labels, values, color="#8fb1b8", width=0.66, zorder=2)
+        ax.tick_params(axis="x", labelsize=7.5)
+        ax.tick_params(axis="x", labelrotation=35)
         style_axes(ax)
         ax.set_title(title, fontsize=12, pad=8, color="#243038")
         ax.set_ylabel(ylabel, fontsize=9)
@@ -607,39 +566,6 @@ def make_charts() -> None:
                     ha="center", va="bottom", fontsize=9, color="#243038")
     fig.savefig(OUT / "fig_ml_metrics.pdf", bbox_inches="tight", pad_inches=0.12)
     fig.savefig(OUT / "fig_ml_metrics.png", dpi=220, bbox_inches="tight", pad_inches=0.12)
-    plt.close(fig)
-
-    names = list(summary["per_image"])
-    short = {
-        "Foggy_Day_in_Brussels_by_BenHeine": "Brussels",
-        "marin-headlands-bridge": "marin",
-        "meadows-foggy-smokey-sunbeams": "meadows",
-        "foggy-school-morning": "school",
-        "foggy_morning_bills": "bills",
-        "foggy-forest": "forest",
-        "foggy_oaks": "oaks",
-        "foggy_bench": "bench",
-        "foggyHouse": "house",
-        "tiananmen1": "tiananmen",
-        "trees_foggy": "trees_fog",
-    }
-    x = np.arange(len(names))
-    fig, ax = plt.subplots(figsize=(11.4, 4.2), constrained_layout=True)
-    ax.plot(x, [summary["per_image"][name]["Original"]["brightness"] for name in names], marker="o", color="#b0aaa2", label="原图", linewidth=1.6)
-    ax.plot(x, [summary["per_image"][name]["FR-DCP"]["brightness"] for name in names], marker="s", color="#7f9fbe", label="FR-DCP · 机器学习", linewidth=1.6)
-    ax.plot(x, [summary["per_image"][name]["DehazeFormer"]["brightness"] for name in names], marker="^", color="#9b86b8", label="DehazeFormer", linewidth=1.4)
-    ax.plot(x, [summary["per_image"][name]["IPC-Original"]["brightness"] for name in names], marker="v", color="#5f9d78", label="IPC-Dehaze", linewidth=1.4)
-    ax.plot(x, [summary["per_image"][name]["HazeFlow"]["brightness"] for name in names], marker="P", color="#c47b72", label="HazeFlow", linewidth=1.4)
-    ax.plot(x, [summary["per_image"][name]["DL-Select"]["brightness"] for name in names], marker="D", color="#1c7a6c", label="AURA · 本组", linewidth=2.2)
-    style_axes(ax)
-    ax.set_xticks(x)
-    ax.set_xticklabels([short.get(n, n) for n in names], rotation=40, ha="right", fontsize=8)
-    ax.set_ylabel("平均亮度")
-    ax.set_ylim(0, 240)
-    ax.legend(frameon=False, ncol=3, loc="upper right", fontsize=8)
-    ax.set_title("17 张测试图像的平均亮度", fontsize=12, color="#243038")
-    fig.savefig(OUT / "fig_ml_brightness.pdf", bbox_inches="tight", pad_inches=0.12)
-    fig.savefig(OUT / "fig_ml_brightness.png", dpi=220, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
 
@@ -721,7 +647,7 @@ def main() -> None:
     compose_grid(
         [
             ("传统增强", [(m, method_image("foggy_bench", m)) for m in ["Original", "CLAHE", "MSR"]]),
-            ("机器学习与本组主方法", [(m, method_image("foggy_bench", m)) for m in ["DCP", "FR-DCP", "DL-Select"]]),
+            ("FR-DCP 与 AURA", [(m, method_image("foggy_bench", m)) for m in ["DCP", "FR-DCP", "DL-Select"]]),
         ],
         OUT / "fig_bench.png",
         cell_w=460,
@@ -736,7 +662,8 @@ def main() -> None:
         cell_w=400,
     )
     compose_grid(
-        [(SCENES[stem], [(m, method_image(stem, m)) for m in case_methods])
+        [(SCENES[stem], [(m, method_image(stem, m, trim_select=(stem == "marin-headlands-bridge" and m == "DL-Select")))
+                         for m in case_methods])
          for stem in ["marin-headlands-bridge", "tiananmen1", "fishers"]],
         OUT / "fig_scenes_b.png",
         cell_w=400,
