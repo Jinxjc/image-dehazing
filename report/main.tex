@@ -79,48 +79,36 @@
 \begin{document}
 
 \begin{abstract}
-本文研究单幅图像去雾：抑制背景雾并恢复远景层次，同时保持前景的亮度、颜色和轮廓。测试集包含 17 张图像。我们复现 CLAHE、MSR、DCP、AOD-Net，以及 DehazeFormer、IPC-Dehaze 和 HazeFlow，并优化得到机器学习方法 FR-DCP 与主方法 AURA（Adaptive Unified Restoration Architecture）；同时引入基于颜色衰减先验的线性回归方法 CAP 及其 FR-DCP+CAP 级联对照。AURA 汇集三种深度恢复结果，在 IPC 与 HazeFlow 上构造八种推理增强，与三路原版共同组成 11 路候选，再依据去雾收益、结构恢复、亮度保真、自适应饱和、通道色偏、局部暗斑与 Lab 色彩偏移评分。17 张正式输出包含 10 张 IPC-T4、3 张 IPC-TTA，以及 HazeFlow-T1、DehazeFormer、IPC-Original、HazeFlow-T2 各 1 张。所有深度结果均在原始输入分辨率上生成。统一缩放到宽 480 后，AURA 的平均亮度为 126.2、平均饱和度为 60.3，透射率雾密度由原图的 0.418 降至 0.263，平均锐度 1503 高于 IPC 原版的 1325。FR-DCP 的平均亮度从 DCP 的 81.5 回升到 103.5；CAP 进一步压低雾密度，但亮度降至 82.6、饱和度升至 92.2，说明强去雾与自然外观之间仍需权衡。对饱和度的目标随原图自适应后，\texttt{pikachu.png} 选择视觉去雾更强的 HazeFlow-T2。代码入口、运行命令、中间结果和论文图表均在仓库中建立对应关系。
+本文研究单幅图像去雾：抑制背景雾并恢复远景层次，同时保持前景的亮度、颜色和轮廓。测试集包含 17 张图像。我们复现 CLAHE、MSR、DCP、AOD-Net，以及 DehazeFormer、IPC-Dehaze 和 HazeFlow，并设计改进物理去雾方法 FR-DCP 与主方法 AURA（Adaptive Unified Restoration Architecture）；同时引入基于颜色衰减先验的线性回归方法 CAP 及其 FR-DCP+CAP 级联对照。本文以 FR-DCP、CAP、AURA 分别作为物理去雾、机器学习和深度学习路线的代表开展三方比较。AURA 汇集三种深度恢复结果，在 IPC 与 HazeFlow 上构造八种推理增强，与三路原版共同组成 11 路候选，再依据去雾收益、结构恢复、亮度保真、自适应饱和、通道色偏、局部暗斑与 Lab 色彩偏移评分，评分最高作为正式输出。AURA 的 17 张正式输出均缩放到宽 480 后统计指标，与原图比对，平均亮度由 132.2 降至 126.2，平均饱和度由 44.7 升至 60.3，透射率雾密度由 0.418 降至 0.263，平均锐度由 596 升至 1503。
 \end{abstract}
 
-\keywords{图像去雾；AURA；颜色衰减先验；CAP；FR-DCP；深度学习；无参考评价}
+\keywords{图像去雾；AURA；颜色衰减先验；暗通道先验；深度学习；无参考评价}
 \maketitle
 
 \section{引言}
 
 \subsection{任务与评价目标}
-单幅去雾需要在没有深度信息的情况下，从一张退化图像中估计雾的分布并恢复场景反射。雾会降低对比度、削弱远景纹理并造成颜色发灰，但简单的对比度增强也会压暗前景、放大噪声或诱发过饱和。本文以“背景残雾下降、前景外观自然、无明显伪影”为综合目标：在指定样例 \texttt{foggy\_bench.jpg} 中，远树应重新可辨，长椅、草地和步道不能被压暗或染色。由于测试集没有成对清晰真值，评价以同图视觉比较为主，无参考指标用于描述变化方向和暴露取舍，不单独作为去雾成败的判据。
+单幅去雾需要在没有深度信息的情况下，从一张退化图像中估计雾的分布并恢复场景反射。雾会降低对比度、削弱远景纹理并造成颜色发灰，但简单的对比度增强也会压暗前景、放大噪声或诱发过饱和。本文以“背景残雾下降、前景外观自然、无明显伪影和色偏”为综合目标：如在 \texttt{foggy\_bench.jpg} 中，远树应重新可辨，长椅、草地和步道不能被压暗或染色。由于测试集没有成对清晰真值，评价以同图视觉比较为主，无参考指标用于描述变化方向和暴露取舍，不单独作为去雾成败的判据。
 
 \subsection{方法定位与贡献}
 \begin{itemize}
-  \item \textbf{AURA} 是本文主方法。它把三种深度复现、八种推理增强和场景一致性评分连成一条流程，在不重新训练网络的前提下为每张图像保留一路结果，见第~\ref{sec:aura}~节。
-  \item \textbf{FR-DCP} 是优化后的机器学习方法。它保留暗通道先验和大气散射模型，针对 DCP 的偏暗、过饱和和亮部失真加入亮度回拉、饱和度约束与浓白雾处理。
-  \item \textbf{CAP} 是新增的轻量机器学习对照。它从合成雾图的 HSV 亮度与饱和度中学习线性光学深度模型，并进一步测试 FR-DCP→CAP 级联是否产生互补增益。
-  \item \textbf{统一评价与复现。}17 张图像均进入本地方法、AURA 候选池和定量统计；案例图比较 FR-DCP 与 AURA，定量图再加入 DehazeFormer、IPC-Dehaze、HazeFlow 的原版结果。论文中的文件路径、命令和结果目录与仓库逐项对应。
+  \item \textbf{AURA} 是本文主方法。它把三种深度学习方法复现、八种推理增强和场景一致性评分连成一条流程，为每张图像保留一路结果，最终选出评价最高图像作为输出。见第~\ref{sec:aura}~节。
+  \item \textbf{FR-DCP} 是改进过的物理去雾方法。它保留暗通道先验和大气散射模型，针对 DCP 的偏暗、过饱和和亮部失真加入亮度回拉、饱和度约束与浓白雾处理。
+  \item \textbf{CAP} 是轻量机器学习方法。它从合成雾图的 HSV 亮度与饱和度中学习线性光学深度模型。实验进一步测试 FR-DCP→CAP 级联是否产生互补增益。
 \end{itemize}
-全文安排如下：第~\ref{sec:data}~节说明数据与指标，第~\ref{sec:aura}~节介绍 AURA，第~\ref{sec:methods}~节说明基线与复现来源，第~\ref{sec:experiments}~节给出仓库入口、案例和定量结果，最后讨论局限并总结。
-
-\section{相关工作}
-
-\subsection{传统增强与暗通道先验}
-直方图均衡、CLAHE、对数变换、伽马变换和 Retinex 会拉伸对比度或分离光照，但它们不估计雾的浓度，背景雾通常还在。He 等人的暗通道先验指出，无雾图像的局部暗通道接近 0，由此可以估计透射率和大气光，再用大气散射模型恢复清晰图~\cite{he2009dcp}。原始 DCP 去雾明显，但大气光容易受近处亮物体影响，结果常偏暗，天空和白色区域容易失真。FR-DCP 是在这条机器学习路线上的优化。
-
-颜色衰减先验（Color Attenuation Prior, CAP）从另一组统计规律出发：雾通常使局部亮度升高、饱和度降低，因此亮度与饱和度之差与场景深度相关。Zhu 等人用监督学习建立该差值与深度的线性关系，再快速估计透射率和大气光~\cite{zhu2015cap}。与依赖固定物理阈值的 DCP 相比，CAP 把先验参数交给数据学习，模型简单且可在 CPU 上训练和推理，适合作为轻量机器学习对照。
-
-\subsection{深度学习单幅去雾}
-AOD-Net 学习一个中间量并直接恢复清晰图，模型较轻，便于本地复现~\cite{li2017aod}。DehazeFormer 用 Transformer 做单幅去雾，本文使用公开 MCT 权重直接推理~\cite{song2023dehazeformer}。IPC-Dehaze 面向真实雾图，迭代利用预测与评价~\cite{fu2025ipc}。HazeFlow 把雾的物理模型写成常微分方程，并用流模型做真实雾图去雾~\cite{shin2025hazeflow}。本组没有重新训练这些网络。AURA 以这三路复现为恢复来源，再加入本组推理增强和场景一致性评估，形成深度学习去雾流程。
+全文安排如下：第~\ref{sec:data}~节说明数据与指标，第~\ref{sec:aura}~节介绍 AURA，第~\ref{sec:physical-methods}~节介绍物理模型去雾方法，第~\ref{sec:machine-learning-methods}~节介绍机器学习去雾方法，第~\ref{sec:experiments}~节给出仓库入口、案例和定量结果分析，最后讨论局限并总结。
 
 \section{数据与评价指标}
 \label{sec:data}
 
-\subsection{测试集与指定样例}
-测试集为 \texttt{data/input/} 中的 17 张图像。图~\ref{fig:dataset} 按林地、建筑、天空、浓雾和其他场景分组，指定样例位于左上角。各图分辨率不同，例如 \texttt{foggyHouse.jpg} 为 2048$\times$1536，而 \texttt{pikachu.png} 为 500$\times$500。所有方法均在同一批输入上运行，统一指标在全部 17 张图像上计算，同时保留逐图数值，避免均值掩盖个别样本的异常变化。
+\subsection{测试集}
+测试集为 \texttt{data/input/} 中的 17 张图像。各图分辨率不同，内容覆盖包括林地、建筑、天空、卡通等多种复杂场景。所有方法均在同一批输入上运行，统一指标在全部 17 张图像上计算。
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.54\textheight,keepaspectratio]{figures/fig_dataset.png}
-  \caption{17 张测试图像。颜色标签表示林地、建筑、天空、浓雾和其他分组；浅青框标出指定样例 \texttt{foggy\_bench.jpg}。}
+  \caption{17 张测试图像。}
   \label{fig:dataset}
-  \Description{按场景分组的 17 张测试图像缩略图，左上角长椅图标为指定样例。}
 \end{figure}
 
 \subsection{视觉评价与无参考指标}
@@ -128,31 +116,34 @@ AOD-Net 学习一个中间量并直接恢复清晰图，模型较轻，便于本
 视觉判断关注三点：背景残雾是否下降，前景亮度和颜色是否自然，以及是否新增偏色、噪声或过处理。由于缺乏成对清晰真值，本文不把任何一个无参考分数当作最终排名，而是结合残雾、前景和伪影进行同图比较。
 
 \noindent\textbf{指标定义。}
-为消除输入尺寸差异，所有指标均在图像缩放到宽 480 后计算。设图像为 $I$，暗通道雾密度 $H$ 是 15$\times$15 暗通道均值；亮度 $B$ 为灰度均值；饱和度 $S$ 为 HSV 中 S 通道均值；锐度 $R$ 为拉普拉斯响应方差。透射率雾密度记为 $F=1-\bar{t}$，其中 $\bar{t}$ 是归一化暗通道透射率均值。$H$ 与 $F$ 的物理含义不同，且二者都会随亮度变化，因此后文分开报告。DehazeFormer、IPC-Dehaze、HazeFlow 和 AOD-Net 的保存结果均保持对应输入图像的原始宽高，避免降采样造成细节损失。
+为消除输入尺寸差异，所有指标均在图像缩放到宽 480 后计算。设图像为 $I$，暗通道雾密度 $H$ 是 15$\times$15 暗通道均值；亮度 $B$ 为灰度均值；饱和度 $S$ 为 HSV 中 S 通道均值；锐度 $R$ 为拉普拉斯响应方差。透射率雾密度记为 $F=1-\bar{t}$，其中 $\bar{t}$ 是归一化暗通道透射率均值。
 
 \section{AURA}
 \label{sec:aura}
-AURA 是面向单幅图像去雾的自适应统一恢复架构。它不重新训练主干网络，而是复用三种深度恢复结果，通过推理增强扩展候选空间，再由专家偏好校准的综合评分确定最终输出。实现位于 \texttt{src/methods/dl\_select.py}，候选结果写入 \texttt{results/candidates/<图像名>/}，最终输出写入 \texttt{results/batch/dl\_select/}。图~\ref{fig:pipeline} 给出从输入、三路复现、组内增强到场景一致性评估的完整流程。
+AURA 是面向单幅图像去雾的自适应统一恢复架构。它不重新训练主干网络，而是复用三种深度恢复结果，通过推理增强扩展候选空间，再由人工偏好校准的综合评分确定最终输出。实现位于 \texttt{src/methods/dl\_select.py}，候选结果写入 \texttt{results/candidates/<图像名>/}，最终输出写入 \texttt{results/batch/dl\_select/}。图~\ref{fig:pipeline} 给出从输入、三路复现、组内增强到场景一致性评估的完整流程。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_pipeline.png}
-  \caption{AURA 实现流程。浅青模块依次为三种复现、本组增强、场景一致性评估和最终输出。评估同时看背景残雾、前景外观和伪影。}
+  \caption{AURA 实现流程。}
   \label{fig:pipeline}
-  \Description{AURA 从输入到三路复现、组内增强、场景一致性评估和最终输出的流程图。}
 \end{figure}
 
 \subsection{三种复现结果}
-AURA 首先读取三种方法的官方复现结果。DehazeFormer 使用公开 MCT 权重直接推理；IPC-Dehaze 按官方训练无关流程迭代恢复，迭代次数为 8；HazeFlow 使用官方单步权重推理。三者分别保存为 \texttt{DehazeFormer.png}、\texttt{IPC-Original.png} 和 \texttt{HazeFlow.png}，网络权重与结构均未修改。
+AURA 首先读取三种方法的官方复现结果。DehazeFormer 用 Transformer 做单幅去雾，本文使用公开 MCT 权重直接推理~\cite{song2023dehazeformer}；IPC-Dehaze 面向真实雾图，迭代利用预测与评价~\cite{fu2025ipc}，实验使用官方权重迭代恢复，迭代次数为 8；HazeFlow 把雾的物理模型写成常微分方程，并用流模型做真实雾图去雾~\cite{shin2025hazeflow}，实验中使用官方单步权重推理。三者网络权重与结构均未修改。此外实验还复现了 AOD-Net，学习一个中间量并直接恢复清晰图，模型较轻，但效果较差，未计入 AURA 候选集，本文仅作提及。
 
 三路结果具有互补性：DehazeFormer 通常较保守，远景仍容易偏雾；IPC-Dehaze 亮度接近输入，但细节锐度不足；HazeFlow 去雾更强，却容易提高饱和度或改变色偏。因此，三路原版全部保留，并与后续增强结果共同接受评估。
 
+\subsection{深度学习复现与保存结果}
+\label{sec:deep}
+DehazeFormer-MCT、IPC-Dehaze 和 HazeFlow 的完整推理代码分别位于 \texttt{src/methods/dehazeformer.py}、\texttt{ipc\_dehaze.py} 与 \texttt{hazeflow.py}，权重保存在 \texttt{weights/}，对应的官方上游源码与许可证保存在 \texttt{src/third\_party/}。三组原版复现结果直接写入 \texttt{results/candidates/<图像名>/} 下的 \texttt{DehazeFormer.png}、\texttt{IPC-Original.png} 与 \texttt{HazeFlow.png}。它们既用于定量对照，也是 AURA 的恢复来源。
+
 \subsection{本组增强}
-复现之后，AURA 在 IPC-Dehaze 与 HazeFlow 的输出上执行模型无关的推理增强。这些步骤只依赖输入图和已有恢复结果，不更新网络参数。DehazeFormer 在 17 张图像上仅保留复现原版。表~\ref{tab:aura-enhance} 列出进入评估的八种增强及其作用。
+复现之后，AURA 在 IPC-Dehaze 与 HazeFlow 的输出上执行推理增强。这些增强只依赖输入图和已有恢复结果，不更新网络参数。DehazeFormer 仅保留复现原版。表~\ref{tab:aura-enhance} 列出进入评估的八种增强及其作用。
 
 \begin{table}[H]
   \centering
-  \caption{AURA 在复现结果上使用的本组增强。文件名与 \texttt{results/candidates/} 中的中间结果一致。}
+  \caption{AURA 在复现结果上使用的本组增强。}
   \label{tab:aura-enhance}
   \small
   \begin{tabularx}{\linewidth}{@{}l l Y@{}}
@@ -173,10 +164,10 @@ AURA 首先读取三种方法的官方复现结果。DehazeFormer 使用公开 M
 
 增强结果在去雾强度、亮度和颜色上形成不同折中。在 17 张图像上，IPC-T4 的平均锐度由 IPC 原版的 1325 升至 1692，平均亮度 130.7 接近原图的 132.2；IPC-T3 与 IPC-Comb 的透射率雾密度更低，但平均亮度降到 96 至 99，并可能在天空出现色块。HazeFlow-T2 在浓雾图上增强轮廓，同时压暗画面。由于没有单一增强能在所有场景同时占优，AURA 保留三路原版与八种增强，共 11 路候选。
 
-\subsection{专家偏好校准的视觉综合评分}
-评分函数与 \texttt{score\_candidate} 使用同一组定义。记原图为 $0$、候选为 $c$，亮度、对比度和锐度比分别为
+\subsection{人工偏好校准的视觉综合评分}
+记原图为 $0$、候选为 $c$，亮度、对比度和锐度比分别为
 $b_c=B_c/B_0$、$u_c=C_c/C_0$、$r_c=R_c/R_0$。
-透射率雾密度 $F$、暗通道雾密度 $H$、饱和度 $S$ 与通道色偏 $K$ 沿用全局指标。
+透射率雾密度 $F$、暗通道雾密度 $H$、饱和度 $S$ 与通道色偏 $K$ 沿用前文定义指标。
 饱和度目标由输入自适应确定：
 \begin{equation}
 \label{eq:sat-target}
@@ -203,21 +194,16 @@ x(c)={}&\Bigl[F_0-F_c,\;H_0-H_c,\;\ln\max(u_c,0.25),\;\ln\max(r_c,0.2),\\
 -L_{\mathrm{dark}},\;-D_{\mathrm{Lab}}\Bigr].
 \end{aligned}
 \end{equation*}
-模型先逐项标准化为 $z=(x-\mu_x)/\sigma_x$，再展开 11 个一次项、11 个平方项和 55 个交叉项，共 77 项。二次展开逐项标准化为 $q$ 后，候选得分为
+模型先逐项标准化为 $z=(x-\mu_x)/\sigma_x$，再展开。二次展开逐项标准化为 $q$ 后，候选得分为
 \begin{equation}
 \label{eq:score}
 S(c)=\sum_{i=1}^{77}w_iq_i(z(c)).
 \end{equation}
 分数越高越优。一次直接项对透射率去雾收益、对比度、锐度、亮度保真、过饱和控制、通道色偏、局部暗斑与 Lab 色彩控制均施加非负权重；平方项表达收益递减，交叉项表达指标间的相互制约。全部标准化参数和权重保存在 \texttt{src/methods/aura\_preference\_model.json}，实现与论文式~\eqref{eq:sat-target}--\eqref{eq:score} 一一对应。
 
-模型以 17 张图的 187 个候选为样本，将专家筛选的允许输出转化为成对排序约束，并用 L2 正则化控制复杂度，正则系数为 0.2。函数不含图像名或方法名特判。17 张图的首选全部落入专家允许集合，最小领先差约为 0.318 分。程序直接采用评分第一名；\texttt{REVIEWED} 只作为回归基准，若自动首选与复核记录不一致会立即报错。
-
-\noindent\textbf{高饱和图像的自适应处理。}
-\texttt{pikachu.png} 的原图饱和度约为 93，由式~\eqref{eq:sat-target} 得目标约为 167。HazeFlow-T2 的饱和度约为 162，处于允许范围；同时它把透射率雾密度由 0.480 降到 0.217，锐度由 66.5 提高到 126.8，对比度由 17.4 提高到 27.7。新模型给出 HazeFlow-T2 10.526 分、IPC-T4 7.124 分，因此正式输出为 HazeFlow-T2。该结果说明饱和度约束不应使用固定阈值，而应由输入本身的色彩强度决定。
-
 \begin{table}[H]
   \centering
-  \caption{17 张测试图像的 AURA 正式输出。结果文件在 \texttt{results/batch/dl\_select/}。}
+  \caption{17 张测试图像的 AURA 正式输出。}
   \label{tab:aura-keep}
   \small
   \begin{tabularx}{\linewidth}{@{}l Y@{}}
@@ -234,28 +220,35 @@ S(c)=\sum_{i=1}^{77}w_iq_i(z(c)).
   \end{tabularx}
 \end{table}
 
-\section{基线方法与复现来源}
-\label{sec:methods}
+\section{物理模型去雾方法}
+\label{sec:physical-methods}
+
+直方图均衡、CLAHE、对数变换、伽马变换和 Retinex 会拉伸对比度或分离光照，但它们不估计雾的浓度，背景雾通常还在。He 等人的暗通道先验指出，无雾图像的局部暗通道接近 0，由此可以估计透射率和大气光，再用大气散射模型恢复清晰图~\cite{he2009dcp}。原始 DCP 去雾明显，但大气光容易受近处亮物体影响，结果常偏暗，天空和白色区域容易失真。FR-DCP 是在这条物理模型路线上的改进。
 
 \subsection{传统增强与原始 DCP}
 \label{sec:baseline}
 \noindent\textbf{传统增强。}
-代码位于 \texttt{src/methods/baseline.py}。CLAHE 通过分块直方图均衡提高局部对比度并限制过增强；MSR 使用 15、101、301 三个尺度提取 Retinex 分量。二者改变亮度或对比度，但不显式估计雾的透射率，因此背景雾通常仍存在。仓库还实现了直方图均衡、拉普拉斯锐化、对数变换、伽马变换和 SSR，本文仅将 CLAHE、MSR 放入定量表，作为传统增强代表。
+代码位于 \texttt{src/methods/baseline.py}。CLAHE 通过分块直方图均衡提高局部对比度并限制过增强；MSR 使用 15、101、301 三个尺度提取 Retinex 分量。二者仅改变亮度或对比度，并不做大气透射率估计，因此去雾效果不佳。仓库还实现了直方图均衡、拉普拉斯锐化、对数变换、伽马变换和 SSR，本文仅将 CLAHE、MSR 放入定量表，作为传统增强代表。
 
 \noindent\textbf{原始 DCP。}
 代码位于 \texttt{src/methods/dcp.py}。算法以 15$\times$15 局部窗口计算暗通道，取暗通道最亮的 0.1\% 像素估计大气光，再用导向滤波细化透射率并按大气散射模型反解清晰图。DCP 去雾力度强，但容易压暗画面并提高饱和度，这些不足构成 FR-DCP 的改进依据。
 
-\subsection{FR-DCP：亮度与颜色约束}
-FR-DCP 的代码位于 \texttt{src/methods/fr\_dcp.py}，仍使用暗通道和大气散射模型，但加入四项修正：
+\subsection{FR-DCP：改进物理去雾方法}
+FR-DCP 的代码位于 \texttt{src/methods/fr\_dcp.py}，属于改进物理去雾方法。它仍使用暗通道和大气散射模型，加入四项修正：
 \begin{enumerate}[label=(\arabic*)]
-  \item 将四叉树大气光与原始估计平均，并限制大气光不低于 0.55，降低亮物体误导；
+  \item 将四叉树大气光与原始估计平均，并限制大气光不低于某一阈值，降低亮物体误导；
   \item 去雾后在 Lab 亮度通道回拉，减轻整体偏暗；
   \item 对过高饱和度按比例压缩并平滑色度，抑制过饱和与色块；
   \item 对浓白雾提高透射率下限并进行轻度降噪，避免放大亮部噪声。
 \end{enumerate}
-在 17 张图像上，FR-DCP 的平均亮度为 103.5，高于 DCP 的 81.5；平均饱和度为 56.8，低于 DCP 的 88.5。它改善了 DCP 的偏暗和过饱和，但仍以暗通道先验为核心，指定样例中残留的背景雾多于 AURA。
+在 17 张图像上，FR-DCP 的平均亮度为 103.5，高于 DCP 的 81.5；平均饱和度为 56.8，低于 DCP 的 88.5。它改善了 DCP 的偏暗和过饱和，但仍以暗通道先验为核心，部分样例中残留的背景雾多于 AURA。
+
+\section{机器学习去雾方法}
+\label{sec:machine-learning-methods}
 
 \subsection{CAP：颜色衰减先验与线性回归}
+颜色衰减先验（Color Attenuation Prior, CAP）从另一组统计规律出发：雾通常使局部亮度升高、饱和度降低，因此亮度与饱和度之差与场景深度相关。Zhu 等人用监督学习建立该差值与深度的线性关系，再快速估计透射率和大气光~\cite{zhu2015cap}。与依赖固定物理阈值的 DCP 相比，CAP 把先验参数交给数据学习，模型简单且可在 CPU 上训练和推理。
+
 CAP 的实现位于 \texttt{src/methods/cap.py}，已训练参数保存在 \texttt{src/methods/\allowbreak cap\_model.json}，批量入口为 \texttt{batch\_dehaze.py --method cap}。训练时，\texttt{scripts/train\_cap.py} 从清晰图像生成随机平滑深度、介质系数 $\beta\in[0.8,1.8]$ 和大气光 $A\in[0.8,1.0]$ 的合成雾图，并对每个像素采样归一化 HSV 亮度 $V$ 与饱和度 $S$，用最小二乘拟合光学深度
 \begin{equation}
 \label{eq:cap-depth}
@@ -263,24 +256,20 @@ CAP 的实现位于 \texttt{src/methods/cap.py}，已训练参数保存在 \text
 \end{equation}
 推理时先用导向滤波平滑 $\hat{\tau}$，取预测深度最大的 0.1\% 像素均值估计大气光，再以 $t=\operatorname{clip}(e^{-\hat{\tau}},0.1,1)$ 和大气散射模型反演清晰图。
 
-随仓库提供的模型使用 51 张清晰图训练、13 张验证，验证集包含 39{,}000 个合成像素样本。其 RMSE 为 0.3539、$R^2$ 仅为 0.0882，说明三参数线性关系只能解释少量深度变化，但足以作为“轻量监督学习去雾”的实验对照。仓库保存的是推理所需模型；若要重新训练，需要向 \texttt{train\_cap.py} 的 \texttt{--input} 参数提供清晰图目录。
+随仓库提供的模型使用 51 张清晰图训练、13 张验证，验证集包含 39{,}000 个合成像素样本。其 RMSE 为 0.3539、$R^2$ 仅为 0.0882，说明三参数线性关系只能解释少量深度变化，适应复杂图像种类的去雾需要更多参数更深网络，因此 CAP 仅作为机器学习方法的实验对照。
 
 \subsection{FR-DCP+CAP 级联对照}
-为进一步检查先验去雾与学习型去雾能否互补，批量程序还提供 \texttt{fr\_dcp\_cap} 路线：先运行 FR-DCP，再把其结果作为 CAP 的输入。该路线不是新的端到端训练模型，而是一组串联消融。若第二阶段能够改善第一阶段，说明 FR-DCP 输出中仍含有 CAP 可识别的残余雾；若出现严重压暗或过饱和，则说明两次散射逆解发生叠加。
-
-\subsection{深度学习复现与保存结果}
-\label{sec:deep}
-AOD-Net 是可在本地 CPU 运行的轻量 CNN，权重为 \texttt{weights/dehazer.pth}，17 张输出保存在 \texttt{results/batch/aodnet/}。DehazeFormer-MCT、IPC-Dehaze 和 HazeFlow 的完整推理代码分别位于 \texttt{src/methods/dehazeformer.py}、\texttt{ipc\_dehaze.py} 与 \texttt{hazeflow.py}，权重均随仓库保存在 \texttt{weights/}，对应的官方上游源码与许可证保存在 \texttt{src/third\_party/}。三组原版结果直接写入 \texttt{results/candidates/<图像名>/} 下的 \texttt{DehazeFormer.png}、\texttt{IPC-Original.png} 与 \texttt{HazeFlow.png}。它们既用于定量对照，也是 AURA 的恢复来源。
+为进一步检查物理去雾与机器学习去雾能否互补，实验还测试了 \texttt{fr\_dcp\_cap} 路线：先运行 FR-DCP，再把其结果作为 CAP 的输入。该路线不是新的端到端训练模型，而是一组串联消融。若第二阶段能够改善第一阶段，说明 FR-DCP 输出中仍含有 CAP 可识别的残余雾；若出现严重压暗或过饱和，则说明两次散射逆解发生叠加。
 
 \section{实验、结果与分析}
 \label{sec:experiments}
 
 \subsection{代码仓库与复现流程}
-代码仓库地址为 \url{https://github.com/Jinxjc/image-dehazing}。为避免论文描述与实现脱节，表~\ref{tab:repo-map} 将各方法、脚本和主要产物逐项对应；表中路径均相对于仓库根目录。
+代码仓库地址为 \url{https://github.com/Jinxjc/image-dehazing}。表~\ref{tab:repo-map} 将各方法、脚本和主要产物逐项对应；表中路径均相对于仓库根目录。
 
 \begin{table}[H]
   \centering
-  \caption{论文方法与代码仓库入口的对应关系。AURA 的 11 路候选已经随仓库保存，因此本地可复用候选重算选择、指标和图表。}
+  \caption{论文方法与代码仓库入口的对应关系。}
   \label{tab:repo-map}
   \footnotesize
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth} >{\raggedright\arraybackslash}p{0.36\linewidth} Y@{}}
@@ -307,47 +296,44 @@ python scripts/build\_dl\_select.py --force\\
 python scripts/measure\_results.py\\
 python scripts/make\_report\_figures.py\\
 \end{flushleft}
-其中 \texttt{compare\_core} 依次调用 CLAHE、MSR、DCP、FR-DCP、CAP、FR-DCP+CAP、AURA 和 AOD-Net；\texttt{build\_dl\_select.py --reuse} 直接读取 11 路候选输出图，\texttt{--force} 则调用仓库内三套深度模型从原图重新推理并生成增强。构建脚本不再读取或拆分历史对比拼图。\texttt{measure\_results.py} 同时完成通用指标与 CAP 专题配对统计。
+其中 \texttt{compare\_core} 依次调用 CLAHE、MSR、DCP、FR-DCP、CAP、FR-DCP+CAP、AURA 和 AOD-Net；\texttt{build\_dl\_select.py --reuse} 直接读取 11 路候选输出图，\texttt{--force} 则调用仓库内三套深度模型从原图重新推理并生成增强。\texttt{measure\_results.py} 完成通用指标统计。
 
-\subsection{指定样例 \texttt{foggy\_bench.jpg}}
-图~\ref{fig:bench} 中，原图远处树木被白雾遮住，前景长椅、草地和步道还在。CLAHE 提高了局部对比度，MSR 把画面洗成浅紫色，两者都没有去掉背景雾。DCP 让远树更清楚，但整体偏暗。FR-DCP 是本组机器学习方法，比 DCP 亮，远景仍留有残雾。AURA 是本组主方法：远树更清楚，长椅和草地保持自然颜色。
+\subsection{样例 \texttt{foggy\_bench.jpg}}
+图~\ref{fig:bench} 中，原图远处树木被白雾遮住，前景长椅、草地和步道还在。CLAHE 提高了局部对比度，MSR 把画面洗成浅紫色，两者都没有去掉背景雾。DCP 让远树更清楚，但整体偏暗。FR-DCP 是本组改进物理去雾方法，比 DCP 亮，远景仍留有残雾。AURA 是本组深度学习方法：远树更清楚，长椅和草地基本保持自然颜色。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/fig_bench.png}
-  \caption{指定样例 \texttt{foggy\_bench.jpg}。上行为传统增强，下行为原始 DCP、机器学习方法 FR-DCP 和主方法 AURA。原图箭头标出背景雾和前景长椅；浅青框标出 AURA。}
+  \caption{指定样例 \texttt{foggy\_bench.jpg}。上行为传统增强，下行为原始 DCP、改进物理去雾方法 FR-DCP 和深度学习方法 AURA。}
   \label{fig:bench}
-  \Description{长椅样例上传统增强、DCP、FR-DCP 与 AURA 的视觉对比。}
 \end{figure}
 
 \subsection{案例对照}
-17 张图像都完成了 AURA 输出。案例图只使用本组两种方法，按代表性场景对照原图、FR-DCP 和 AURA。图~\ref{fig:scenes-a} 覆盖林地、城市雾和房屋；图~\ref{fig:scenes-b} 覆盖金门桥、天安门和渔船。
+案例图选取代表性场景对照原图、FR-DCP、CAP 和 AURA。图~\ref{fig:scenes-a} 为林地、城市雾和房屋；图~\ref{fig:scenes-b} 为金门桥、天安门和渔船。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/fig_scenes_a.png}
-  \caption{案例对照，场景为林地、城市雾和房屋。三列依次为原图、机器学习方法 FR-DCP 和主方法 AURA。浅青框标出 AURA。}
+  \caption{案例对照，场景为林地、城市雾和房屋。}
   \label{fig:scenes-a}
-  \Description{林地、城市和房屋场景中原图、FR-DCP 与 AURA 的三列对比图。}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/fig_scenes_b.png}
-  \caption{案例对照，场景为金门桥、天安门和渔船。三列依次为原图、FR-DCP 和 AURA。浅青框标出本组主方法。}
+  \caption{案例对照，场景为金门桥、天安门和渔船。}
   \label{fig:scenes-b}
-  \Description{金门桥、天安门和渔船场景中原图、FR-DCP 与 AURA 的三列对比图。}
 \end{figure}
 
-林地场景上，AURA 比 FR-DCP 更亮，远树也更清楚。指定样例长椅图的对照见图~\ref{fig:bench}。城市和房屋上，AURA 保持楼体和砖墙颜色，FR-DCP 仍偏暗。金门桥这类大面积亮部场景中，AURA 保住了天空亮度，远塔比原图和 FR-DCP 更清楚。浓雾图 \texttt{fishers} 是例外：两种方法都没有同时去净白雾并保持颜色；AURA 让船和人物更可辨，但仍有残雾和色斑。
+林地场景上，AURA 比 FR-DCP 更亮，远树也更清楚。指定样例长椅图的对照见图~\ref{fig:bench}。城市和房屋上，AURA 保持楼体和砖墙颜色，FR-DCP 仍偏暗。金门桥这类大面积亮部场景中，AURA 保住了天空亮度，远塔比原图和 FR-DCP 更清楚。浓雾图 \texttt{fishers} 是例外：两种方法都没有同时去净白雾并保持颜色；AURA 让船和人物更可辨，仍有残雾和色斑，但整体观感优于另外两种方法。
 
 \subsection{定量比较与讨论}
 \label{sec:baseline-comparison}
-定量比较固定六组核心结果：原图、FR-DCP、三种深度复现原版和 AURA。三种复现列均未加入 AURA 增强，其中 IPC-Dehaze 对应 IPC 原版，AURA 对应第~\ref{sec:aura}~节得到的正式输出。表~\ref{tab:ml-mean} 还列出 CLAHE、MSR、DCP、CAP、FR-DCP+CAP 和 AOD-Net，用于比较传统增强、暗通道方法、监督学习与轻量网络的差异。所有数值均在宽 480 的统一版本上计算。
+定量比较以 FR-DCP、CAP、AURA 分别作为改进物理去雾、机器学习和深度学习方法的代表。七组核心统计为原图、FR-DCP、CAP、三种复现原版和 AURA。表~\ref{tab:ml-mean} 列出七组核心结果，并补充 CLAHE、MSR、DCP、FR-DCP+CAP 和 AOD-Net 等扩展对照，用于比较传统增强、物理去雾、机器学习、级联路线与轻量网络的差异。所有数值均在宽 480 的统一版本上计算。
 
 \begin{table}[H]
   \centering
-  \caption{17 张测试图像在宽 480 下的平均指标。暗通道雾密度会随图像变亮而升高。浅青行标出本组主方法 AURA。}
+  \caption{17 张测试图像在宽 480 下的平均指标。浅青行标出本组主方法 AURA。}
   \label{tab:ml-mean}
   \small
   \begin{tabular}{lccccc}
@@ -371,106 +357,86 @@ python scripts/make\_report\_figures.py\\
 \end{table}
 
 \noindent\textbf{基线与复现模型的取舍。}
-DCP 的暗通道雾密度最低，为 0.132，但平均亮度降至 81.5、饱和度升至 88.5，说明其强去雾伴随明显压暗和过饱和。FR-DCP 将亮度回升至 103.5、饱和度降至 56.8，暗通道雾密度为 0.240，验证了亮度与颜色约束的作用；不过指定样例中仍可见背景残雾。三种深度复现里，IPC-Dehaze 的平均亮度 129.9 最接近原图的 132.2；DehazeFormer 为 111.9，去雾较保守；HazeFlow 为 95.0 且饱和度达到 97.6，去雾力度更强但颜色风险更高。
+DCP 的暗通道雾密度最低，为 0.132，但平均亮度降至 81.5、饱和度升至 88.5，说明其强去雾伴随明显压暗和过饱和。FR-DCP 将亮度回升至 103.5、饱和度降至 56.8，暗通道雾密度为 0.240，验证了亮度与颜色约束的作用；不过部分样例中仍可见明显背景残雾。三种深度复现里，IPC-Dehaze 的平均亮度 129.9 最接近原图的 132.2；DehazeFormer 为 111.9，去雾较保守；HazeFlow 为 95.0 且饱和度达到 97.6，去雾力度更强但颜色风险更高。
+
+\noindent\textbf{三类代表方法的对比。}
+FR-DCP 代表物理去雾，其平均暗通道雾密度和透射率雾密度分别为 0.240 与 0.241，亮度为 103.5、饱和度为 56.8、锐度为 889。CAP 代表监督机器学习，其两个雾密度降至 0.174 与 0.205，但平均亮度降至 82.6、饱和度升至 92.2，锐度只有 590，表现出明显偏暗、过饱和和细节不足。AURA 代表深度学习流程，两个雾密度为 0.269 与 0.263，平均亮度为 126.2、饱和度为 60.3、锐度为 1503。三者对比，CAP 的去雾指标更强但曝光和颜色代价较大，FR-DCP 比原始 DCP 更均衡但仍有残雾，AURA 则在去雾强度、前景亮度、颜色和细节保持方面取得更好的综合折中。
 
 \noindent\textbf{AURA 的综合表现。}
-AURA 的平均亮度为 126.2、饱和度为 60.3，保持较高亮度的同时没有达到 HazeFlow 的全局高饱和。其平均锐度为 1503，高于 IPC 原版的 1325。AURA 的暗通道雾密度为 0.269，透射率雾密度为 0.263，低于原图的 0.418，也低于 DehazeFormer 的 0.301 和 IPC-Dehaze 的 0.294。FR-DCP 与 HazeFlow 的透射率雾密度分别为 0.241 和 0.181，数值更低，但分别伴随偏暗或过饱和。由此可见，AURA 的主要优势不是追求单一最低雾密度，而是在残雾、亮度、颜色与锐度之间取得更均衡的结果。
+AURA 的平均亮度为 126.2、饱和度为 60.3，保持较高亮度的同时没有达到 HazeFlow 的全局高饱和。其平均锐度为 1503，高于 IPC 原版的 1325。AURA 的暗通道雾密度为 0.269，透射率雾密度为 0.263，低于原图的 0.418，也低于 DehazeFormer 的 0.301 和 IPC-Dehaze 的 0.294。CAP 的透射率雾密度为 0.205，也低于 AURA，但平均亮度降至 82.6、饱和度升至 92.2。FR-DCP 与 HazeFlow 的透射率雾密度分别为 0.241 和 0.181，数值更低，但分别伴随偏暗或过饱和。由此可见，AURA 的主要优势不是追求单一最低雾密度，而是在残雾、亮度、颜色与锐度之间取得更均衡的结果。
 
 \begin{table}[htbp]
   \centering
-  \caption{17 张测试图像的逐图平均亮度。指标在宽 480 下计算。浅青表头标出本组主方法。三种深度学习列是对应论文方法的复现原版。}
+  \caption{17 张测试图像的逐图平均亮度。指标在宽 480 下计算。}
   \label{tab:ml-per-image}
   \small
-  \begin{tabular}{lcccccc}
+  \begin{tabular}{lccccccc}
     \toprule
-    图像 & 原图 & FR-DCP & DehazeFormer & IPC-Dehaze & HazeFlow & \cellcolor{frrow}AURA \\
+    图像 & 原图 & FR-DCP & CAP & DehazeFormer & IPC-Dehaze & HazeFlow & AURA \\
     \midrule
-    FoggyKiss & 103.6 & 78.8 & 80.7 & 105.5 & 81.5 & 108.8 \\
-    Brussels & 83.3 & 52.7 & 82.0 & 88.5 & 57.5 & 94.2 \\
-    Haze & 131.0 & 89.2 & 117.8 & 132.0 & 119.8 & 117.5 \\
-    fishers & 192.9 & 144.0 & 163.8 & 199.0 & 125.9 & 195.4 \\
-    foggy-forest & 130.5 & 98.1 & 83.3 & 123.9 & 68.0 & 126.7 \\
-    school & 128.5 & 83.3 & 116.7 & 95.8 & 44.9 & 98.3 \\
-    foggyHouse & 136.6 & 89.4 & 93.3 & 108.7 & 83.5 & 111.8 \\
-    foggy\_bench & 159.3 & 120.0 & 128.0 & 111.6 & 102.9 & 113.2 \\
-    bills & 126.3 & 105.1 & 111.9 & 157.7 & 99.4 & 161.1 \\
-    foggy\_oaks & 135.2 & 108.8 & 123.9 & 136.4 & 107.1 & 136.8 \\
-    marin & 139.8 & 112.1 & 126.0 & 165.2 & 121.7 & 126.0 \\
-    meadows & 106.7 & 81.5 & 91.4 & 82.4 & 70.3 & 87.5 \\
-    tiananmen1 & 144.3 & 113.3 & 127.8 & 136.3 & 127.6 & 135.9 \\
-    trees & 109.1 & 90.4 & 96.6 & 138.6 & 85.8 & 134.3 \\
-    trees\_foggy & 91.9 & 74.1 & 79.5 & 90.5 & 63.4 & 96.7 \\
-    wolf & 129.8 & 113.4 & 88.3 & 115.9 & 71.8 & 115.9 \\
-    pikachu & 198.6 & 205.1 & 190.9 & 220.8 & 183.8 & 185.6 \\
+    FoggyKiss & 103.6 & 78.8 & 55.0 & 80.7 & 105.5 & 81.5 & 108.8 \\
+    Brussels & 83.3 & 52.7 & 17.7 & 82.0 & 88.5 & 57.5 & 94.2 \\
+    Haze & 131.0 & 89.2 & 102.8 & 117.8 & 132.0 & 119.8 & 117.5 \\
+    fishers & 192.9 & 144.0 & 153.4 & 163.8 & 199.0 & 125.9 & 195.4 \\
+    foggy-forest & 130.5 & 98.1 & 80.9 & 83.3 & 123.9 & 68.0 & 126.7 \\
+    school & 128.5 & 83.3 & 75.9 & 116.7 & 95.8 & 44.9 & 98.3 \\
+    foggyHouse & 136.6 & 89.4 & 65.8 & 93.3 & 108.7 & 83.5 & 111.8 \\
+    foggy\_bench & 159.3 & 120.0 & 87.4 & 128.0 & 111.6 & 102.9 & 113.2 \\
+    bills & 126.3 & 105.1 & 52.9 & 111.9 & 157.7 & 99.4 & 161.1 \\
+    foggy\_oaks & 135.2 & 108.8 & 75.3 & 123.9 & 136.4 & 107.1 & 136.8 \\
+    marin & 139.8 & 112.1 & 81.3 & 126.0 & 165.2 & 121.7 & 126.0 \\
+    meadows & 106.7 & 81.5 & 55.3 & 91.4 & 82.4 & 70.3 & 87.5 \\
+    tiananmen1 & 144.3 & 113.3 & 118.5 & 127.8 & 136.3 & 127.6 & 135.9 \\
+    trees & 109.1 & 90.4 & 69.7 & 96.6 & 138.6 & 85.8 & 134.3 \\
+    trees\_foggy & 91.9 & 74.1 & 42.6 & 79.5 & 90.5 & 63.4 & 96.7 \\
+    wolf & 129.8 & 113.4 & 77.7 & 88.3 & 115.9 & 71.8 & 115.9 \\
+    pikachu & 198.6 & 205.1 & 192.5 & 190.9 & 220.8 & 183.8 & 185.6 \\
     \midrule
-    平均 & 132.2 & 103.5 & 111.9 & 129.9 & 95.0 & 126.2 \\
+    平均 & 132.2 & 103.5 & 82.6 & 111.9 & 129.9 & 95.0 & 126.2 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \noindent\textbf{图表趋势。}
-图~\ref{fig:ml-metrics} 对比六组核心方法的平均透射率雾密度、亮度和饱和度，图~\ref{fig:ml-brightness} 展示逐图亮度变化。FR-DCP 整体偏暗；HazeFlow 的透射率雾密度更低，但平均饱和度达到 97.6，在部分场景中更容易偏色。AURA 的平均亮度 126.2 接近原图的 132.2，并高于 FR-DCP 与 HazeFlow；逐图曲线也显示，其变化幅度通常小于两端方法，说明候选选择在不同场景间较为稳定。
+表~\ref{tab:ml-per-image} 给出七组核心方法逐图平均亮度；图~\ref{fig:ml-metrics} 展示七组方法的平均指标。七组统计中，CAP 的平均亮度仅为 82.6，低于 FR-DCP；HazeFlow 的透射率雾密度更低，但平均饱和度达到 97.6，在部分场景中更容易偏色。AURA 的平均亮度 126.2 接近原图的 132.2，并高于 CAP、FR-DCP 与 HazeFlow；逐图结果也显示，其变化幅度通常较小，说明候选选择在不同场景间较为稳定。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ml_metrics.pdf}
-  \caption{原图、机器学习方法 FR-DCP、三种深度学习复现原版与本组主方法 AURA 的平均透射率雾密度、亮度和饱和度。浅青底标出 AURA。}
+  \caption{原图、FR-DCP、CAP、三种深度学习复现原版与 AURA 的平均暗通道雾密度、透射率雾密度、亮度和饱和度。}
   \label{fig:ml-metrics}
-  \Description{六组核心方法在透射率雾密度、平均亮度和平均饱和度上的柱状对比。}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_ml_brightness.pdf}
-  \caption{17 张测试图像的逐图平均亮度。曲线包括原图、FR-DCP、三种深度学习复现原版和 AURA。}
-  \label{fig:ml-brightness}
-  \Description{六组核心方法在 17 张测试图像上的逐图平均亮度折线图。}
-\end{figure}
-
-\subsection{CAP 与 FR-DCP+CAP 的结果分析}
-表~\ref{tab:ml-mean} 与图~\ref{fig:cap-comparison} 给出 CAP 及级联路线的定量结果。直接 CAP 的平均暗通道雾密度为 0.174、透射率雾密度为 0.205，均低于 FR-DCP 的 0.240 与 0.241，说明式~\eqref{eq:cap-depth} 学到的亮度—饱和度关系确实能抑制部分雾状退化。然而，这种下降伴随着明显的曝光和色彩代价：平均亮度由原图的 132.2 降至 82.6，饱和度由 44.7 升至 92.2，色偏由 0.0301 增至 0.0404，锐度 590 也低于 FR-DCP 的 889。验证集 $R^2=0.0882$ 也预示了模型对真实复杂场景的泛化不足：在低饱和或灰度区域，负的饱和度系数贡献减弱，模型容易高估光学深度并压暗画面。
-
-FR-DCP+CAP 级联进一步把两个雾密度降至 0.057 与 0.060，为表~\ref{tab:ml-mean} 中最低值；但平均亮度同时降到 52.7，饱和度升到 123.4，色偏继续增至 0.0467。相较直接 CAP，级联使平均亮度再下降 29.9、饱和度再上升 31.3，表明第二次散射逆解主要放大了压暗和过饱和，而没有带来自然度收益。因此，FR-DCP+CAP 更适合作为“过度串联”的警示消融，而不是推荐输出。
-
-与 CAP 相比，AURA 的暗通道雾密度 0.269 和透射率雾密度 0.263 较高，但平均亮度保持 126.2、饱和度为 60.3、色偏为 0.0285，前景观感更均衡。综合 17 张图像可以得到清晰结论：CAP 以极简三参数模型换来了较强的雾密度抑制，却缺少亮度恢复与颜色保护；FR-DCP 更稳健并显著提升锐度；AURA 则在残雾、曝光、颜色和细节之间取得最佳折中。
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_cap_comparison.pdf}
-  \caption{17 张测试图像上原图、FR-DCP、CAP 与 FR-DCP+CAP 的平均雾密度、亮度、饱和度和锐度。}
-  \label{fig:cap-comparison}
-  \Description{原图、FR-DCP、CAP 和 FR-DCP+CAP 在雾密度、亮度、饱和度与锐度上的分组柱状对比。}
 \end{figure}
 
 \section{局限与改进}
 \label{sec:limitations}
 
 \subsection{失败案例}
-图~\ref{fig:failures} 只列出 AURA 自己的输出，并标出仍可看见的不足。渔船图是浓白雾，船和人物可以辨认，画面里仍有残雾和色斑。树林图保住了树叶颜色，道路中央的远景仍有雾。金门桥的远塔更清楚，天空亮部接近过曝。广告牌图的远景轮廓还在雾里，广告牌和背景没有完全分开。
+图~\ref{fig:failures} 只列出 AURA 自己的输出，并标出仍可看见的不足。渔船图是浓白雾，船和人物可以辨认，画面里仍有残雾和色斑。树林图保住了树叶颜色，道路中央的远景仍有雾。金门桥的远塔更清楚，但近处塔楼有残雾，且部分天空亮部接近过曝。广告牌图的远景去雾力度不足。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{figures/fig_failures.png}
-  \caption{AURA 仍有不足的四张输出：渔船、树林、金门桥和广告牌。图中只放本组主方法结果，并标出残雾、色斑或亮部问题。}
+  \caption{AURA 仍有不足的四张例子输出：渔船、树林、金门桥和广告牌。}
   \label{fig:failures}
-  \Description{渔船、树林、金门桥和广告牌四个 AURA 失败案例及图中标出的残雾、色斑或过曝问题。}
 \end{figure}
 
 \subsection{评价限制与后续改进}
 \noindent\textbf{真值与指标限制。}
-测试集没有配对的清晰真值，因此无法报告 PSNR 或 SSIM。暗通道雾密度与 $1-\bar{t}$ 均受亮度和透射率估计影响，必须与视觉结果一起解释；无参考分数也不能单独证明某一结果更接近真实清晰图。所有深度恢复结果均在原始输入分辨率上生成，可以直接比较细小纹理与边缘结构。
+测试集没有配对的清晰真值，因此无法报告 PSNR 或 SSIM。暗通道雾密度与 $1-\bar{t}$ 均受亮度和透射率估计影响，必须与视觉结果一起解释；无参考分数也不能单独证明某一结果更接近真实清晰图。
 
 \noindent\textbf{评分规则限制。}
-式~\eqref{eq:score} 用 17 张图和 187 个候选校准 77 个参数，虽然通过 L2 正则化、允许集合约束和按图像/方法无特判的方式控制了过拟合风险，样本规模仍不足以证明该公式能无偏泛化到任意新数据。尤其是二次交叉项会放大训练集未覆盖的颜色组合；后续需要在独立场景、更多相机来源和多人盲评数据上做交叉验证，并比较一次模型、二次模型和规则化模型的排序一致性。
+缺少权威的对综合去雾能力的评估方式，现有的 AURA 评分函数不确定能对所有复杂图像适用。
 
 \noindent\textbf{后续改进。}
-后续可从三方面改进：一是扩充独立专家标注并检验二阶校准模型的跨数据集稳定性；二是继续压低浓雾图上的残雾并减少亮部过曝；三是若条件允许，引入成对清晰图像或多人主观评分，建立比无参考代理指标更可靠的选择准则。
+后续可从三方面改进：一是检验AURA评分模型的跨数据集稳定性；二是继续压低浓雾图上的残雾并减少亮部过曝；三是若条件允许，引入成对清晰图像或多人主观评分，建立比无参考代理指标更可靠的选择准则。
 
 \section{结论}
 \label{sec:conclusion}
-本文围绕“去除雾状退化并保持前景外观”构建了完整的去雾比较流程。主方法 AURA 汇集 DehazeFormer、IPC-Dehaze 与 HazeFlow 三路复现，在 IPC 和 HazeFlow 上构造八种推理增强，再通过专家偏好校准的二阶评分函数为每张图像保留结果。17 张正式输出包含 10 张 IPC-T4、3 张 IPC-TTA，以及 HazeFlow-T1、DehazeFormer、IPC-Original、HazeFlow-T2 各 1 张。AURA 的平均亮度为 126.2、饱和度为 60.3，透射率雾密度由 0.418 降到 0.263；与单独复现结果相比，它在残雾、亮度和颜色之间较为均衡。
+本文围绕“去除雾状退化并保持前景外观”构建了完整的去雾比较流程。主方法 AURA 汇集 DehazeFormer、IPC-Dehaze 与 HazeFlow 三路复现，在 IPC 和 HazeFlow 上构造八种推理增强，再通过专家偏好校准的二阶评分函数为每张图像保留结果。17 张正式输出包含 10 张 IPC-T4、3 张 IPC-TTA，以及 HazeFlow-T1、DehazeFormer、IPC-Original、HazeFlow-T2 各 1 张。AURA 的平均亮度为 126.2、饱和度为 60.3，透射率雾密度为 0.263；与单独复现结果相比，它在残雾、亮度和颜色之间较为均衡。
 
-FR-DCP 的亮度与颜色约束有效缓解了 DCP 的偏暗和过饱和，但浓雾场景仍会残留背景雾。新增 CAP 以三参数线性回归取得更低的雾密度，却因训练域有限且缺少亮度、颜色保护而明显压暗和增饱和；FR-DCP+CAP 的进一步压暗说明简单串联不能替代针对性设计。三种深度复现同样各有取舍：DehazeFormer 较保守，IPC-Dehaze 亮度自然但细节有限，HazeFlow 去雾更强却容易增强色彩。新评分通过自适应饱和度目标和局部伪影约束，使 \texttt{pikachu.png} 选择视觉去雾更强的 HazeFlow-T2，同时避免 \texttt{trees}、\texttt{foggy-forest} 等场景中局部暗斑或偏色候选获胜。后续工作将围绕扩大独立专家标注、CAP 训练域扩展、浓雾去残留、亮部保护和更可靠的有参考评价展开。
+从三类代表方法看，改进物理去雾方法 FR-DCP 的亮度与颜色约束有效缓解了 DCP 的偏暗和过饱和，但浓雾场景仍会残留背景雾；机器学习方法 CAP 以三参数线性回归取得更低的雾密度，却因训练域有限且缺少亮度、颜色保护而明显压暗和增饱和；深度学习方法 AURA 在残雾、亮度、颜色和细节之间取得更好的综合折中。FR-DCP+CAP 的进一步压暗说明简单串联不能替代针对性设计。三种深度复现同样各有取舍：DehazeFormer 较保守，IPC-Dehaze 亮度自然但细节有限，HazeFlow 去雾更强却容易增强色彩。
+
+后续工作将围绕扩大人工偏好标注、CAP 训练域扩展、浓雾去残留、亮部保护和更可靠的有参考评价展开。
 
 \section{成员分工}
 
@@ -481,16 +447,15 @@ FR-DCP 的亮度与颜色约束有效缓解了 DCP 的偏暗和过饱和，但�
     \toprule
     姓名 & 学号 & 负责内容 \\
     \midrule
-    徐榆航 &  & 负责完成深度学习方法、结果以及报告撰写 \\
+    徐榆航 & 22307110055 & 负责完成深度学习方法、结果以及报告框架搭建 \\
     \addlinespace
-    黄子赫 &  & 负责完成机器学习方法，改进主方法评分标准，完成实验报告 \\
+    黄子赫 & 24302010032 & 负责完成机器学习方法，改进主方法评分标准，完成实验报告 \\
     \addlinespace
-    梁灿 &  & 负责深度学习部分PPT的制作与汇报，补充一种机器学习方法 \\
+    梁灿 & 23307130417 & 负责深度学习部分PPT的制作与汇报，补充一种机器学习方法 \\
     \addlinespace
     宋一凡 &  & 负责机器学习部分PPT的制作与汇报 \\
     \bottomrule
   \end{tabularx}
-  \Description{徐榆航负责完成深度学习方法、结果以及报告撰写；黄子赫负责完成机器学习方法、改进主方法评分标准并完成实验报告；梁灿负责深度学习部分PPT的制作与汇报并补充一种机器学习方法；宋一凡负责机器学习部分PPT的制作与汇报。}
 \end{table}
 
 \bibliographystyle{gbt7714-numerical}
